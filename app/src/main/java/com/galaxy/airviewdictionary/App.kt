@@ -27,15 +27,27 @@ import com.google.firebase.appcheck.appCheck
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.google.firebase.crashlytics.crashlytics
 import com.google.firebase.initialize
+import com.galaxy.airviewdictionary.data.local.preference.PreferenceRepository
+import com.galaxy.airviewdictionary.data.remote.translation.TranslationKitType
+import com.galaxy.airviewdictionary.data.remote.translation.claude.ClaudeKit
+import com.galaxy.airviewdictionary.data.remote.translation.deepl.DeepLKit
+import com.galaxy.airviewdictionary.data.remote.translation.gemini.GeminiKit
+import com.galaxy.airviewdictionary.data.remote.translation.openai.OpenAiKit
 import com.galaxy.airviewdictionary.ui.screen.ads.AdGateActivity
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 @HiltAndroidApp
 class App : Application() {
+
+    @Inject
+    lateinit var preferenceRepository: PreferenceRepository
+
     override fun onCreate() {
         super.onCreate()
 
@@ -92,7 +104,37 @@ class App : Application() {
             }
         }
 
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                resetKitWithoutKey()
+            } catch (e: Exception) {
+                Timber.tag("TranslationKit").w(e, "엔진 점검 생략")
+            }
+        }
+
         registerAdGateBackgroundCleanup()
+    }
+
+    /**
+     * 고른 번역 엔진의 API 키가 없으면 Google 로 되돌린다.
+     *
+     * 재설치 · 기기 변경 때 Android 자동 백업이 설정(고른 엔진)은 복원하지만, API 키는 이 기기의 Keystore 로 암호화해
+     * 기기 보호 저장소에 두므로 함께 살아나지 않는다. 그러면 키 없는 AI 엔진이 선택된 채 번역이 모두 실패한다 (2026-12 S26).
+     * 키를 지울 때의 정리(SettingsViewModel.afterKeyRemoved)와 같은 처리다.
+     */
+    private suspend fun resetKitWithoutKey() {
+        val kitType = preferenceRepository.translationKitTypeFlow.first()
+        val hasKey = when (kitType) {
+            TranslationKitType.GOOGLE -> true
+            TranslationKitType.DEEPL -> DeepLKit.getStoredApiKey(this) != null
+            TranslationKitType.OPENAI -> OpenAiKit.getStoredApiKey(this) != null
+            TranslationKitType.GEMINI -> GeminiKit.getStoredApiKey(this) != null
+            TranslationKitType.CLAUDE -> ClaudeKit.getStoredApiKey(this) != null
+        }
+        if (!hasKey) {
+            Timber.tag("TranslationKit").w("$kitType 의 API 키가 없어 Google 로 되돌림")
+            preferenceRepository.update(PreferenceRepository.TRANSLATION_KIT_TYPE, TranslationKitType.GOOGLE.name)
+        }
     }
 
     /**

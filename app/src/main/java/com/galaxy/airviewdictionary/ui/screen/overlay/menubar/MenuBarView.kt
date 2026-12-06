@@ -1232,11 +1232,13 @@ fun TranslationKitIconButton(
                 .filter { activated(it) }
         }.sortedBy { it.ordinal } // enum 선언 순서: GOOGLE, DEEPL, OPENAI, GEMINI, CLAUDE
 
-        nextKitType = if (candidates.size > 1) {
-            val index = candidates.indexOf(translationKitType)
-            if (index != -1) candidates[(index + 1) % candidates.size] else candidates.firstOrNull()
-        } else {
-            null
+        val index = candidates.indexOf(translationKitType)
+        nextKitType = when {
+            // 현재 엔진이 후보에 없으면(키가 없어진 엔진 — 백업 복원 등) 후보가 하나뿐이어도 그쪽으로 넘어간다.
+            // 후보가 2개 이상일 때만 넘기던 때에는 키 없는 Claude 에 고정되어 엔진을 바꿀 수 없었다 (2026-12 S26).
+            index == -1 -> candidates.firstOrNull()
+            candidates.size > 1 -> candidates[(index + 1) % candidates.size]
+            else -> null
         }
     }
 
