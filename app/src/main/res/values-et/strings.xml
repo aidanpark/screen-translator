@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Looge API-võti keskkonnas Anthropic Console. Kasutuse eest esitatakse arve teie Anthropic kontole.</string>
     <string name="settings_menu_how_to_use">Kasutusjuhend</string>
     <string name="settings_menu_privacy_policy">Privaatsuspoliitika</string>
+    <string name="settings_menu_privacy_options">Reklaami privaatsusseaded</string>
     <string name="ocr_model_preparing">Tõlkemootori ettevalmistamine. Palun oota hetk.</string>
     <string name="error_translate_invalid_key">API võti on kehtetu. Kontrolli seda seadetes.</string>
     <string name="error_translate_no_credit">Kontol pole krediiti. Lisa seda teenusepakkuja konsoolis.</string>

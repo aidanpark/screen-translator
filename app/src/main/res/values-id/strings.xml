@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Buat kunci API di Anthropic Console. Penggunaan ditagihkan ke akun Anthropic Anda.</string>
   <string name="settings_menu_how_to_use">Cara penggunaan</string>
   <string name="settings_menu_privacy_policy">Kebijakan privasi</string>
+  <string name="settings_menu_privacy_options">Setelan privasi iklan</string>
   <string name="ocr_model_preparing">Menyiapkan mesin terjemahan. Harap tunggu sebentar.</string>
   <string name="error_translate_invalid_key">Kunci API tidak valid. Periksa di Setelan.</string>
   <string name="error_translate_no_credit">Kredit di akun habis. Isi ulang di konsol penyedia.</string>

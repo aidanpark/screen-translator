@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Anthropic Console में एक API कुंजी बनाएं। उपयोग का बिल आपके Anthropic खाते में भेजा जाता है।</string>
   <string name="settings_menu_how_to_use">उपयोग विधि</string>
   <string name="settings_menu_privacy_policy">गोपनीयता नीति</string>
+  <string name="settings_menu_privacy_options">विज्ञापन निजता सेटिंग</string>
   <string name="ocr_model_preparing">अनुवाद इंजन तैयार हो रहा है। कृपया थोड़ी प्रतीक्षा करें।</string>
   <string name="error_translate_invalid_key">API कुंजी अमान्य है। सेटिंग्स में जाँचें।</string>
   <string name="error_translate_no_credit">खाते में क्रेडिट नहीं बचा। प्रदाता के कंसोल में रिचार्ज करें।</string>

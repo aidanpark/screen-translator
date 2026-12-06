@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">በAnthropic Console ውስጥ የAPI ቁልፍ ይፍጠሩ። አጠቃቀም ወደ Anthropic መለያዎ ይከፈላል።</string>
     <string name="settings_menu_how_to_use">አጠቃቀም መመሪያ</string>
     <string name="settings_menu_privacy_policy">የግላዊነት መመሪያ</string>
+    <string name="settings_menu_privacy_options">የማስታወቂያ ግላዊነት ቅንብሮች</string>
     <string name="ocr_model_preparing">የትርጉም ሞተሩ በመዘጋጀት ላይ ነው። እባክዎ ትንሽ ይጠብቁ።</string>
     <string name="error_translate_invalid_key">የAPI ቁልፉ ልክ አይደለም። በቅንብሮች ውስጥ ያረጋግጡ።</string>
     <string name="error_translate_no_credit">በመለያዎ ላይ ክሬዲት የለም። በአቅራቢው ኮንሶል ውስጥ ይሙሉ።</string>

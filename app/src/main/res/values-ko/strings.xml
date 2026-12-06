@@ -72,6 +72,7 @@
   <string name="settings_menu_app_version_latest">(최신)</string>
   <string name="settings_menu_how_to_use">사용법 안내</string>
   <string name="settings_menu_privacy_policy">개인정보처리방침</string>
+  <string name="settings_menu_privacy_options">광고 개인정보 설정</string>
 
   <!-- HelpTextDetectModeView, HelpTranslationKitView -->
   <string name="help_text_no_limit_free">사용량 제한 없음, 기간 제한 없음</string>

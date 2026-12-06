@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Skep ’n API-sleutel in die Anthropic Console. Gebruik word aan jou Anthropic-rekening gefaktureer.</string>
     <string name="settings_menu_how_to_use">Hoe om te gebruik</string>
     <string name="settings_menu_privacy_policy">Privaatheidsbeleid</string>
+    <string name="settings_menu_privacy_options">Advertensie-privaatheidinstellings</string>
     <string name="ocr_model_preparing">Berei die vertaalenjin voor. Wag asseblief \'n oomblik.</string>
     <string name="error_translate_invalid_key">Die API-sleutel is ongeldig. Kontroleer dit in Instellings.</string>
     <string name="error_translate_no_credit">Geen krediete oor op jou rekening nie. Laai by in die verskaffer se konsole.</string>

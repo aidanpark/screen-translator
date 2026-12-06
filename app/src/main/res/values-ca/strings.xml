@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Crea una clau API a l’Anthropic Console. L’ús es factura al teu compte d’Anthropic.</string>
     <string name="settings_menu_how_to_use">Com s\'utilitza</string>
     <string name="settings_menu_privacy_policy">Política de privadesa</string>
+    <string name="settings_menu_privacy_options">Configuració de privadesa dels anuncis</string>
     <string name="ocr_model_preparing">S\'està preparant el motor de traducció. Espereu un moment.</string>
     <string name="error_translate_invalid_key">La clau API no és vàlida. Comprova-la a la configuració.</string>
     <string name="error_translate_no_credit">No queden crèdits al compte. Recarrega a la consola del proveïdor.</string>

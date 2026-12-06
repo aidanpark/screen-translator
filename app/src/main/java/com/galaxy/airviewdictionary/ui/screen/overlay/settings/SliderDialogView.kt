@@ -127,7 +127,8 @@ class SliderDialogView private constructor() : OverlayView() {
         this.speechRateText.value = if (speechRateText != null) menuText?.first else null
         super.cast(applicationContext)
 
-        speechRateText?.let {
+        // 서비스 바인딩이 실패하면 cast 는 조용히 반환하고 onServiceConnected 가 호출되지 않아 viewModel 이 미초기화로 남는다.
+        if (speechRateText != null && ::viewModel.isInitialized) {
             viewModel.playSampleVoice()
         }
 

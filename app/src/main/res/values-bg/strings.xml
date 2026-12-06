@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Създайте API ключ в Anthropic Console. Използването се таксува към вашия акаунт в Anthropic.</string>
     <string name="settings_menu_how_to_use">Как се използва</string>
     <string name="settings_menu_privacy_policy">Политика за поверителност</string>
+    <string name="settings_menu_privacy_options">Настройки за поверителност на рекламите</string>
     <string name="ocr_model_preparing">Подготвя се механизмът за превод. Моля, изчакайте малко.</string>
     <string name="error_translate_invalid_key">API ключът е невалиден. Проверете го в настройките.</string>
     <string name="error_translate_no_credit">Нямате кредити в акаунта. Заредете от конзолата на доставчика.</string>

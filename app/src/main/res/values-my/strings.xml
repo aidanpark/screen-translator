@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Anthropic Console တွင် API key တစ်ခု ဖန်တီးပါ။ အသုံးပြုမှုကို သင့် Anthropic အကောင့်သို့ ငွေတောင်းခံပါသည်။</string>
     <string name="settings_menu_how_to_use">အသုံးပြုနည်း</string>
     <string name="settings_menu_privacy_policy">ကိုယ်ရေးအချက်အလက်ဆိုင်ရာ မူဝါဒ</string>
+    <string name="settings_menu_privacy_options">ကြော်ငြာ ကိုယ်ရေးအချက်အလက် ဆက်တင်များ</string>
     <string name="ocr_model_preparing">ဘာသာပြန်အင်ဂျင်ကို ပြင်ဆင်နေသည်။ ခဏစောင့်ပါ။</string>
     <string name="error_translate_invalid_key">API ကီး မမှန်ကန်ပါ။ ဆက်တင်တွင် စစ်ဆေးပါ။</string>
     <string name="error_translate_no_credit">အကောင့်တွင် ခရက်ဒစ် မကျန်ပါ။ ဝန်ဆောင်မှုပေးသူ၏ ကွန်ဆိုးလ်တွင် ဖြည့်ပါ။</string>

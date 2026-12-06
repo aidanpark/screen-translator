@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Anthropic Console’da bir API anahtarı oluşturun. Kullanım, Anthropic hesabınıza faturalandırılır.</string>
   <string name="settings_menu_how_to_use">Kullanım kılavuzu</string>
   <string name="settings_menu_privacy_policy">Gizlilik Politikası</string>
+  <string name="settings_menu_privacy_options">Reklam gizlilik ayarları</string>
   <string name="ocr_model_preparing">Çeviri motoru hazırlanıyor. Lütfen biraz bekleyin.</string>
   <string name="error_translate_invalid_key">API anahtarı geçersiz. Ayarlardan kontrol edin.</string>
   <string name="error_translate_no_credit">Hesabınızda kredi kalmadı. Sağlayıcının konsolundan yükleyin.</string>

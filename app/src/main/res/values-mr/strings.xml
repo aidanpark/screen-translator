@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Anthropic Console मध्ये API की तयार करा. वापराचे बिल तुमच्या Anthropic खात्यावर आकारले जाते.</string>
     <string name="settings_menu_how_to_use">वापरण्याची पद्धत</string>
     <string name="settings_menu_privacy_policy">गोपनीयता धोरण</string>
+    <string name="settings_menu_privacy_options">जाहिरात गोपनीयता सेटिंग्ज</string>
     <string name="ocr_model_preparing">भाषांतर इंजिन तयार होत आहे. कृपया थोडी प्रतीक्षा करा.</string>
     <string name="error_translate_invalid_key">API की अवैध आहे. सेटिंग्जमध्ये तपासा.</string>
     <string name="error_translate_no_credit">खात्यात क्रेडिट शिल्लक नाही. प्रदात्याच्या कन्सोलमध्ये टॉप-अप करा.</string>

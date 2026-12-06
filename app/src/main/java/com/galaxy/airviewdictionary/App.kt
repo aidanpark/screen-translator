@@ -83,7 +83,13 @@ class App : Application() {
         // (여기서의 중복 초기화는 콜드스타트에 SDK 내부 락을 잡아 ANR 을 유발했다 — 2.6.0)
         // OCR 모델 프리페치도 클라이언트 생성(바인더 IPC)이 있어 메인스레드 밖에서 돌린다.
         CoroutineScope(Dispatchers.IO).launch {
-            prefetchOcrModels()
+            // 프리페치는 생략해도 첫 사용 때 받는다. ML Kit 이 초기화되기 전에 프로세스가 뜨면(MlKitContext 미초기화)
+            // getClient 가 IllegalStateException 을 던지는데, 이 스코프에는 예외 처리기가 없어 앱이 종료된다.
+            try {
+                prefetchOcrModels()
+            } catch (e: Exception) {
+                Timber.tag("MLKit").w(e, "OCR 모델 프리페치 생략")
+            }
         }
 
         registerAdGateBackgroundCleanup()

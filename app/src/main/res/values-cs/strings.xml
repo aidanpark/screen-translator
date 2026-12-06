@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Vytvořte klíč API v Anthropic Console. Použití se účtuje na váš účet Anthropic.</string>
     <string name="settings_menu_how_to_use">Jak používat</string>
     <string name="settings_menu_privacy_policy">Zásady ochrany osobních údajů</string>
+    <string name="settings_menu_privacy_options">Nastavení soukromí reklam</string>
     <string name="ocr_model_preparing">Připravuje se překladový modul. Chvíli počkejte, prosím.</string>
     <string name="error_translate_invalid_key">Klíč API je neplatný. Zkontrolujte ho v nastavení.</string>
     <string name="error_translate_no_credit">Na účtu nezbývají kredity. Dobijte je v konzoli poskytovatele.</string>

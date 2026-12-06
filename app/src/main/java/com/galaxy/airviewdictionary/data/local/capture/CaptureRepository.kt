@@ -86,12 +86,20 @@ class CaptureRepository @Inject constructor(@ApplicationContext val context: Con
 
         try {
             val mediaProjectionManager = context.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-            mediaProjection = mediaProjectionManager.getMediaProjection(Activity.RESULT_OK, mediaProjectionToken!!)
+            val projection = mediaProjectionManager.getMediaProjection(Activity.RESULT_OK, mediaProjectionToken!!)
+                ?: throw IllegalStateException("getMediaProjection returned null") // 아래 catch 에서 재동의 경로로 처리
+            mediaProjection = projection
 
             mediaProjectionStopCallback = object : MediaProjection.Callback() {
                 override fun onStop() {
-                    // 시스템(화면 잠금 등)이 프로젝션을 종료한 경우에만 호출된다.
-                    // (앱 스스로 정리할 때는 clearResources() 가 콜백을 먼저 해제한다)
+                    // 앱 스스로 정리한 경우(clearResources)에도 onStop 은 호출된다. 이때 mediaProjection 은 이미 null 이거나
+                    // 새 프로젝션이므로 무시한다. 무시하지 않으면 새로 받은 토큰과 새 프로젝션까지 지워
+                    // 화면 회전 한 번에 재동의가 필요해진다.
+                    if (mediaProjection !== projection) {
+                        Timber.tag(TAG).d("#### onStop() of a projection the app already released — ignored ####")
+                        return
+                    }
+                    // 시스템(화면 잠금 등)이 프로젝션을 종료한 경우.
                     // 토큰은 일회용이라 더 이상 유효하지 않으므로 상태를 완전히 초기화해서
                     // 다음 request() 가 대기에 빠지지 않고 재동의 경로(NoMediaProjectionToken)로 빠지게 한다.
                     Timber.tag(TAG).w("#### MediaProjectionStopCallback onStop() ####")
@@ -103,7 +111,7 @@ class CaptureRepository @Inject constructor(@ApplicationContext val context: Con
                     }
                 }
             }
-            mediaProjection!!.registerCallback(mediaProjectionStopCallback!!, null)
+            projection.registerCallback(mediaProjectionStopCallback!!, handler)
 
             imageReader = ImageReader.newInstance(screenInfo.width, screenInfo.height, PixelFormat.RGBA_8888, 1)
 
@@ -239,14 +247,15 @@ class CaptureRepository @Inject constructor(@ApplicationContext val context: Con
         imageReader?.setOnImageAvailableListener(null, null)
         imageReader?.close()
         imageReader = null
-        mediaProjectionStopCallback?.let {
-            Handler(Looper.getMainLooper()).post {
-                mediaProjection?.unregisterCallback(it)
-            }
+        // 해제 대상을 지역 변수로 잡는다. 예전에는 post 안에서 필드를 읽어, 실행 시점에 이미 null 이 된 필드로
+        // 해제를 시도하는 바람에 콜백이 해제되지 않았다. 해제가 늦더라도 onStop 의 동일성 검사가 오동작을 막는다.
+        val projection = mediaProjection
+        mediaProjection = null
+        mediaProjectionStopCallback?.let { callback ->
+            handler.post { projection?.unregisterCallback(callback) }
             mediaProjectionStopCallback = null
         }
-        mediaProjection?.stop()
-        mediaProjection = null
+        projection?.stop()
     }
 
     suspend fun request(): CaptureResponse {

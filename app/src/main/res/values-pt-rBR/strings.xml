@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Crie uma chave API no Anthropic Console. O uso é cobrado na sua conta Anthropic.</string>
     <string name="settings_menu_how_to_use">Como usar</string>
     <string name="settings_menu_privacy_policy">Política de privacidade</string>
+    <string name="settings_menu_privacy_options">Configurações de privacidade de anúncios</string>
     <string name="ocr_model_preparing">Preparando o mecanismo de tradução. Aguarde um momento.</string>
     <string name="error_translate_invalid_key">A chave de API é inválida. Verifique nas Configurações.</string>
     <string name="error_translate_no_credit">Sem créditos na conta. Recarregue no console do provedor.</string>

@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Utwórz klucz API w Anthropic Console. Użycie jest rozliczane na Twoim koncie Anthropic.</string>
   <string name="settings_menu_how_to_use">Instrukcja obsługi</string>
   <string name="settings_menu_privacy_policy">Polityka prywatności</string>
+  <string name="settings_menu_privacy_options">Ustawienia prywatności reklam</string>
   <string name="ocr_model_preparing">Przygotowywanie silnika tłumaczenia. Poczekaj chwilę.</string>
   <string name="error_translate_invalid_key">Klucz API jest nieprawidłowy. Sprawdź go w ustawieniach.</string>
   <string name="error_translate_no_credit">Brak środków na koncie. Doładuj w konsoli dostawcy.</string>

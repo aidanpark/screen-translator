@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Anthropic Console で API キーを作成します。使用量は Anthropic アカウントに請求されます。</string>
   <string name="settings_menu_how_to_use">使い方</string>
   <string name="settings_menu_privacy_policy">プライバシーポリシー</string>
+  <string name="settings_menu_privacy_options">広告のプライバシー設定</string>
   <string name="ocr_model_preparing">翻訳エンジンを準備しています。しばらくお待ちください。</string>
   <string name="error_translate_invalid_key">APIキーが無効です。設定で確認してください。</string>
   <string name="error_translate_no_credit">アカウントのクレジットがありません。提供元のコンソールでチャージしてください。</string>

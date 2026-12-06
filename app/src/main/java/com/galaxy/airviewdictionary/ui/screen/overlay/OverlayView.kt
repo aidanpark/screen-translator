@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.graphics.drawable.RippleDrawable
+import android.os.Build
 import android.os.IBinder
 import android.view.View
 import android.view.WindowManager
@@ -138,7 +139,7 @@ abstract class OverlayView : OverlayServiceEventListener {
                                         val rippleDrawable = view?.background as? RippleDrawable
                                         rippleDrawable?.setVisible(false, false)
                                         rippleDrawable?.state = intArrayOf() // ripple 해제
-                                        getWindowManager(overlayService.applicationContext).removeView(oldView)
+                                        removeFromWindow(oldView)
                                     } catch (e: Exception) {
                                         try {
                                             getWindowManager(overlayService.applicationContext).removeViewImmediate(oldView)
@@ -201,6 +202,27 @@ abstract class OverlayView : OverlayServiceEventListener {
             windowManager = applicationContext.getSystemService(Context.WINDOW_SERVICE) as WindowManager
         }
         return windowManager
+    }
+
+    /**
+     * 뷰를 윈도우에서 제거한다.
+     *
+     * Android 9 이하에서는 [WindowManager.removeViewImmediate] 를 사용한다.
+     * [WindowManager.removeView] 는 하드웨어 렌더러를 먼저 해제하고 실제 제거를 메시지로 미루는데,
+     * 그 사이에 이미 예약된 프레임이 있으면 이 창을 소프트웨어로 그린다(ViewRootImpl.die).
+     * Android 9 의 Compose 는 RenderNode 레이어를 쓰지 못해 GraphicsViewLayer 로 그리며,
+     * 소프트웨어로 그릴 때 네이티브 캔버스가 없는 자리표시 Canvas 에 save() 를 호출해
+     * SIGSEGV(CanvasJNI::save) 로 종료된다 — Play vitals 의 Android 9 전용 크래시.
+     * 즉시 제거하면 예약된 프레임은 그리기 전에 반환한다.
+     * Android 10 이상은 RenderNode 레이어를 쓰므로 기존 방식을 유지한다.
+     */
+    private fun removeFromWindow(target: View) {
+        val windowManager = getWindowManager(overlayService.applicationContext)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            windowManager.removeViewImmediate(target)
+        } else {
+            windowManager.removeView(target)
+        }
     }
 
     fun isAttachedToWindow(): Boolean {
@@ -296,7 +318,7 @@ abstract class OverlayView : OverlayServiceEventListener {
                     val rippleDrawable = view?.background as? RippleDrawable
                     rippleDrawable?.setVisible(false, false)
                     rippleDrawable?.state = intArrayOf() // ripple 해제
-                    getWindowManager(overlayService.applicationContext).removeView(it)
+                    removeFromWindow(it)
                 } catch (e: Exception) {
                     try {
                         getWindowManager(overlayService.applicationContext).removeViewImmediate(it)
@@ -313,7 +335,7 @@ abstract class OverlayView : OverlayServiceEventListener {
             val rippleDrawable = view?.background as? RippleDrawable
             rippleDrawable?.setVisible(false, false)
             rippleDrawable?.state = intArrayOf() // ripple 해제
-            getWindowManager(overlayService.applicationContext).removeView(view)
+            view?.let { removeFromWindow(it) }
         } catch (e: Exception) {
             try {
                 getWindowManager(overlayService.applicationContext).removeViewImmediate(view)

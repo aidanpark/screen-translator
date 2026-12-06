@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Δημιουργήστε ένα κλειδί API στο Anthropic Console. Η χρήση χρεώνεται στον λογαριασμό σας Anthropic.</string>
     <string name="settings_menu_how_to_use">Οδηγίες χρήσης</string>
     <string name="settings_menu_privacy_policy">Πολιτική απορρήτου</string>
+    <string name="settings_menu_privacy_options">Ρυθμίσεις απορρήτου διαφημίσεων</string>
     <string name="ocr_model_preparing">Προετοιμασία της μηχανής μετάφρασης. Περιμένετε λίγο.</string>
     <string name="error_translate_invalid_key">Το κλειδί API δεν είναι έγκυρο. Ελέγξτε το στις ρυθμίσεις.</string>
     <string name="error_translate_no_credit">Δεν υπάρχουν μονάδες στον λογαριασμό. Κάντε ανανέωση στην κονσόλα του παρόχου.</string>

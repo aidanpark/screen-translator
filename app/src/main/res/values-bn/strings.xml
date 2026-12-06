@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Anthropic Console-এ একটি API কী তৈরি করুন। ব্যবহারের বিল আপনার Anthropic অ্যাকাউন্টে করা হয়।</string>
     <string name="settings_menu_how_to_use">ব্যবহারের নিয়ম</string>
     <string name="settings_menu_privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="settings_menu_privacy_options">বিজ্ঞাপনের গোপনীয়তা সেটিংস</string>
     <string name="ocr_model_preparing">অনুবাদ ইঞ্জিন প্রস্তুত করা হচ্ছে। অনুগ্রহ করে একটু অপেক্ষা করুন।</string>
     <string name="error_translate_invalid_key">API কী অবৈধ। সেটিংসে এটি পরীক্ষা করুন।</string>
     <string name="error_translate_no_credit">আপনার অ্যাকাউন্টে ক্রেডিট নেই। প্রদানকারীর কনসোলে রিচার্জ করুন।</string>

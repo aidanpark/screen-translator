@@ -27,11 +27,44 @@ class GoogleMobileAdsConsentManager private constructor(context: Context) {
   val canRequestAds: Boolean
     get() = consentInformation.canRequestAds()
 
+  /**
+   * True when the user answered the consent form in an earlier session, so a TC string is stored.
+   * NOT_REQUIRED is left out: a stored NOT_REQUIRED can be stale (the app ran before the GDPR
+   * message was published, or the user has since moved into the EEA), and an ad requested on it
+   * goes out without a TC string.
+   */
+  val isConsentObtained: Boolean
+    get() = consentInformation.consentStatus == ConsentInformation.ConsentStatus.OBTAINED
+
   /** Helper variable to determine if the privacy options form is required. */
   val isPrivacyOptionsRequired: Boolean
     get() =
       consentInformation.privacyOptionsRequirementStatus ==
         ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+
+  private fun consentRequestParameters(activity: Activity): ConsentRequestParameters {
+    // For testing purposes, you can force a DebugGeography of EEA or NOT_EEA.
+    val debugSettings =
+      ConsentDebugSettings.Builder(activity)
+//        .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
+//        .addTestDeviceHashedId(MainActivity.TEST_DEVICE_HASHED_ID)
+        .build()
+
+    return ConsentRequestParameters.Builder().setConsentDebugSettings(debugSettings).build()
+  }
+
+  /**
+   * Updates consent information without showing a form, so [isPrivacyOptionsRequired] reflects
+   * this session. [onComplete] runs on success and on failure alike.
+   */
+  fun updateConsentInfo(activity: Activity, onComplete: () -> Unit) {
+    consentInformation.requestConsentInfoUpdate(
+      activity,
+      consentRequestParameters(activity),
+      { onComplete() },
+      { onComplete() },
+    )
+  }
 
   /**
    * Helper method to call the UMP SDK methods to request consent information and load/show a
@@ -41,19 +74,10 @@ class GoogleMobileAdsConsentManager private constructor(context: Context) {
     activity: Activity,
     onConsentGatheringCompleteListener: OnConsentGatheringCompleteListener,
   ) {
-    // For testing purposes, you can force a DebugGeography of EEA or NOT_EEA.
-    val debugSettings =
-      ConsentDebugSettings.Builder(activity)
-//        .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
-//        .addTestDeviceHashedId(MainActivity.TEST_DEVICE_HASHED_ID)
-        .build()
-
-    val params = ConsentRequestParameters.Builder().setConsentDebugSettings(debugSettings).build()
-
     // Requesting an update to consent information should be called on every app launch.
     consentInformation.requestConsentInfoUpdate(
       activity,
-      params,
+      consentRequestParameters(activity),
       {
         UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
           // Consent has been gathered.

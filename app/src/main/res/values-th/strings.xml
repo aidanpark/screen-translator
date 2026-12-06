@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">สร้างคีย์ API ใน Anthropic Console การใช้งานจะถูกเรียกเก็บเงินไปยังบัญชี Anthropic ของคุณ</string>
   <string name="settings_menu_how_to_use">วิธีใช้งาน</string>
   <string name="settings_menu_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+  <string name="settings_menu_privacy_options">การตั้งค่าความเป็นส่วนตัวของโฆษณา</string>
   <string name="ocr_model_preparing">กำลังเตรียมเอนจินแปลภาษา โปรดรอสักครู่</string>
   <string name="error_translate_invalid_key">คีย์ API ไม่ถูกต้อง ตรวจสอบในการตั้งค่า</string>
   <string name="error_translate_no_credit">ไม่มีเครดิตในบัญชี เติมได้ที่คอนโซลของผู้ให้บริการ</string>

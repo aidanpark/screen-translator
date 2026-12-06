@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Anthropic Console میں ایک API کلید بنائیں۔ استعمال آپ کے Anthropic اکاؤنٹ پر بل کیا جاتا ہے۔</string>
     <string name="settings_menu_how_to_use">استعمال کا طریقہ</string>
     <string name="settings_menu_privacy_policy">رازداری کی پالیسی</string>
+    <string name="settings_menu_privacy_options">اشتہار کی رازداری کی ترتیبات</string>
     <string name="ocr_model_preparing">ترجمے کا انجن تیار ہو رہا ہے۔ براہ کرم تھوڑا انتظار کریں۔</string>
     <string name="error_translate_invalid_key">API کلید غلط ہے۔ ترتیبات میں چیک کریں۔</string>
     <string name="error_translate_no_credit">اکاؤنٹ میں کریڈٹ نہیں بچا۔ فراہم کنندہ کے کنسول میں ری چارج کریں۔</string>

@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Направите API кључ у Anthropic Console. Коришћење се наплаћује на ваш Anthropic налог.</string>
     <string name="settings_menu_how_to_use">Како се користи</string>
     <string name="settings_menu_privacy_policy">Политика приватности</string>
+    <string name="settings_menu_privacy_options">Подешавања приватности огласа</string>
     <string name="ocr_model_preparing">Припрема се преводилачки мотор. Сачекајте тренутак.</string>
     <string name="error_translate_invalid_key">API кључ је неважећи. Проверите га у подешавањима.</string>
     <string name="error_translate_no_credit">Нема кредита на налогу. Допуните у конзоли добављача.</string>

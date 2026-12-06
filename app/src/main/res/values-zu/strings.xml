@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">Dala ukhiye we-API ku-Anthropic Console. Ukusetshenziswa kukhokhiswa ku-akhawunti yakho ye-Anthropic.</string>
     <string name="settings_menu_how_to_use">Indlela yokusebenzisa</string>
     <string name="settings_menu_privacy_policy">Inqubomgomo yobumfihlo</string>
+    <string name="settings_menu_privacy_options">Izilungiselelo zobumfihlo bezikhangiso</string>
     <string name="ocr_model_preparing">Kulungiswa injini yokuhumusha. Sicela ulinde isikhashana.</string>
     <string name="error_translate_invalid_key">Ukhiye we-API awuvumelekile. Wuhlole kuzilungiselelo.</string>
     <string name="error_translate_no_credit">Awunamakhredithi ku-akhawunti. Faka kukhonsoli yomhlinzeki.</string>

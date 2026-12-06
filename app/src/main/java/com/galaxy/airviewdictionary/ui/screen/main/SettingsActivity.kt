@@ -147,6 +147,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.galaxy.airviewdictionary.R
+import com.galaxy.airviewdictionary.data.local.ads.RewardedAdCache
 import com.galaxy.airviewdictionary.data.local.capture.CaptureRepository
 import com.galaxy.airviewdictionary.data.local.screen.ScreenInfoHolder
 import com.galaxy.airviewdictionary.data.local.preference.PreferenceRepository
@@ -226,6 +227,9 @@ class SettingsActivity : AVDActivity() {
 
     private val settingStringFlow = MutableStateFlow("")
 
+    // EEA·영국·스위스 사용자에게만 참. 동의를 변경·철회하는 메뉴를 표시한다 (Google EU 사용자 동의 정책)
+    private val privacyOptionsRequiredFlow = MutableStateFlow(false)
+
 //    private val snackMessageFlow = MutableStateFlow("")
 
     @OptIn(ExperimentalSharedTransitionApi::class)
@@ -234,6 +238,12 @@ class SettingsActivity : AVDActivity() {
         super.onCreate(savedInstanceState)
 
         ScreenInfoHolder.collectAndStoreScreenInfo(this)
+
+        val consentManager = GoogleMobileAdsConsentManager.getInstance(this)
+        privacyOptionsRequiredFlow.value = consentManager.isPrivacyOptionsRequired
+        consentManager.updateConsentInfo(this) {
+            privacyOptionsRequiredFlow.value = consentManager.isPrivacyOptionsRequired
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             val isDarkMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
@@ -373,9 +383,13 @@ class SettingsActivity : AVDActivity() {
             }
 
             delay(1000)
-            if (isActive) {
+            // lifecycleScope 는 onPause 에서 취소되지 않는다. 그 사이 다른 화면이 앞에 왔으면 요청하지 않는다.
+            if (isActive && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 if (CaptureRepository.mediaProjectionToken == null) {
-                    // 화면 캡처 권한을 요청
+                    // 화면 캡처 권한을 요청한다. 단 사용자가 동의 창을 취소했으면 자동으로 다시 묻지 않는다.
+                    // 동의 창이 닫히면 이 화면의 onResume 이 다시 호출되므로, 이 조건이 없으면 취소할 때마다
+                    // 1초 뒤 동의 창이 다시 열려 끝없이 반복된다 (2026-12 S26 보고). 번역을 시도하면 그때 다시 요청한다.
+                    if (ScreenCapturePermissionRequesterActivity.wasDeclined) return@launch
                     val intent = Intent(this@SettingsActivity, ScreenCapturePermissionRequesterActivity::class.java)
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(intent)
@@ -441,6 +455,10 @@ class SettingsActivity : AVDActivity() {
         val latestVersionCode by viewModel.latestVersionCodeFlow.collectAsStateWithLifecycle(
             lifecycle = lifecycleOwner.lifecycle,
             initialValue = 0
+        )
+
+        val privacyOptionsRequired by privacyOptionsRequiredFlow.collectAsStateWithLifecycle(
+            lifecycle = lifecycleOwner.lifecycle,
         )
 
         val layoutDirection = LocalLayoutDirection.current
@@ -1656,6 +1674,35 @@ class SettingsActivity : AVDActivity() {
                                     MenuText(
                                         text = getString(R.string.settings_menu_privacy_policy),
                                     )
+                                }
+                            }
+
+                            if (privacyOptionsRequired) {
+                                MenuItem(
+                                    menuItemPosition = MenuItemPosition.Middle,
+                                    onClick = {
+                                        GoogleMobileAdsConsentManager.getInstance(context)
+                                            .showPrivacyOptionsForm(this@SettingsActivity) { formError ->
+                                                if (formError != null) {
+                                                    Timber.tag(TAG).d("showPrivacyOptionsForm error ${formError.errorCode}: ${formError.message}")
+                                                }
+                                                // 보관 중인 광고는 바뀌기 전의 동의로 로드했다. 다음 게이트가 새 동의로 요청하게 비운다.
+                                                RewardedAdCache.clear()
+                                            }
+                                        viewModel.analyticsRepository.screenViewReport("PrivacyOptions")
+                                    },
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .heightIn(min = 50.dp)
+                                            .padding(end = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        MenuText(
+                                            text = getString(R.string.settings_menu_privacy_options),
+                                        )
+                                    }
                                 }
                             }
 

@@ -97,6 +97,7 @@
   <string name="claude_key_signup_guide">צרו מפתח API ב-Anthropic Console. השימוש מחויב לחשבון ה-Anthropic שלכם.</string>
   <string name="settings_menu_how_to_use">הוראות שימוש</string>
   <string name="settings_menu_privacy_policy">מדיניות פרטיות</string>
+  <string name="settings_menu_privacy_options">הגדרות פרטיות של מודעות</string>
   <string name="ocr_model_preparing">מנוע התרגום בהכנה. נא להמתין רגע.</string>
   <string name="error_translate_invalid_key">מפתח ה-API לא תקין. בדקו אותו בהגדרות.</string>
   <string name="error_translate_no_credit">לא נותרו קרדיטים בחשבון. טענו מחדש בקונסולת הספק.</string>

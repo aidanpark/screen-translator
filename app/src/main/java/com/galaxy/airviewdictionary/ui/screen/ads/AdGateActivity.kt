@@ -440,8 +440,11 @@ class AdGateActivity : ComponentActivity() {
             }
         }
 
-        // 이전 세션에서 확보한 동의로 즉시 로드 시도
-        if (googleMobileAdsConsentManager.canRequestAds) {
+        // 이전 세션에서 확보한 동의로 즉시 로드 시도.
+        // canRequestAds 는 저장된 NOT_REQUIRED 에도 참이지만, 그 판정은 오래되었을 수 있어
+        // (GDPR 메시지 게시 전 실행, EEA 로 이동) 요청이 TC 문자열 없이 나간다 — AdMob 정책 센터
+        // "동의 요건: 노출 범위가 좁음". 동의 양식에 응답한 사용자만 즉시 요청하고, 나머지는 위의 갱신을 기다린다.
+        if (googleMobileAdsConsentManager.isConsentObtained) {
             initializeMobileAdsSdk()
         }
     }
