@@ -69,6 +69,9 @@ import timber.log.Timber
 class SplashActivity : AVDActivity() {
 
     companion object {
+        /** 참이면 번역 핸들이 떠 있어도 화면 캡처 동의를 받은 것으로 보지 않는다. 서비스가 동의 없음(SecurityException)을 알릴 때 쓴다. */
+        const val EXTRA_CAPTURE_CONSENT_REQUIRED = "capture_consent_required"
+
         fun start(context: Context) {
             val intent = Intent(context, SplashActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -134,7 +137,10 @@ class SplashActivity : AVDActivity() {
 
         val dialogAnimDuration = 200
 
-        val isTargetHandleRunning = TargetHandleView.INSTANCE.isRunning.get()
+        // 서비스가 동의 없음을 알리며 연 경우에는 핸들이 떠 있어도 동의를 다시 받는다. 건너뛰면 설정 화면으로 넘어가
+        // 오버레이가 서비스를 다시 시작하고, 서비스는 또 이 화면을 여는 반복이 생긴다.
+        val captureConsentRequired = intent?.getBooleanExtra(EXTRA_CAPTURE_CONSENT_REQUIRED, false) == true
+        val isTargetHandleRunning = TargetHandleView.INSTANCE.isRunning.get() && !captureConsentRequired
 
         val (overlayPermissionState, setOverlayPermissionState) = remember {
             mutableStateOf(
@@ -165,7 +171,7 @@ class SplashActivity : AVDActivity() {
         val (mediaProjectionState, setMediaProjectionState) = remember {
             mutableStateOf(
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-                    || CaptureRepository.mediaProjectionToken != null
+                    || (!captureConsentRequired && CaptureRepository.mediaProjectionToken != null)
                     || isTargetHandleRunning
                 )
                     PermissionStatus.Granted

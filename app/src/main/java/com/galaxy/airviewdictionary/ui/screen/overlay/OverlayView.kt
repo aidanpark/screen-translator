@@ -367,7 +367,11 @@ class ServiceConnector<T : Service>(
 
     suspend fun bind(): T = suspendCancellableCoroutine { continuation ->
         val intent = Intent(context, serviceClass)
-        context.startForegroundService(intent)
+        // 이미 포그라운드로 실행 중이면 바인딩만 한다. 오버레이를 띄울 때마다 서비스를 다시 시작하면
+        // Android 14 이상에서 화면 캡처 동의가 끝난 뒤 startForeground 가 거부된다 (OverlayService.onStartCommand 참고).
+        if (!OverlayService.isForegroundStarted) {
+            context.startForegroundService(intent)
+        }
         connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
                 isBound = true

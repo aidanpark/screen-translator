@@ -63,6 +63,13 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
 
     private val TAG = javaClass.simpleName
 
+    companion object {
+        /** 이 프로세스에서 서비스가 포그라운드로 시작되었는지. 오버레이는 이 값이 참이면 서비스를 다시 시작하지 않고 바인딩만 한다. */
+        @Volatile
+        var isForegroundStarted = false
+            private set
+    }
+
     private val savedStateRegistryController = SavedStateRegistryController.create(this)
 
     override val savedStateRegistry: SavedStateRegistry
@@ -89,21 +96,31 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         Timber.tag(TAG).i("#### onStartCommand() ####")
 
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                startForeground(
-                    FOREGROUND_SERVICE_NOTIFICATION_ID,
-                    buildNotification(),
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION,
-                )
-            } else {
-                startForeground(
-                    FOREGROUND_SERVICE_NOTIFICATION_ID,
-                    buildNotification(),
-                )
+            // 이미 포그라운드면 다시 시작하지 않는다. Android 14 이상은 startForeground(MEDIA_PROJECTION) 를 호출할 때마다
+            // 유효한 화면 캡처 동의를 요구한다. 화면 잠금 등으로 캡처가 끝난 뒤 다시 호출하면 SecurityException 이 나고,
+            // 아래 처리가 시작 화면을 열어 시작 화면 → 설정 화면 → 오버레이 → 여기로 이어지는 반복이 생겼다 (2026-12 S26,
+            // 0.7초 간격으로 화면이 깜빡이고 설정 화면이 178개 쌓임). 이미 포그라운드인 서비스에 startForegroundService 가
+            // 다시 와도 시스템은 새 제한 시간을 걸지 않는다.
+            if (!isForegroundStarted) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    startForeground(
+                        FOREGROUND_SERVICE_NOTIFICATION_ID,
+                        buildNotification(),
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION,
+                    )
+                } else {
+                    startForeground(
+                        FOREGROUND_SERVICE_NOTIFICATION_ID,
+                        buildNotification(),
+                    )
+                }
+                isForegroundStarted = true
             }
         } catch (e: SecurityException) {
+            // 화면 캡처 동의가 없다. 시작 화면이 번역 핸들이 떠 있다는 이유로 동의를 건너뛰지 않도록 알린다.
             val intent = Intent(applicationContext, SplashActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            intent.putExtra(SplashActivity.EXTRA_CAPTURE_CONSENT_REQUIRED, true)
             startActivity(intent)
         } catch (e: IllegalStateException) {
             // Android 12+ 에서 앱이 백그라운드일 때 포그라운드 서비스 시작이 차단되면
@@ -121,6 +138,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
                     broadcastEvent(Event.Unbind)
                     clearViewModels()
                     stopForeground(STOP_FOREGROUND_REMOVE)
+                    isForegroundStarted = false
                     stopSelf()
                 }
 
@@ -158,6 +176,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
 
     override fun onDestroy() {
         Timber.tag(TAG).i("#### onDestroy() ####")
+        isForegroundStarted = false
         clearViewModels()
         super.onDestroy()
     }
