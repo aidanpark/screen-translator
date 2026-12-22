@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Нууцлалын бодлого</string>
     <string name="settings_menu_privacy_options">Зарын нууцлалын тохиргоо</string>
     <string name="ocr_model_preparing">Орчуулгын хөдөлгүүрийг бэлтгэж байна. Түр хүлээнэ үү.</string>
+    <string name="handle_hold_hint">Орчуулга гарч иртэл заагчийг текст дээр байлгана уу.</string>
     <string name="error_translate_invalid_key">API түлхүүр хүчингүй. Тохиргооноос шалгана уу.</string>
     <string name="error_translate_no_credit">Дансанд кредит үлдсэнгүй. Нийлүүлэгчийн консолоос цэнэглэнэ үү.</string>
     <string name="error_translate_rate_limited">Ашиглалтын хязгаарт хүрлээ. Дараа дахин оролдоно уу.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Бизнес</string>
   <string name="api_key_clear">Цэвэрлэх</string>
   <string name="error_unsupported_script">Энэ нь дэлгэцээс уншиж болохгүй %1$s бичвэр шиг харагдаж байна. Орчуулахын тулд Claude хөдөлгүүрт шилжих эсвэл өөр хэл бол эх хэлийг сонгоно уу.</string>
+  <string name="key_save_failed">Түлхүүрийг энэ төхөөрөмжид хадгалж чадсангүй.</string>
+  <string name="error_screen_capture_unavailable">Дэлгэцийн бичлэг энэ төхөөрөмжид боломжгүй байна.</string>
 </resources>

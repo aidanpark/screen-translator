@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">Datenschutzerklärung</string>
   <string name="settings_menu_privacy_options">Datenschutzeinstellungen für Werbung</string>
   <string name="ocr_model_preparing">Die Übersetzungs-Engine wird vorbereitet. Bitte einen Moment warten.</string>
+  <string name="handle_hold_hint">Halte den Zeiger über den Text, bis die Übersetzung erscheint.</string>
   <string name="error_translate_invalid_key">Der API-Schlüssel ist ungültig. Prüfe ihn in den Einstellungen.</string>
   <string name="error_translate_no_credit">Kein Guthaben mehr auf dem Konto. Lade es in der Konsole des Anbieters auf.</string>
   <string name="error_translate_rate_limited">Nutzungslimit erreicht. Bitte später erneut versuchen.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Business</string>
   <string name="api_key_clear">Löschen</string>
   <string name="error_unsupported_script">Das sieht nach Text auf %1$s aus, der vom Bildschirm nicht gelesen werden kann. Wechsle zur Claude-Engine, um ihn zu übersetzen, oder wähle die Ausgangssprache, falls es eine andere Sprache ist.</string>
+  <string name="key_save_failed">Der Schlüssel konnte auf diesem Gerät nicht gespeichert werden.</string>
+  <string name="error_screen_capture_unavailable">Die Bildschirmaufnahme ist auf diesem Gerät nicht verfügbar.</string>
 </resources>

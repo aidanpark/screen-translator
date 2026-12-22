@@ -22,6 +22,7 @@ import com.galaxy.airviewdictionary.data.local.vision.model.Line
 import com.galaxy.airviewdictionary.data.local.vision.model.Paragraph
 import com.galaxy.airviewdictionary.data.local.vision.model.VisionResult
 import com.galaxy.airviewdictionary.data.local.vision.model.VisionResponse
+import com.galaxy.airviewdictionary.data.local.vision.model.OcrModelNotReadyException
 import com.galaxy.airviewdictionary.data.local.vision.model.Word
 import com.galaxy.airviewdictionary.data.local.vision.kit.VisionKit
 import com.galaxy.airviewdictionary.data.local.vision.kit.VisionKitSelector
@@ -29,6 +30,7 @@ import com.galaxy.airviewdictionary.data.local.vision.kit.paddle.PaddleKits
 import com.galaxy.airviewdictionary.data.local.vision.kit.paddle.ScriptGate
 import com.galaxy.airviewdictionary.data.local.vision.kit.paddle.PaddleSwitch
 import com.galaxy.airviewdictionary.data.local.vision.kit.paddle.UrduLetters
+import com.google.mlkit.common.MlKitException
 import com.google.mlkit.nl.languageid.LanguageIdentification
 import com.galaxy.airviewdictionary.data.local.vision.ocr.OcrBlock
 import com.galaxy.airviewdictionary.data.local.vision.ocr.OcrLine
@@ -46,6 +48,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.IdentityHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -349,6 +352,10 @@ class VisionRepository @Inject constructor(@ApplicationContext context: Context?
             return Detected(kit, detection, verdict.language, unsupportedScript = verdict)
         }
 
+        // 모델이 없어 실패한 엔진이 있었나 — 읽은 엔진이 하나도 없을 때 그 까닭을 구분해 알린다. 후보들이 동시에 쓰므로 원자 값이다
+        val modelNotReady = AtomicBoolean(false)
+        fun noResult(): Exception = if (modelNotReady.get()) OcrModelNotReadyException() else Exception("No text recognized")
+
         // 조건에 맞는 엔진으로 OCR 을 수행한다
         // 자기 범위에서 돌린다 — 바깥 범위의 async 면 부르는 쪽을 취소해도 인식기가 계속 돌고, detect 가 그 끝을 기다린다
         // (관문이 개입한 화면이 나머지 넷이 끝날 때까지 0.6~1초 늦게 반환되었다, 성능 P7 §7.5)
@@ -364,6 +371,7 @@ class VisionRepository @Inject constructor(@ApplicationContext context: Context?
                         throw e
                     } catch (e: Exception) {
                         Timber.tag(TAG).e("Error processing text recognition: ${e.message}")
+                        if (e is MlKitException && e.errorCode == MlKitException.UNAVAILABLE) modelNotReady.set(true)
                         null // 실패할 경우 null 반환
                     }
                 }
@@ -409,7 +417,7 @@ class VisionRepository @Inject constructor(@ApplicationContext context: Context?
             if (fallback != candidates) results = detectWith(fallback)
         }
         if (paddleSample == null) {
-            if (results.isEmpty()) throw Exception("No text recognized")
+            if (results.isEmpty()) throw noResult()
             if (results.size == 1) return@coroutineScope Detected(results[0].first, results[0].second, null)
         }
 
@@ -429,7 +437,7 @@ class VisionRepository @Inject constructor(@ApplicationContext context: Context?
             }
             paddleSample.cancel()
         }
-        if (base == null) throw Exception("No text recognized")
+        if (base == null) throw noResult()
         val preferred = if (language == "und") null else kits.candidatesFor(language).singleOrNull()
         val chosen = results.firstOrNull { it.first === preferred } ?: base
         Timber.tag(TAG).i("auto: base ${base.first.name}, language $language -> ${chosen.first.name}")

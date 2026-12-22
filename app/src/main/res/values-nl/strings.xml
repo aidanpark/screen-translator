@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Privacybeleid</string>
     <string name="settings_menu_privacy_options">Privacyinstellingen voor advertenties</string>
     <string name="ocr_model_preparing">De vertaalmachine wordt voorbereid. Even geduld alstublieft.</string>
+    <string name="handle_hold_hint">Houd de aanwijzer op de tekst tot de vertaling verschijnt.</string>
     <string name="error_translate_invalid_key">De API-sleutel is ongeldig. Controleer deze in Instellingen.</string>
     <string name="error_translate_no_credit">Geen tegoed meer op je account. Waardeer op in de console van de aanbieder.</string>
     <string name="error_translate_rate_limited">Gebruikslimiet bereikt. Probeer het later opnieuw.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Zakelijk</string>
   <string name="api_key_clear">Wissen</string>
   <string name="error_unsupported_script">Dit lijkt tekst in het %1$s, die niet van het scherm kan worden gelezen. Schakel over naar de Claude-engine om het te vertalen, of kies de brontaal als het een andere taal is.</string>
+  <string name="key_save_failed">De sleutel kan niet worden opgeslagen op dit apparaat.</string>
+  <string name="error_screen_capture_unavailable">Schermopname is niet beschikbaar op dit apparaat.</string>
 </resources>

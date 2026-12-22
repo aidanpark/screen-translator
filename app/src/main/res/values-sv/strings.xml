@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Integritetspolicy</string>
     <string name="settings_menu_privacy_options">Sekretessinställningar för annonser</string>
     <string name="ocr_model_preparing">Förbereder översättningsmotorn. Vänta ett ögonblick.</string>
+    <string name="handle_hold_hint">Håll pekaren över texten tills översättningen visas.</string>
     <string name="error_translate_invalid_key">API-nyckeln är ogiltig. Kontrollera den i inställningarna.</string>
     <string name="error_translate_no_credit">Inga krediter kvar på kontot. Fyll på i leverantörens konsol.</string>
     <string name="error_translate_rate_limited">Användningsgränsen har nåtts. Försök igen senare.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Affärer</string>
   <string name="api_key_clear">Rensa</string>
   <string name="error_unsupported_script">Det här ser ut som text på %1$s, som inte kan läsas från skärmen. Byt till Claude-motorn för att översätta den, eller välj källspråket om det är ett annat språk.</string>
+  <string name="key_save_failed">Nyckeln kunde inte sparas på den här enheten.</string>
+  <string name="error_screen_capture_unavailable">Skärminspelning är inte tillgänglig på den här enheten.</string>
 </resources>
 
 

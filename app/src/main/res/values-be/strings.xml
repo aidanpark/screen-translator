@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Палітыка прыватнасці</string>
     <string name="settings_menu_privacy_options">Налады прыватнасці рэкламы</string>
     <string name="ocr_model_preparing">Ідзе падрыхтоўка рухавіка перакладу. Калі ласка, пачакайце.</string>
+    <string name="handle_hold_hint">Утрымлівайце паказальнік над тэкстам, пакуль не з’явіцца пераклад.</string>
     <string name="error_translate_invalid_key">Ключ API несапраўдны. Праверце яго ў наладах.</string>
     <string name="error_translate_no_credit">На рахунку не засталося крэдытаў. Папоўніце баланс у кансолі правайдара.</string>
     <string name="error_translate_rate_limited">Дасягнуты ліміт выкарыстання. Паспрабуйце пазней.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Бізнес</string>
   <string name="api_key_clear">Ачысціць</string>
   <string name="error_unsupported_script">Падобна, гэта тэкст на мове «%1$s», які немагчыма прачытаць з экрана. Каб перакласці, пераключыцеся на рухавік Claude або выберыце мову арыгінала, калі гэта іншая мова.</string>
+  <string name="key_save_failed">Не ўдалося захаваць ключ на гэтай прыладзе.</string>
+  <string name="error_screen_capture_unavailable">Запіс экрана недаступны на гэтай прыладзе.</string>
 </resources>

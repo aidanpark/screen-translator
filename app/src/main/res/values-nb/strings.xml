@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Personvernerklæring</string>
     <string name="settings_menu_privacy_options">Personverninnstillinger for annonser</string>
     <string name="ocr_model_preparing">Forbereder oversettelsesmotoren. Vent et øyeblikk.</string>
+    <string name="handle_hold_hint">Hold pekeren over teksten til oversettelsen vises.</string>
     <string name="error_translate_invalid_key">API-nøkkelen er ugyldig. Sjekk den i innstillingene.</string>
     <string name="error_translate_no_credit">Ingen kreditter igjen på kontoen. Fyll på i leverandørens konsoll.</string>
     <string name="error_translate_rate_limited">Bruksgrensen er nådd. Prøv igjen senere.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Forretning</string>
   <string name="api_key_clear">Tøm</string>
   <string name="error_unsupported_script">Dette ser ut som tekst på %1$s, som ikke kan leses fra skjermen. Bytt til Claude-motoren for å oversette den, eller velg kildespråket hvis det er et annet språk.</string>
+  <string name="key_save_failed">Nøkkelen kunne ikke lagres på denne enheten.</string>
+  <string name="error_screen_capture_unavailable">Skjermopptak er ikke tilgjengelig på denne enheten.</string>
 </resources>

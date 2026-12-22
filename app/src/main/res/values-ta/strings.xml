@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="settings_menu_privacy_options">விளம்பரத் தனியுரிமை அமைப்புகள்</string>
     <string name="ocr_model_preparing">மொழிபெயர்ப்பு இயந்திரம் தயாராகிறது. சிறிது காத்திருக்கவும்.</string>
+    <string name="handle_hold_hint">மொழிபெயர்ப்பு தோன்றும் வரை சுட்டியை உரையின் மேல் வைத்திருங்கள்.</string>
     <string name="error_translate_invalid_key">API சாவி செல்லாதது. அமைப்புகளில் சரிபார்க்கவும்.</string>
     <string name="error_translate_no_credit">கணக்கில் கிரெடிட் இல்லை. வழங்குநர் கன்சோலில் நிரப்பவும்.</string>
     <string name="error_translate_rate_limited">பயன்பாட்டு வரம்பை எட்டியது. பிறகு மீண்டும் முயலவும்.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">வணிகம்</string>
   <string name="api_key_clear">அழி</string>
   <string name="error_unsupported_script">இது %1$s உரை போலத் தெரிகிறது, இதைத் திரையிலிருந்து படிக்க முடியாது. மொழிபெயர்க்க Claude இயந்திரத்துக்கு மாறவும், அல்லது வேறு மொழி என்றால் மூல மொழியைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="key_save_failed">இந்தச் சாதனத்தில் விசையைச் சேமிக்க முடியவில்லை.</string>
+  <string name="error_screen_capture_unavailable">இந்தச் சாதனத்தில் திரைப் பதிவு கிடைக்கவில்லை.</string>
 </resources>

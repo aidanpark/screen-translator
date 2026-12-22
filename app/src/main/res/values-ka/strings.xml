@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
     <string name="settings_menu_privacy_options">რეკლამის კონფიდენციალურობის პარამეტრები</string>
     <string name="ocr_model_preparing">თარგმნის ძრავა მზადდება. გთხოვთ, ცოტა ხანი მოიცადოთ.</string>
+    <string name="handle_hold_hint">გააჩერეთ მაჩვენებელი ტექსტზე, სანამ თარგმანი გამოჩნდება.</string>
     <string name="error_translate_invalid_key">API გასაღები არასწორია. შეამოწმეთ პარამეტრებში.</string>
     <string name="error_translate_no_credit">ანგარიშზე კრედიტები აღარ არის. შეავსეთ პროვაიდერის კონსოლში.</string>
     <string name="error_translate_rate_limited">გამოყენების ლიმიტი ამოიწურა. სცადეთ მოგვიანებით.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">ბიზნესი</string>
   <string name="api_key_clear">გასუფთავება</string>
   <string name="error_unsupported_script">როგორც ჩანს, ეს არის %1$s ტექსტი, რომლის წაკითხვაც ეკრანიდან შეუძლებელია. სათარგმნად გადაერთეთ Claude-ზე, ან აირჩიეთ საწყისი ენა, თუ ეს სხვა ენაა.</string>
+  <string name="key_save_failed">ამ მოწყობილობაზე გასაღების შენახვა ვერ მოხერხდა.</string>
+  <string name="error_screen_capture_unavailable">ეკრანის ჩაწერა ამ მოწყობილობაზე მიუწვდომელია.</string>
 </resources>

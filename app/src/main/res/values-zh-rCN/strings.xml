@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">隐私政策</string>
   <string name="settings_menu_privacy_options">广告隐私设置</string>
   <string name="ocr_model_preparing">正在准备翻译引擎，请稍候。</string>
+  <string name="handle_hold_hint">请将指针停留在文字上，直到出现翻译。</string>
   <string name="error_translate_invalid_key">API 密钥无效。请在设置中检查。</string>
   <string name="error_translate_no_credit">账户余额不足。请在服务商控制台充值。</string>
   <string name="error_translate_rate_limited">已达到使用上限。请稍后再试。</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">商务</string>
   <string name="api_key_clear">清除</string>
   <string name="error_unsupported_script">这看起来是%1$s文字，无法从屏幕读取。请切换到 Claude 引擎进行翻译；如果是其他语言，请手动选择原文语言。</string>
+  <string name="key_save_failed">无法在此设备上保存密钥。</string>
+  <string name="error_screen_capture_unavailable">此设备不支持屏幕录制。</string>
 </resources>

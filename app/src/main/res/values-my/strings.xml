@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">ကိုယ်ရေးအချက်အလက်ဆိုင်ရာ မူဝါဒ</string>
     <string name="settings_menu_privacy_options">ကြော်ငြာ ကိုယ်ရေးအချက်အလက် ဆက်တင်များ</string>
     <string name="ocr_model_preparing">ဘာသာပြန်အင်ဂျင်ကို ပြင်ဆင်နေသည်။ ခဏစောင့်ပါ။</string>
+    <string name="handle_hold_hint">ဘာသာပြန်ချက် ပေါ်လာသည်အထိ ညွှန်ပြကို စာသားပေါ်တွင် ထားပါ။</string>
     <string name="error_translate_invalid_key">API ကီး မမှန်ကန်ပါ။ ဆက်တင်တွင် စစ်ဆေးပါ။</string>
     <string name="error_translate_no_credit">အကောင့်တွင် ခရက်ဒစ် မကျန်ပါ။ ဝန်ဆောင်မှုပေးသူ၏ ကွန်ဆိုးလ်တွင် ဖြည့်ပါ။</string>
     <string name="error_translate_rate_limited">အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။ နောက်မှ ထပ်စမ်းပါ။</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">စီးပွားရေး</string>
   <string name="api_key_clear">ရှင်းလင်းရန်</string>
   <string name="error_unsupported_script">ဤစာသားသည် %1$s စာသားဖြစ်ပုံရပြီး မျက်နှာပြင်မှ ဖတ်၍မရပါ။ ဘာသာပြန်ရန် Claude သို့ ပြောင်းပါ သို့မဟုတ် အခြားဘာသာစကားဖြစ်ပါက မူရင်းဘာသာစကားကို ရွေးပါ။</string>
+  <string name="key_save_failed">ဤစက်တွင် ကီးကို သိမ်း၍မရပါ။</string>
+  <string name="error_screen_capture_unavailable">ဤစက်တွင် ဖန်သားပြင် ရိုက်ကူးခြင်းကို အသုံးမပြုနိုင်ပါ။</string>
 </resources>

@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Tietosuojakäytäntö</string>
     <string name="settings_menu_privacy_options">Mainosten tietosuoja-asetukset</string>
     <string name="ocr_model_preparing">Käännösmoottoria valmistellaan. Odota hetki.</string>
+    <string name="handle_hold_hint">Pidä osoitinta tekstin päällä, kunnes käännös tulee näkyviin.</string>
     <string name="error_translate_invalid_key">API-avain ei kelpaa. Tarkista se asetuksista.</string>
     <string name="error_translate_no_credit">Tilillä ei ole krediittejä. Lataa lisää palveluntarjoajan konsolissa.</string>
     <string name="error_translate_rate_limited">Käyttöraja saavutettu. Yritä myöhemmin uudelleen.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Liiketoiminta</string>
   <string name="api_key_clear">Tyhjennä</string>
   <string name="error_unsupported_script">Tämä näyttää olevan tekstiä kielellä %1$s, jota ei voi lukea näytöltä. Vaihda Claude-moottoriin kääntääksesi sen tai valitse lähdekieli, jos kyse on toisesta kielestä.</string>
+  <string name="key_save_failed">Avainta ei voitu tallentaa tähän laitteeseen.</string>
+  <string name="error_screen_capture_unavailable">Näytön tallennus ei ole käytettävissä tällä laitteella.</string>
 </resources>

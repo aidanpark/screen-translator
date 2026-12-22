@@ -77,6 +77,9 @@ class App : Application() {
             )
             Firebase.analytics.setConsent(consentMap)
 
+            // 2.8.15 까지는 설정 화면의 전원 버튼이 수집을 껐고, 그 값은 앱을 다시 시작해도 유지된다 — 꺼진 기기를 되살린다
+            Firebase.analytics.setAnalyticsCollectionEnabled(true)
+
             // 위장 프레임워크 관측: SDK_INT 는 34+ 라면서 API 34 필수 메서드가 없는
             // 가상/개조 기기(에뮬레이터·클라우드폰)를 크래시와 애널리틱스에서 분류한다.
             // (2.6.1 의 WindowInsetsCompat systemOverlays NoSuchMethodError 가 이 부류)

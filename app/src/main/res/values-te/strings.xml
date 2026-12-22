@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">గోప్యతా విధానం</string>
     <string name="settings_menu_privacy_options">యాడ్ గోప్యతా సెట్టింగ్‌లు</string>
     <string name="ocr_model_preparing">అనువాద ఇంజిన్ సిద్ధమవుతోంది. దయచేసి కాసేపు వేచి ఉండండి.</string>
+    <string name="handle_hold_hint">అనువాదం కనిపించే వరకు పాయింటర్‌ను వచనంపై ఉంచండి.</string>
     <string name="error_translate_invalid_key">API కీ చెల్లదు. సెట్టింగ్‌లలో తనిఖీ చేయండి.</string>
     <string name="error_translate_no_credit">ఖాతాలో క్రెడిట్‌లు లేవు. ప్రొవైడర్ కన్సోల్‌లో టాప్-అప్ చేయండి.</string>
     <string name="error_translate_rate_limited">వినియోగ పరిమితి చేరుకుంది. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">వ్యాపారం</string>
   <string name="api_key_clear">క్లియర్ చేయి</string>
   <string name="error_unsupported_script">ఇది %1$s వచనంలా ఉంది, దీన్ని స్క్రీన్ నుండి చదవలేము. అనువదించడానికి Claude ఇంజిన్‌కు మారండి, లేదా వేరే భాష అయితే మూల భాషను ఎంచుకోండి.</string>
+  <string name="key_save_failed">ఈ పరికరంలో కీని సేవ్ చేయడం సాధ్యపడలేదు.</string>
+  <string name="error_screen_capture_unavailable">ఈ పరికరంలో స్క్రీన్ రికార్డింగ్ అందుబాటులో లేదు.</string>
 </resources>

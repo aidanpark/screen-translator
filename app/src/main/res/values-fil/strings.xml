@@ -100,6 +100,7 @@
     <string name="settings_menu_privacy_policy">Patakaran sa Privacy</string>
     <string name="settings_menu_privacy_options">Mga setting ng privacy ng ad</string>
     <string name="ocr_model_preparing">Inihahanda ang translation engine. Mangyaring maghintay sandali.</string>
+    <string name="handle_hold_hint">Panatilihin ang pointer sa ibabaw ng text hanggang lumabas ang pagsasalin.</string>
     <string name="error_translate_invalid_key">Hindi valid ang API key. Suriin ito sa Settings.</string>
     <string name="error_translate_no_credit">Wala nang credits sa iyong account. Mag-top up sa console ng provider.</string>
     <string name="error_translate_rate_limited">Naabot na ang limitasyon sa paggamit. Subukang muli mamaya.</string>
@@ -124,4 +125,6 @@
     <string name="translation_domain_business">Negosyo</string>
   <string name="api_key_clear">I-clear</string>
   <string name="error_unsupported_script">Mukhang tekstong %1$s ito, na hindi mababasa mula sa screen. Lumipat sa Claude engine para isalin ito, o piliin ang source language kung ibang wika ito.</string>
+  <string name="key_save_failed">Hindi ma-save ang key sa device na ito.</string>
+  <string name="error_screen_capture_unavailable">Hindi available ang pag-record ng screen sa device na ito.</string>
 </resources>

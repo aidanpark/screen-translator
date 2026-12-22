@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">Gizlilik Politikası</string>
   <string name="settings_menu_privacy_options">Reklam gizlilik ayarları</string>
   <string name="ocr_model_preparing">Çeviri motoru hazırlanıyor. Lütfen biraz bekleyin.</string>
+  <string name="handle_hold_hint">Çeviri görünene kadar işaretçiyi metnin üzerinde tutun.</string>
   <string name="error_translate_invalid_key">API anahtarı geçersiz. Ayarlardan kontrol edin.</string>
   <string name="error_translate_no_credit">Hesabınızda kredi kalmadı. Sağlayıcının konsolundan yükleyin.</string>
   <string name="error_translate_rate_limited">Kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">İş</string>
   <string name="api_key_clear">Temizle</string>
   <string name="error_unsupported_script">Bu, ekrandan okunamayan %1$s metnine benziyor. Çevirmek için Claude motoruna geçin veya başka bir dilse kaynak dili seçin.</string>
+  <string name="key_save_failed">Anahtar bu cihaza kaydedilemedi.</string>
+  <string name="error_screen_capture_unavailable">Ekran kaydı bu cihazda kullanılamıyor.</string>
 </resources>

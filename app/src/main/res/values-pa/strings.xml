@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
     <string name="settings_menu_privacy_options">ਇਸ਼ਤਿਹਾਰ ਪਰਦੇਦਾਰੀ ਸੈਟਿੰਗਾਂ</string>
     <string name="ocr_model_preparing">ਅਨੁਵਾਦ ਇੰਜਣ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਥੋੜ੍ਹਾ ਇੰਤਜ਼ਾਰ ਕਰੋ।</string>
+    <string name="handle_hold_hint">ਅਨੁਵਾਦ ਦਿਖਾਈ ਦੇਣ ਤੱਕ ਪੁਆਇੰਟਰ ਨੂੰ ਲਿਖਤ ਉੱਤੇ ਰੱਖੋ।</string>
     <string name="error_translate_invalid_key">API ਕੁੰਜੀ ਅਵੈਧ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਂਚੋ।</string>
     <string name="error_translate_no_credit">ਖਾਤੇ ਵਿੱਚ ਕ੍ਰੈਡਿਟ ਨਹੀਂ ਬਚੇ। ਪ੍ਰਦਾਤਾ ਦੇ ਕੰਸੋਲ ਵਿੱਚ ਟਾਪ-ਅੱਪ ਕਰੋ।</string>
     <string name="error_translate_rate_limited">ਵਰਤੋਂ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ। ਬਾਅਦ ਵਿੱਚ ਫੇਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">ਕਾਰੋਬਾਰ</string>
   <string name="api_key_clear">ਸਾਫ਼ ਕਰੋ</string>
   <string name="error_unsupported_script">ਇਹ %1$s ਲਿਖਤ ਜਾਪਦੀ ਹੈ, ਜੋ ਸਕ੍ਰੀਨ ਤੋਂ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਅਨੁਵਾਦ ਲਈ Claude ਇੰਜਣ \'ਤੇ ਜਾਓ, ਜਾਂ ਹੋਰ ਭਾਸ਼ਾ ਹੋਵੇ ਤਾਂ ਸਰੋਤ ਭਾਸ਼ਾ ਚੁਣੋ।</string>
+  <string name="key_save_failed">ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਕੁੰਜੀ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।</string>
+  <string name="error_screen_capture_unavailable">ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਸਕ੍ਰੀਨ ਰਿਕਾਰਡਿੰਗ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
 </resources>

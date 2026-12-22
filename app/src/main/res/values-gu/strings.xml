@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">ગોપનીયતા નીતિ</string>
     <string name="settings_menu_privacy_options">જાહેરાત ગોપનીયતા સેટિંગ્સ</string>
     <string name="ocr_model_preparing">અનુવાદ એન્જિન તૈયાર થઈ રહ્યું છે. કૃપા કરીને થોડી રાહ જુઓ.</string>
+    <string name="handle_hold_hint">અનુવાદ દેખાય ત્યાં સુધી પોઇન્ટરને ટેક્સ્ટ પર રાખો.</string>
     <string name="error_translate_invalid_key">API કી અમાન્ય છે. સેટિંગ્સમાં તપાસો.</string>
     <string name="error_translate_no_credit">તમારા એકાઉન્ટમાં ક્રેડિટ બાકી નથી. પ્રદાતાના કન્સોલમાં ટોપ-અપ કરો.</string>
     <string name="error_translate_rate_limited">વપરાશ મર્યાદા પહોંચી ગઈ. પછી ફરી પ્રયાસ કરો.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">વ્યવસાય</string>
   <string name="api_key_clear">સાફ કરો</string>
   <string name="error_unsupported_script">આ %1$s લખાણ જેવું લાગે છે, જે સ્ક્રીન પરથી વાંચી શકાતું નથી. અનુવાદ માટે Claude એન્જિન પર જાઓ, અથવા બીજી ભાષા હોય તો મૂળ ભાષા પસંદ કરો.</string>
+  <string name="key_save_failed">આ ડિવાઇસ પર કી સાચવી શકાઈ નથી.</string>
+  <string name="error_screen_capture_unavailable">આ ડિવાઇસ પર સ્ક્રીન રેકોર્ડિંગ ઉપલબ્ધ નથી.</string>
 </resources>

@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">Chính sách quyền riêng tư</string>
   <string name="settings_menu_privacy_options">Cài đặt quyền riêng tư quảng cáo</string>
   <string name="ocr_model_preparing">Đang chuẩn bị công cụ dịch. Vui lòng đợi một lát.</string>
+  <string name="handle_hold_hint">Giữ con trỏ trên văn bản cho đến khi bản dịch xuất hiện.</string>
   <string name="error_translate_invalid_key">Khóa API không hợp lệ. Kiểm tra trong Cài đặt.</string>
   <string name="error_translate_no_credit">Tài khoản đã hết tín dụng. Nạp thêm trong bảng điều khiển của nhà cung cấp.</string>
   <string name="error_translate_rate_limited">Đã đạt giới hạn sử dụng. Thử lại sau.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Kinh doanh</string>
   <string name="api_key_clear">Xóa</string>
   <string name="error_unsupported_script">Đây có vẻ là văn bản %1$s, không thể đọc từ màn hình. Hãy chuyển sang công cụ Claude để dịch, hoặc chọn ngôn ngữ nguồn nếu đó là ngôn ngữ khác.</string>
+  <string name="key_save_failed">Không thể lưu khóa trên thiết bị này.</string>
+  <string name="error_screen_capture_unavailable">Tính năng ghi màn hình không khả dụng trên thiết bị này.</string>
 </resources>

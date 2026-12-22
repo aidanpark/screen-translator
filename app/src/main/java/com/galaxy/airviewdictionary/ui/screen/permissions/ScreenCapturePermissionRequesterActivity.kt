@@ -1,14 +1,17 @@
 package com.galaxy.airviewdictionary.ui.screen.permissions
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import com.galaxy.airviewdictionary.R
 import com.galaxy.airviewdictionary.data.local.capture.CaptureRepository
 import com.galaxy.airviewdictionary.ui.screen.AVDActivity
 import timber.log.Timber
@@ -94,7 +97,31 @@ class ScreenCapturePermissionRequesterActivity : AVDActivity() {
         } else {
             mediaProjectionManager.createScreenCaptureIntent()
         }
-        screenCaptureLauncher.launch(captureIntent)
+        if (!launchConsent(screenCaptureLauncher, captureIntent)
+            && !launchConsent(screenCaptureLauncher, mediaProjectionManager.createScreenCaptureIntent())
+        ) {
+            // 이 기기에서는 동의를 받을 수 없다. 취소로 처리하여 설정 화면이 자동으로 다시 요청하지 않게 한다.
+            Toast.makeText(applicationContext, R.string.error_screen_capture_unavailable, Toast.LENGTH_LONG).show()
+            wasDeclined = true
+            setResult(Activity.RESULT_CANCELED, Intent())
+            releaseRequest()
+            finish()
+        }
+    }
+
+    /**
+     * 시스템 동의 창을 연다. 기기에 동의 화면이 없으면 false.
+     * 일부 기기는 시스템의 MediaProjectionPermissionActivity 가 없어 ActivityNotFoundException 이 발생한다
+     * (2026-12 Crashlytics, 2.8.15 Android 16 PTP-AN10).
+     */
+    private fun launchConsent(launcher: ActivityResultLauncher<Intent>, intent: Intent): Boolean {
+        return try {
+            launcher.launch(intent)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Timber.tag(TAG).w(e, "화면 캡처 동의 화면이 없음")
+            false
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

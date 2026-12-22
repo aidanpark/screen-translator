@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">Política de privacidad</string>
   <string name="settings_menu_privacy_options">Configuración de privacidad de anuncios</string>
   <string name="ocr_model_preparing">Preparando el motor de traducción. Espera un momento.</string>
+  <string name="handle_hold_hint">Mantén el puntero sobre el texto hasta que aparezca la traducción.</string>
   <string name="error_translate_invalid_key">La clave de API no es válida. Compruébala en Ajustes.</string>
   <string name="error_translate_no_credit">No quedan créditos en tu cuenta. Recarga en la consola del proveedor.</string>
   <string name="error_translate_rate_limited">Se alcanzó el límite de uso. Inténtalo más tarde.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Negocios</string>
   <string name="api_key_clear">Borrar</string>
   <string name="error_unsupported_script">Parece texto en %1$s, que no se puede leer de la pantalla. Cambia al motor Claude para traducirlo o elige el idioma de origen si es otro idioma.</string>
+  <string name="key_save_failed">No se pudo guardar la clave en este dispositivo.</string>
+  <string name="error_screen_capture_unavailable">La grabación de pantalla no está disponible en este dispositivo.</string>
 </resources>

@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
     <string name="settings_menu_privacy_options">ಜಾಹೀರಾತು ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="ocr_model_preparing">ಅನುವಾದ ಎಂಜಿನ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಕಾಯಿರಿ.</string>
+    <string name="handle_hold_hint">ಅನುವಾದ ಕಾಣಿಸುವವರೆಗೆ ಪಾಯಿಂಟರ್ ಅನ್ನು ಪಠ್ಯದ ಮೇಲೆ ಹಿಡಿದಿಡಿ.</string>
     <string name="error_translate_invalid_key">API ಕೀ ಅಮಾನ್ಯವಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.</string>
     <string name="error_translate_no_credit">ಖಾತೆಯಲ್ಲಿ ಕ್ರೆಡಿಟ್ ಉಳಿದಿಲ್ಲ. ಪೂರೈಕೆದಾರರ ಕನ್ಸೋಲ್‌ನಲ್ಲಿ ಟಾಪ್-ಅಪ್ ಮಾಡಿ.</string>
     <string name="error_translate_rate_limited">ಬಳಕೆ ಮಿತಿ ತಲುಪಿದೆ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">ವ್ಯವಹಾರ</string>
   <string name="api_key_clear">ತೆರವುಗೊಳಿಸಿ</string>
   <string name="error_unsupported_script">ಇದು %1$s ಪಠ್ಯದಂತೆ ಕಾಣುತ್ತದೆ, ಇದನ್ನು ಪರದೆಯಿಂದ ಓದಲಾಗುವುದಿಲ್ಲ. ಅನುವಾದಿಸಲು Claude ಎಂಜಿನ್‌ಗೆ ಬದಲಿಸಿ, ಅಥವಾ ಬೇರೆ ಭಾಷೆಯಾಗಿದ್ದರೆ ಮೂಲ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+  <string name="key_save_failed">ಈ ಸಾಧನದಲ್ಲಿ ಕೀಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+  <string name="error_screen_capture_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ.</string>
 </resources>

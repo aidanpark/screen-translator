@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Dasar privasi</string>
     <string name="settings_menu_privacy_options">Tetapan privasi iklan</string>
     <string name="ocr_model_preparing">Menyediakan enjin terjemahan. Sila tunggu sebentar.</string>
+    <string name="handle_hold_hint">Tahan penuding di atas teks sehingga terjemahan muncul.</string>
     <string name="error_translate_invalid_key">Kunci API tidak sah. Semak dalam Tetapan.</string>
     <string name="error_translate_no_credit">Tiada kredit dalam akaun. Tambah nilai di konsol penyedia.</string>
     <string name="error_translate_rate_limited">Had penggunaan dicapai. Cuba lagi kemudian.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Perniagaan</string>
   <string name="api_key_clear">Kosongkan</string>
   <string name="error_unsupported_script">Ini kelihatan seperti teks %1$s, yang tidak dapat dibaca dari skrin. Tukar ke enjin Claude untuk menterjemahkannya, atau pilih bahasa sumber jika ia bahasa lain.</string>
+  <string name="key_save_failed">Kunci tidak dapat disimpan pada peranti ini.</string>
+  <string name="error_screen_capture_unavailable">Rakaman skrin tidak tersedia pada peranti ini.</string>
 </resources>

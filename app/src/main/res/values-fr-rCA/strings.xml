@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Politique de confidentialité</string>
     <string name="settings_menu_privacy_options">Paramètres de confidentialité des annonces</string>
     <string name="ocr_model_preparing">Préparation du moteur de traduction. Veuillez patienter un instant.</string>
+    <string name="handle_hold_hint">Maintenez le pointeur sur le texte jusqu’à ce que la traduction s’affiche.</string>
     <string name="error_translate_invalid_key">La clé API n\'est pas valide. Vérifiez-la dans les paramètres.</string>
     <string name="error_translate_no_credit">Plus de crédits sur votre compte. Rechargez dans la console du fournisseur.</string>
     <string name="error_translate_rate_limited">Limite d\'utilisation atteinte. Réessayez plus tard.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Professionnel</string>
   <string name="api_key_clear">Effacer</string>
   <string name="error_unsupported_script">Cela ressemble à du texte en %1$s, qui ne peut pas être lu à l\'écran. Passez au moteur Claude pour le traduire, ou choisissez la langue source s\'il s\'agit d\'une autre langue.</string>
+  <string name="key_save_failed">Impossible d\'enregistrer la clé sur cet appareil.</string>
+  <string name="error_screen_capture_unavailable">L\'enregistrement de l\'écran n\'est pas disponible sur cet appareil.</string>
 </resources>

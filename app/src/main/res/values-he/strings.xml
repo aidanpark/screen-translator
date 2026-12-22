@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">מדיניות פרטיות</string>
   <string name="settings_menu_privacy_options">הגדרות פרטיות של מודעות</string>
   <string name="ocr_model_preparing">מנוע התרגום בהכנה. נא להמתין רגע.</string>
+  <string name="handle_hold_hint">החזיקו את הסמן מעל הטקסט עד שהתרגום יופיע.</string>
   <string name="error_translate_invalid_key">מפתח ה-API לא תקין. בדקו אותו בהגדרות.</string>
   <string name="error_translate_no_credit">לא נותרו קרדיטים בחשבון. טענו מחדש בקונסולת הספק.</string>
   <string name="error_translate_rate_limited">הגעתם למגבלת השימוש. נסו שוב מאוחר יותר.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">עסקי</string>
   <string name="api_key_clear">ניקוי</string>
   <string name="error_unsupported_script">נראה שזה טקסט ב%1$s, שלא ניתן לקרוא מהמסך. כדי לתרגם, עברו למנוע Claude, או בחרו את שפת המקור אם זו שפה אחרת.</string>
+  <string name="key_save_failed">לא ניתן היה לשמור את המפתח במכשיר הזה.</string>
+  <string name="error_screen_capture_unavailable">הקלטת המסך אינה זמינה במכשיר הזה.</string>
 </resources>

@@ -32,6 +32,7 @@ import com.galaxy.airviewdictionary.data.local.vision.VisionRepository
 import com.galaxy.airviewdictionary.data.local.capture.ImageCrop
 import com.galaxy.airviewdictionary.data.local.vision.model.ImageTargets
 import com.galaxy.airviewdictionary.data.local.vision.model.Line
+import com.galaxy.airviewdictionary.data.local.vision.model.OcrModelNotReadyException
 import com.galaxy.airviewdictionary.data.local.vision.model.Paragraph
 import com.galaxy.airviewdictionary.data.local.vision.model.Sentence
 import com.galaxy.airviewdictionary.data.local.vision.model.VisionResponse
@@ -57,6 +58,7 @@ import com.galaxy.airviewdictionary.data.remote.translation.UnsupportedScriptExc
 import com.galaxy.airviewdictionary.extensions.finishService
 import com.galaxy.airviewdictionary.extensions.voiceNameMatchesLanguage
 import com.galaxy.airviewdictionary.extensions.gotoStore
+import com.galaxy.airviewdictionary.extensions.isNetworkAvailable
 import com.galaxy.airviewdictionary.extensions.openGoogleApp
 import com.galaxy.airviewdictionary.extensions.toPx
 import com.galaxy.airviewdictionary.ui.common.ReviewPromptPolicy
@@ -363,11 +365,15 @@ class TargetHandleViewModel(
                 .collect { motionEvent ->
                     if (motionEvent == MotionEvent.ACTION_DOWN) {
                         Timber.tag(TAG).i("#### TargetHandle motionEvent MotionEvent.ACTION_DOWN ####")
+                        gesture = null
                         if (
                             textDetectMode == TextDetectMode.WORD
                             || textDetectMode == TextDetectMode.SENTENCE
                             || textDetectMode == TextDetectMode.PARAGRAPH
                         ) {
+                            gesture = HandleGesture().apply {
+                                if (!applicationContext.isNetworkAvailable()) error = HandleGesture.Failure.OFFLINE
+                            }
                             requestCapture()
                         }
                     } else if (motionEvent == MotionEvent.ACTION_UP
@@ -377,10 +383,58 @@ class TargetHandleViewModel(
                         // 여기서 정리하지 않으면 captureStatus 가 Requested 로 남아
                         // 핸들이 alpha 0.01 인 채 "사라진" 것처럼 보인다.
                         Timber.tag(TAG).i("#### TargetHandle motionEvent $motionEvent (UP/CANCEL) ####")
+                        // cancelCapture 가 포인터 위치를 지우므로 먼저 판정한다
+                        val pointer = pointerPositionFlow.value
+                        val failure = gesture?.failure()
+                        gesture = null
                         cancelCapture()
+                        // 시스템이 가져간 제스처는 사용자가 뗀 것이 아니다
+                        if (failure != null && motionEvent == MotionEvent.ACTION_UP) {
+                            // 여기서 기다리면 그사이 온 다음 ACTION_DOWN 을 놓친다(StateFlow 는 마지막 값만 남긴다)
+                            launch { onGestureFailed(failure, pointer) }
+                        }
                     }
                 }
         }
+    }
+
+    /** 진행 중인 포인터 모드 제스처. 영역 선택 · 고정 영역에서는 null. */
+    private var gesture: HandleGesture? = null
+
+    /** 핸들을 손으로 끌고 있다([TargetHandleView] 의 터치). */
+    fun onHandleDragged() {
+        gesture?.dragged = true
+        analyticsRepository.handleDragReport(textDetectMode)
+    }
+
+    /**
+     * 끌었으나 번역할 글이 정해지지 않은 채 손을 뗐다. 까닭을 보고하고, 사용자가 할 일이 있으면 포인터 자리에 알린다.
+     * 사용법에 관한 실패는 첫 번역에 성공하기 전까지만 보고하고 안내한다 — 숙련된 사용자는 핸들을 옮겨 두기만 할 때가 많다.
+     */
+    private suspend fun onGestureFailed(failure: HandleGesture.Failure, pointer: Point?) {
+        Timber.tag(TAG).i("gesture failed: ${failure.reason}")
+        if (failure.isUsage && withContext(Dispatchers.IO) { secureRepository.getTrialCount() } > 0) return
+        analyticsRepository.recognizeFailReport(failure.reason, textDetectMode)
+
+        val message = when {
+            failure == HandleGesture.Failure.MODEL_NOT_READY -> R.string.ocr_model_preparing
+            failure.isUsage -> R.string.handle_hold_hint
+            else -> return
+        }
+        // 그사이 새 제스처가 시작됐거나 광고가 앞에 있으면 띄우지 않는다(캡처에 안내가 찍힌다)
+        if (pointer == null || gesture != null || AdGateActivity.coveringFlow.value) return
+        TranslationErrorView.INSTANCE.cast(
+            applicationContext,
+            Transaction(resultText = applicationContext.getString(message)),
+            Word(
+                boundingBox = Rect(pointer.x, pointer.y, pointer.x + 1, pointer.y + 1),
+                representation = "",
+                writingDirection = com.galaxy.airviewdictionary.data.local.vision.WritingDirection.LTR,
+                chars = emptyList(),
+                presetFontHeight = 1.0,
+            ),
+            GESTURE_HINT_MILLIS,
+        )
     }
 
     /**
@@ -451,7 +505,11 @@ class TargetHandleViewModel(
                 }
             } else if (captureResponse is CaptureResponse.Error) {
                 Timber.tag(TAG).d("CaptureResponse.Error ${captureResponse.t.toString()}")
-                if (requestCapturePermissionIfNeeded(captureResponse.t)) {
+                val permissionRequested = requestCapturePermissionIfNeeded(captureResponse.t)
+                if (epoch == captureEpoch) {
+                    gesture?.error = if (permissionRequested) HandleGesture.Failure.CAPTURE_PERMISSION else HandleGesture.Failure.CAPTURE
+                }
+                if (permissionRequested) {
                     captureStatusFlow.value = CaptureStatus.PermissionRequested
                     ocrRunningFlow.value = false
                 } else {
@@ -560,10 +618,12 @@ class TargetHandleViewModel(
             val motionEventState = motionEventFlow.first()
             if (epoch == captureEpoch && (motionEventState == MotionEvent.ACTION_DOWN || motionEventState == MotionEvent.ACTION_MOVE)) {
                 Timber.tag(TAG).i("set visionResult : ${visionResponse.result.ocr.blocks.size} blocks")
+                gesture?.paragraphCount = visionResponse.result.paragraphs.size
                 visionResultFlow.value = visionResponse.result
             }
         } else if (visionResponse is VisionResponse.Error) {
             Timber.tag(TAG).e("visionResponse err ${visionResponse.t}")
+            gesture?.error = if (visionResponse.t is OcrModelNotReadyException) HandleGesture.Failure.MODEL_NOT_READY else HandleGesture.Failure.OCR
         }
     }
 
@@ -893,6 +953,10 @@ class TargetHandleViewModel(
                     if (lookup !is TargetLookup.Found) {
                         targetPendingFlow.value = true
                         return@filter false
+                    }
+                    gesture?.let {
+                        if (lookup.visionText != null) it.targetFound = true
+                        else if (lookup.position != null) it.stoppedOnBlank = true // 포인터가 떠났다는 신호는 위치가 없다
                     }
                     val last = forwarded
                     val isNew = last == null
@@ -1551,6 +1615,9 @@ class TargetHandleViewModel(
  * 이웃 문단·줄로 옮긴 것은 다른 대상으로 잡을 만큼의 값.
  */
 private const val SAME_TARGET_MIN_OVERLAP = 0.8f
+
+/** 첫 사용자 안내([TargetHandleViewModel.onGestureFailed])를 보이는 시간. */
+private const val GESTURE_HINT_MILLIS = 4000L
 
 /** 모델 팩이 아직 없을 때 이미지 번역이 자르는 포인터 위아래 높이(dp) — 단어 모드는 한 줄 남짓, 문장·문단 모드는 몇 줄(§25). */
 private const val IMAGE_BAND_HALF_WORD_DP = 28

@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Pribatutasun-politika</string>
     <string name="settings_menu_privacy_options">Iragarkien pribatutasun-ezarpenak</string>
     <string name="ocr_model_preparing">Itzulpen-motorra prestatzen ari da. Itxaron une bat.</string>
+    <string name="handle_hold_hint">Eutsi erakusleari testuaren gainean itzulpena agertu arte.</string>
     <string name="error_translate_invalid_key">API gakoa ez da baliozkoa. Egiaztatu ezarpenetan.</string>
     <string name="error_translate_no_credit">Ez dago krediturik kontuan. Kargatu hornitzailearen kontsolan.</string>
     <string name="error_translate_rate_limited">Erabilera-mugara iritsi da. Saiatu berriro geroago.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Negozioak</string>
   <string name="api_key_clear">Garbitu</string>
   <string name="error_unsupported_script">%1$s testua dirudi, eta ezin da pantailatik irakurri. Itzultzeko, aldatu Claude motorrera, edo aukeratu jatorrizko hizkuntza beste hizkuntza bat bada.</string>
+  <string name="key_save_failed">Ezin izan da gakoa gorde gailu honetan.</string>
+  <string name="error_screen_capture_unavailable">Pantaila-grabaketa ez dago erabilgarri gailu honetan.</string>
 </resources>

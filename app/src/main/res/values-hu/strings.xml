@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="settings_menu_privacy_options">Hirdetési adatvédelmi beállítások</string>
     <string name="ocr_model_preparing">A fordítómotor előkészítése folyamatban. Kérjük, várjon egy pillanatot.</string>
+    <string name="handle_hold_hint">Tartsa a mutatót a szöveg felett, amíg meg nem jelenik a fordítás.</string>
     <string name="error_translate_invalid_key">Az API-kulcs érvénytelen. Ellenőrizze a beállításokban.</string>
     <string name="error_translate_no_credit">Nincs több kredit a fiókban. Töltse fel a szolgáltató konzoljában.</string>
     <string name="error_translate_rate_limited">Elérte a használati korlátot. Próbálja később.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Üzleti</string>
   <string name="api_key_clear">Törlés</string>
   <string name="error_unsupported_script">Ez %1$s nyelvű szövegnek tűnik, amely nem olvasható le a képernyőről. A fordításhoz váltson a Claude motorra, vagy válassza ki a forrásnyelvet, ha más nyelvről van szó.</string>
+  <string name="key_save_failed">A kulcsot nem sikerült menteni ezen az eszközön.</string>
+  <string name="error_screen_capture_unavailable">A képernyőfelvétel nem érhető el ezen az eszközön.</string>
 </resources>
 
 

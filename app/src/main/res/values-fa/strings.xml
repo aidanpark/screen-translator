@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">سیاست حفظ حریم خصوصی</string>
     <string name="settings_menu_privacy_options">تنظیمات حریم خصوصی تبلیغات</string>
     <string name="ocr_model_preparing">موتور ترجمه در حال آماده‌سازی است. لطفاً کمی صبر کنید.</string>
+    <string name="handle_hold_hint">نشانگر را روی متن نگه دارید تا ترجمه نمایش داده شود.</string>
     <string name="error_translate_invalid_key">کلید API نامعتبر است. آن را در تنظیمات بررسی کنید.</string>
     <string name="error_translate_no_credit">اعتباری در حساب شما نمانده است. در کنسول ارائه‌دهنده شارژ کنید.</string>
     <string name="error_translate_rate_limited">به سقف استفاده رسیدید. بعداً دوباره امتحان کنید.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">کسب‌وکار</string>
   <string name="api_key_clear">پاک کردن</string>
   <string name="error_unsupported_script">به نظر می‌رسد این متن به زبان %1$s است که از روی صفحه خوانده نمی‌شود. برای ترجمه به موتور Claude بروید یا اگر زبان دیگری است، زبان مبدأ را انتخاب کنید.</string>
+  <string name="key_save_failed">کلید در این دستگاه ذخیره نشد.</string>
+  <string name="error_screen_capture_unavailable">ضبط صفحه در این دستگاه در دسترس نیست.</string>
 </resources>

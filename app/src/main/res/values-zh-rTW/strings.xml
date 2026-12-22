@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">隱私權政策</string>
     <string name="settings_menu_privacy_options">廣告隱私權設定</string>
     <string name="ocr_model_preparing">正在準備翻譯引擎，請稍候。</string>
+    <string name="handle_hold_hint">請將指標停留在文字上，直到出現翻譯。</string>
     <string name="error_translate_invalid_key">API 金鑰無效。請在設定中檢查。</string>
     <string name="error_translate_no_credit">帳戶額度不足。請在供應商主控台儲值。</string>
     <string name="error_translate_rate_limited">已達使用上限。請稍後再試。</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">商務</string>
   <string name="api_key_clear">清除</string>
   <string name="error_unsupported_script">這看起來是%1$s文字，無法從螢幕讀取。請切換到 Claude 引擎進行翻譯；如果是其他語言，請手動選擇原文語言。</string>
+  <string name="key_save_failed">無法在此裝置上儲存金鑰。</string>
+  <string name="error_screen_capture_unavailable">此裝置無法使用螢幕錄製功能。</string>
 </resources>

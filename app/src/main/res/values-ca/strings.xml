@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Política de privadesa</string>
     <string name="settings_menu_privacy_options">Configuració de privadesa dels anuncis</string>
     <string name="ocr_model_preparing">S\'està preparant el motor de traducció. Espereu un moment.</string>
+    <string name="handle_hold_hint">Mantén el punter sobre el text fins que aparegui la traducció.</string>
     <string name="error_translate_invalid_key">La clau API no és vàlida. Comprova-la a la configuració.</string>
     <string name="error_translate_no_credit">No queden crèdits al compte. Recarrega a la consola del proveïdor.</string>
     <string name="error_translate_rate_limited">S\'ha arribat al límit d\'ús. Torna-ho a provar més tard.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Negocis</string>
   <string name="api_key_clear">Esborra</string>
   <string name="error_unsupported_script">Sembla text en %1$s, que no es pot llegir de la pantalla. Canvia al motor Claude per traduir-lo o tria l\'idioma d\'origen si és un altre idioma.</string>
+  <string name="key_save_failed">No s\'ha pogut desar la clau en aquest dispositiu.</string>
+  <string name="error_screen_capture_unavailable">La gravació de pantalla no està disponible en aquest dispositiu.</string>
 </resources>

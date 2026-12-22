@@ -106,10 +106,17 @@ class ApiKeyStore(private val secureKey: String, private val tag: String) {
     /** 설정에서 저장한 API 키. 없거나 공백이면 null. */
     fun get(context: Context): String? = SecureStore.get(context, secureKey)?.get()?.takeIf { it.isNotBlank() }
 
-    /** 설정에서 입력한 API 키를 암호화 저장한다. 빈 문자열 저장은 키 삭제로 동작한다. */
-    fun store(context: Context, apiKey: String) {
-        SecureStore.set(context, secureKey, apiKey.trim())
+    /** 설정에서 입력한 API 키를 암호화 저장한다. 빈 문자열은 키를 삭제한다. 기기의 키 저장소 오류로 저장하지 못하면 false. */
+    fun store(context: Context, apiKey: String): Boolean {
+        val trimmedKey = apiKey.trim()
+        val saved = if (trimmedKey.isEmpty()) {
+            SecureStore.remove(context, secureKey)
+            true
+        } else {
+            SecureStore.set(context, secureKey, trimmedKey)
+        }
         refresh(context)
-        Timber.tag(tag).i("storeApiKey saved (${apiKey.trim().length} chars)")
+        Timber.tag(tag).i("storeApiKey saved=$saved (${trimmedKey.length} chars)")
+        return saved
     }
 }

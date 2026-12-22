@@ -134,7 +134,8 @@ class TranslationErrorView : OverlayView() {
     }
 
     /**
-     * 주의: 호출부는 TargetHandleViewModel 의 직렬화된 collect 본문 한 곳뿐이어야 한다.
+     * 주의: 호출은 TargetHandleViewModel 안에서 서로 겹치지 않아야 한다. 지금은 번역 실패(직렬화된 collect 본문)와
+     * 대상을 찾지 못한 제스처(onGestureFailed) 두 곳이며, 대상이 있어야 앞의 것이, 없어야 뒤의 것이 오므로 한 제스처에 하나만 온다.
      * OverlayView.cast() 는 코루틴 스코프를 취소 없이 교체하므로, attach 전의 재-cast 가
      * 가능한 토폴로지가 되면 이전 타이머가 고아로 살아남는다. (아래 세대 토큰이
      * 표시 오동작은 막지만, 호출부 직렬성이 이 클래스의 전제다)
@@ -205,7 +206,8 @@ class TranslationErrorView : OverlayView() {
         val hPadding = dpToPx(H_PADDING_DP)
         val vPadding = dpToPx(V_PADDING_DP)
         val iconPx = dpToPx(ICON_DP)
-        val iconSpace = iconPx + dpToPx(ICON_GAP_DP)
+        // 엔진과 무관한 안내(핸들 사용법)는 로고가 없다
+        val iconSpace = if (translation.translationKitType != null) iconPx + dpToPx(ICON_GAP_DP) else 0
 
         // 내림 오차로 창이 텍스트보다 좁아져 의도치 않은 줄바꿈이 생기지 않도록 올림
         val textWidth = ceil(measureTextWidth(applicationContext, text, FONT_SIZE_SP)).toInt()

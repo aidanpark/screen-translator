@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">Kebijakan privasi</string>
   <string name="settings_menu_privacy_options">Setelan privasi iklan</string>
   <string name="ocr_model_preparing">Menyiapkan mesin terjemahan. Harap tunggu sebentar.</string>
+  <string name="handle_hold_hint">Tahan penunjuk di atas teks hingga terjemahan muncul.</string>
   <string name="error_translate_invalid_key">Kunci API tidak valid. Periksa di Setelan.</string>
   <string name="error_translate_no_credit">Kredit di akun habis. Isi ulang di konsol penyedia.</string>
   <string name="error_translate_rate_limited">Batas penggunaan tercapai. Coba lagi nanti.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Bisnis</string>
   <string name="api_key_clear">Hapus</string>
   <string name="error_unsupported_script">Ini tampaknya teks %1$s, yang tidak dapat dibaca dari layar. Beralihlah ke mesin Claude untuk menerjemahkannya, atau pilih bahasa sumber jika itu bahasa lain.</string>
+  <string name="key_save_failed">Kunci tidak dapat disimpan di perangkat ini.</string>
+  <string name="error_screen_capture_unavailable">Perekaman layar tidak tersedia di perangkat ini.</string>
 </resources>

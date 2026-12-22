@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">นโยบายความเป็นส่วนตัว</string>
   <string name="settings_menu_privacy_options">การตั้งค่าความเป็นส่วนตัวของโฆษณา</string>
   <string name="ocr_model_preparing">กำลังเตรียมเอนจินแปลภาษา โปรดรอสักครู่</string>
+  <string name="handle_hold_hint">วางตัวชี้ค้างไว้บนข้อความจนกว่าคำแปลจะปรากฏ</string>
   <string name="error_translate_invalid_key">คีย์ API ไม่ถูกต้อง ตรวจสอบในการตั้งค่า</string>
   <string name="error_translate_no_credit">ไม่มีเครดิตในบัญชี เติมได้ที่คอนโซลของผู้ให้บริการ</string>
   <string name="error_translate_rate_limited">ถึงขีดจำกัดการใช้งานแล้ว ลองใหม่ภายหลัง</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">ธุรกิจ</string>
   <string name="api_key_clear">ล้าง</string>
   <string name="error_unsupported_script">ดูเหมือนข้อความภาษา%1$s ซึ่งอ่านจากหน้าจอไม่ได้ เปลี่ยนไปใช้ Claude เพื่อแปล หรือเลือกภาษาต้นทางหากเป็นภาษาอื่น</string>
+  <string name="key_save_failed">บันทึกคีย์ในอุปกรณ์นี้ไม่ได้</string>
+  <string name="error_screen_capture_unavailable">การบันทึกหน้าจอไม่พร้อมใช้งานในอุปกรณ์นี้</string>
 </resources>

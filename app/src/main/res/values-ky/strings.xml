@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Купуялык саясаты</string>
     <string name="settings_menu_privacy_options">Жарнаманын купуялык жөндөөлөрү</string>
     <string name="ocr_model_preparing">Котормо кыймылдаткычы даярдалууда. Бир аз күтө туруңуз.</string>
+    <string name="handle_hold_hint">Котормо чыкканча көрсөткүчтү тексттин үстүндө кармап туруңуз.</string>
     <string name="error_translate_invalid_key">API ачкычы жараксыз. Аны жөндөөлөрдөн текшериңиз.</string>
     <string name="error_translate_no_credit">Аккаунтта кредит калган жок. Провайдердин консолунан толтуруңуз.</string>
     <string name="error_translate_rate_limited">Колдонуу чегине жетти. Кийинчерээк кайра аракет кылыңыз.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Бизнес</string>
   <string name="api_key_clear">Тазалоо</string>
   <string name="error_unsupported_script">Бул экрандан окулбаган %1$s текстине окшош. Которуу үчүн Claude кыймылдаткычына өтүңүз же башка тил болсо, баштапкы тилди тандаңыз.</string>
+  <string name="key_save_failed">Ачкычты бул түзмөктө сактоо мүмкүн болгон жок.</string>
+  <string name="error_screen_capture_unavailable">Экранды жаздыруу бул түзмөктө жеткиликсиз.</string>
 </resources>

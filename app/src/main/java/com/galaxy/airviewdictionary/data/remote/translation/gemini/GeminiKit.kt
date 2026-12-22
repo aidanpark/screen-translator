@@ -179,6 +179,6 @@ class GeminiKit @Inject constructor(
 
         fun getStoredApiKey(context: Context): String? = keys.get(context)
 
-        fun storeApiKey(context: Context, apiKey: String) = keys.store(context, apiKey)
+        fun storeApiKey(context: Context, apiKey: String): Boolean = keys.store(context, apiKey)
     }
 }

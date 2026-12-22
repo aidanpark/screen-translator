@@ -11,6 +11,7 @@ import android.view.GestureDetector
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.WindowManager
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -79,6 +80,7 @@ import kotlinx.coroutines.flow.first
 import timber.log.Timber
 import javax.inject.Singleton
 import kotlin.math.sqrt
+import kotlin.math.hypot
 
 
 /**
@@ -354,6 +356,8 @@ class TargetHandleView private constructor() : OverlayView() {
                 }
             })
 
+            /** 이보다 적게 움직이면 끈 것이 아니라 두드린 것이다. */
+            val touchSlop = ViewConfiguration.get(applicationContext).scaledTouchSlop
             var touchStartX = 0f
             var touchStartY = 0f
             var dragStartX = 0
@@ -389,6 +393,9 @@ class TargetHandleView private constructor() : OverlayView() {
 
                     MotionEvent.ACTION_MOVE -> {
                         val screenInfo: ScreenInfo = ScreenInfoHolder.get()
+                        if (hypot(event.rawX - touchStartX, event.rawY - touchStartY) > touchSlop) {
+                            viewModel.onHandleDragged()
+                        }
                         layoutParams.x = (dragStartX + (event.rawX - touchStartX)).toInt()
                         layoutParams.y = (dragStartY + (event.rawY - touchStartY)).toInt()
                         updateLayout(applicationContext)

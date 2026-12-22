@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Zásady ochrany osobných údajov</string>
     <string name="settings_menu_privacy_options">Nastavenia ochrany súkromia reklám</string>
     <string name="ocr_model_preparing">Pripravuje sa prekladový modul. Chvíľu počkajte, prosím.</string>
+    <string name="handle_hold_hint">Podržte ukazovateľ nad textom, kým sa nezobrazí preklad.</string>
     <string name="error_translate_invalid_key">Kľúč API je neplatný. Skontrolujte ho v nastaveniach.</string>
     <string name="error_translate_no_credit">Na účte nie sú kredity. Dobite ich v konzole poskytovateľa.</string>
     <string name="error_translate_rate_limited">Dosiahol sa limit používania. Skúste neskôr.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Biznis</string>
   <string name="api_key_clear">Vymazať</string>
   <string name="error_unsupported_script">Vyzerá to ako text v jazyku %1$s, ktorý sa nedá prečítať z obrazovky. Na preklad prepnite na Claude alebo vyberte zdrojový jazyk, ak ide o iný jazyk.</string>
+  <string name="key_save_failed">Kľúč sa na tomto zariadení nepodarilo uložiť.</string>
+  <string name="error_screen_capture_unavailable">Nahrávanie obrazovky nie je na tomto zariadení k dispozícii.</string>
 </resources>
 
 

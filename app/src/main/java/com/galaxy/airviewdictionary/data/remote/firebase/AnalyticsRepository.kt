@@ -19,6 +19,8 @@ object Event {
     const val TRANSLATE = "translate"
     const val TIME_TAKEN = "time_taken"
     const val AD_GATE = "ad_gate"
+    const val HANDLE_DRAG = "handle_drag"
+    const val RECOGNIZE_FAIL = "recognize_fail"
 }
 
 object Param {
@@ -41,9 +43,11 @@ object Param {
     const val TTS_VOICE = "TTSVoice"
     const val TTS_SPEECH_RATE = "TTSRate"
 
-    /** 광고 안내 팝업의 단계(`AdGateStage`)와 그 사유. */
+    /** 실패·이탈의 사유. */
+    const val REASON = "reason"
+
+    /** 광고 안내 팝업의 단계(`AdGateStage`). 사유는 [REASON]. */
     const val AD_STAGE = "stage"
-    const val AD_REASON = "reason"
     const val AD_FREE_MINUTES = "free_min"
     const val AD_FAILURE_STREAK = "streak"
 
@@ -150,9 +154,36 @@ class AnalyticsRepository @Inject constructor(@ApplicationContext val context: C
 
         firebaseAnalytics.logEvent(Event.AD_GATE) {
             param(Param.AD_STAGE, stage)
-            reason?.let { param(Param.AD_REASON, it) }
+            reason?.let { param(Param.REASON, it) }
             freeMinutes?.let { param(Param.AD_FREE_MINUTES, it.toLong()) }
             failureStreak?.let { param(Param.AD_FAILURE_STREAK, it.toLong()) }
+        }
+    }
+
+    @Volatile
+    private var handleDragReported = false
+
+    /**
+     * 핸들을 손으로 끌었다 — 설정 화면과 첫 글자 인식 사이의 이탈을 "끌지 않음" 과 "끌었으나 실패([recognizeFailReport])" 로 가른다.
+     * 사용자 수만 필요하므로 프로세스당 한 번만 남긴다(제스처마다 남기면 이벤트 수가 크게 늘어난다).
+     */
+    fun handleDragReport(textDetectMode: TextDetectMode) {
+        if (handleDragReported) return
+        handleDragReported = true
+        if (BuildConfig.DEBUG) return
+
+        firebaseAnalytics.logEvent(Event.HANDLE_DRAG) {
+            param(Param.TEXT_DETECT_MODE, textDetectMode.name)
+        }
+    }
+
+    /** 핸들을 끌었으나 번역할 글이 정해지지 않은 채 손을 뗐다. [reason] 은 `HandleGesture.Failure` 의 값이다. */
+    fun recognizeFailReport(reason: String, textDetectMode: TextDetectMode) {
+        if (BuildConfig.DEBUG) return
+
+        firebaseAnalytics.logEvent(Event.RECOGNIZE_FAIL) {
+            param(Param.REASON, reason)
+            param(Param.TEXT_DETECT_MODE, textDetectMode.name)
         }
     }
 

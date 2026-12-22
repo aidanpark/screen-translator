@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Политика приватности</string>
     <string name="settings_menu_privacy_options">Подешавања приватности огласа</string>
     <string name="ocr_model_preparing">Припрема се преводилачки мотор. Сачекајте тренутак.</string>
+    <string name="handle_hold_hint">Држите показивач изнад текста док се не појави превод.</string>
     <string name="error_translate_invalid_key">API кључ је неважећи. Проверите га у подешавањима.</string>
     <string name="error_translate_no_credit">Нема кредита на налогу. Допуните у конзоли добављача.</string>
     <string name="error_translate_rate_limited">Достигнут је лимит коришћења. Покушајте касније.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Пословно</string>
   <string name="api_key_clear">Обриши</string>
   <string name="error_unsupported_script">Ово изгледа као текст на језику %1$s, који се не може прочитати са екрана. За превод пређите на Claude или изаберите изворни језик ако је реч о другом језику.</string>
+  <string name="key_save_failed">Чување кључа на овом уређају није успело.</string>
+  <string name="error_screen_capture_unavailable">Снимање екрана није доступно на овом уређају.</string>
 </resources>
 
 

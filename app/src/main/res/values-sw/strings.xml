@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Sera ya faragha</string>
     <string name="settings_menu_privacy_options">Mipangilio ya faragha ya matangazo</string>
     <string name="ocr_model_preparing">Injini ya tafsiri inaandaliwa. Tafadhali subiri kidogo.</string>
+    <string name="handle_hold_hint">Shikilia kielekezi juu ya maandishi hadi tafsiri itokee.</string>
     <string name="error_translate_invalid_key">Ufunguo wa API si sahihi. Ukague katika Mipangilio.</string>
     <string name="error_translate_no_credit">Hakuna salio kwenye akaunti. Ongeza kwenye konsoli ya mtoa huduma.</string>
     <string name="error_translate_rate_limited">Kikomo cha matumizi kimefikiwa. Jaribu tena baadaye.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Biashara</string>
   <string name="api_key_clear">Futa</string>
   <string name="error_unsupported_script">Hii inaonekana kama maandishi ya %1$s, ambayo hayawezi kusomwa kutoka kwenye skrini. Badilisha hadi Claude ili kuyatafsiri, au chagua lugha chanzo kama ni lugha nyingine.</string>
+  <string name="key_save_failed">Imeshindwa kuhifadhi ufunguo kwenye kifaa hiki.</string>
+  <string name="error_screen_capture_unavailable">Kurekodi skrini hakupatikani kwenye kifaa hiki.</string>
 </resources>
 
 

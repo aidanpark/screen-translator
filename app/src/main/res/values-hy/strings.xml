@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Գաղտնիության քաղաքականություն</string>
     <string name="settings_menu_privacy_options">Գովազդի գաղտնիության կարգավորումներ</string>
     <string name="ocr_model_preparing">Թարգմանության շարժիչը պատրաստվում է։ Խնդրում ենք մի փոքր սպասել։</string>
+    <string name="handle_hold_hint">Պահեք ցուցիչը տեքստի վրա, մինչև հայտնվի թարգմանությունը։</string>
     <string name="error_translate_invalid_key">API բանալին անվավեր է։ Ստուգեք այն կարգավորումներում։</string>
     <string name="error_translate_no_credit">Հաշվում կրեդիտներ չկան։ Համալրեք մատակարարի վահանակում։</string>
     <string name="error_translate_rate_limited">Օգտագործման սահմանը սպառվել է։ Փորձեք ավելի ուշ։</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Բիզնես</string>
   <string name="api_key_clear">Մաքրել</string>
   <string name="error_unsupported_script">Սա կարծես %1$s տեքստ է, որը հնարավոր չէ կարդալ էկրանից։ Թարգմանելու համար անցեք Claude շարժիչին կամ ընտրեք սկզբնաղբյուր լեզուն, եթե այլ լեզու է։</string>
+  <string name="key_save_failed">Չհաջողվեց պահել բանալին այս սարքում։</string>
+  <string name="error_screen_capture_unavailable">Էկրանի տեսագրումը հասանելի չէ այս սարքում։</string>
 </resources>
 
 

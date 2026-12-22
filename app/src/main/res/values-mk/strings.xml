@@ -100,6 +100,7 @@
   <string name="settings_menu_privacy_policy">Политика за приватност</string>
   <string name="settings_menu_privacy_options">Поставки за приватност на рекламите</string>
   <string name="ocr_model_preparing">Се подготвува преведувачкиот мотор. Ве молиме почекајте малку.</string>
+  <string name="handle_hold_hint">Држете го покажувачот над текстот додека не се појави преводот.</string>
   <string name="error_translate_invalid_key">API клучот е неважечки. Проверете го во поставките.</string>
   <string name="error_translate_no_credit">Нема кредити на сметката. Дополнете во конзолата на давателот.</string>
   <string name="error_translate_rate_limited">Достигнат е лимитот на користење. Обидете се подоцна.</string>
@@ -124,4 +125,6 @@
     <string name="translation_domain_business">Бизнис</string>
   <string name="api_key_clear">Исчисти</string>
   <string name="error_unsupported_script">Ова изгледа како текст на %1$s, кој не може да се прочита од екранот. Префрлете се на Claude за да го преведете, или изберете изворен јазик ако е друг јазик.</string>
+  <string name="key_save_failed">Клучот не можеше да се зачува на овој уред.</string>
+  <string name="error_screen_capture_unavailable">Снимањето на екранот не е достапно на овој уред.</string>
 </resources>

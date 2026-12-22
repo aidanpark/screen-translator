@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Pravila o privatnosti</string>
     <string name="settings_menu_privacy_options">Postavke privatnosti oglasa</string>
     <string name="ocr_model_preparing">Priprema se prevoditeljski modul. Pričekajte trenutak.</string>
+    <string name="handle_hold_hint">Držite pokazivač iznad teksta dok se ne pojavi prijevod.</string>
     <string name="error_translate_invalid_key">API ključ nije valjan. Provjerite ga u postavkama.</string>
     <string name="error_translate_no_credit">Na računu nema kredita. Nadoplatite u konzoli pružatelja.</string>
     <string name="error_translate_rate_limited">Dosegnuto je ograničenje korištenja. Pokušajte kasnije.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Poslovno</string>
   <string name="api_key_clear">Očisti</string>
   <string name="error_unsupported_script">Čini se da je ovo tekst na jeziku %1$s, koji se ne može pročitati sa zaslona. Za prijevod prijeđite na Claude ili odaberite izvorni jezik ako je riječ o drugom jeziku.</string>
+  <string name="key_save_failed">Ključ nije bilo moguće spremiti na ovom uređaju.</string>
+  <string name="error_screen_capture_unavailable">Snimanje zaslona nije dostupno na ovom uređaju.</string>
 </resources>

@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">سياسة الخصوصية</string>
   <string name="settings_menu_privacy_options">إعدادات خصوصية الإعلانات</string>
   <string name="ocr_model_preparing">جارٍ تجهيز محرك الترجمة. يُرجى الانتظار قليلًا.</string>
+  <string name="handle_hold_hint">أبقِ المؤشر فوق النص حتى تظهر الترجمة.</string>
   <string name="error_translate_invalid_key">مفتاح API غير صالح. تحقق منه في الإعدادات.</string>
   <string name="error_translate_no_credit">لا يوجد رصيد في حسابك. أعد الشحن من لوحة تحكم المزوّد.</string>
   <string name="error_translate_rate_limited">تم بلوغ حد الاستخدام. يُرجى المحاولة لاحقًا.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">أعمال</string>
   <string name="api_key_clear">مسح</string>
   <string name="error_unsupported_script">يبدو أن هذا نص باللغة %1$s، ولا يمكن قراءته من الشاشة. انتقل إلى محرك Claude لترجمته، أو اختر لغة المصدر إذا كانت لغة أخرى.</string>
+  <string name="key_save_failed">تعذّر حفظ المفتاح على هذا الجهاز.</string>
+  <string name="error_screen_capture_unavailable">تسجيل الشاشة غير متاح على هذا الجهاز.</string>
 </resources>
 
 

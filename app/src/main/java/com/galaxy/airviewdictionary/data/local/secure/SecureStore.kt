@@ -7,7 +7,6 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import timber.log.Timber
 import java.security.KeyStore
-import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -74,12 +73,25 @@ object SecureStore {
         }
     }
 
-    // store plainText
-    fun set(context: Context, key: String, plainText: String) {
-        val secretKey = getOrCreateSecretKey()
-        val cipher = Cipher.getInstance(AES_MODE).apply { init(Cipher.ENCRYPT_MODE, secretKey) }
-        val encryptedData = cipher.doFinal(plainText.toByteArray())
-        val iv = cipher.iv
+    /**
+     * 암호화하여 저장한다. 저장했으면 true, 기기의 키 저장소가 동작하지 않아 저장하지 못했으면 false.
+     *
+     * 일부 기기는 키 생성이나 조회에서 ProviderException · KeyStoreException 등을 던진다. 예외 종류가 기기마다 다르므로
+     * 모두 처리한다. 처리하지 않으면 최초 사용 시각을 기록하는 단계에서 앱이 종료되어 앱을 사용할 수 없다
+     * (2026-12 Crashlytics, 2.8.15 "Keystore key generation failed").
+     */
+    fun set(context: Context, key: String, plainText: String): Boolean {
+        val encryptedData: ByteArray
+        val iv: ByteArray
+        try {
+            val secretKey = getOrCreateSecretKey()
+            val cipher = Cipher.getInstance(AES_MODE).apply { init(Cipher.ENCRYPT_MODE, secretKey) }
+            encryptedData = cipher.doFinal(plainText.toByteArray())
+            iv = cipher.iv
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "set failed: $key")
+            return false
+        }
 
         val targetContext = context.createDeviceProtectedStorageContext()
         val prefs = targetContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -87,13 +99,23 @@ object SecureStore {
             putString(key, Base64.encodeToString(encryptedData, Base64.DEFAULT))
             putString(key + IV_SUFFIX, Base64.encodeToString(iv, Base64.DEFAULT))
         }
+        return true
     }
 
-    fun set(context: Context, key: String, plainText: SecureString) {
-        set(context, key, plainText.get())
+    fun set(context: Context, key: String, plainText: SecureString): Boolean {
+        return set(context, key, plainText.get())
     }
 
-    // retrieve plainText
+    /** 저장된 값을 삭제한다. 암호화를 거치지 않으므로 키 저장소가 동작하지 않는 기기에서도 삭제된다. */
+    fun remove(context: Context, key: String) {
+        val targetContext = context.createDeviceProtectedStorageContext()
+        targetContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit {
+            remove(key)
+            remove(key + IV_SUFFIX)
+        }
+    }
+
+    /** 저장된 값을 복호화하여 반환한다. 값이 없거나, 키 저장소 오류 등으로 복호화하지 못하면 null. */
     fun get(context: Context, key: String): SecureString? {
         val targetContext = context.createDeviceProtectedStorageContext()
         val prefs = targetContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -109,7 +131,8 @@ object SecureStore {
             }
             Timber.tag(TAG).d("get $context, $key")
             SecureString(String(cipher.doFinal(encryptedData)))
-        } catch (e: AEADBadTagException) {
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "get failed: $key")
             null
         }
     }

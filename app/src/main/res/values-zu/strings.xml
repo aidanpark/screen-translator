@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Inqubomgomo yobumfihlo</string>
     <string name="settings_menu_privacy_options">Izilungiselelo zobumfihlo bezikhangiso</string>
     <string name="ocr_model_preparing">Kulungiswa injini yokuhumusha. Sicela ulinde isikhashana.</string>
+    <string name="handle_hold_hint">Bamba isikhombi phezu kombhalo kuze kuvele ukuhumusha.</string>
     <string name="error_translate_invalid_key">Ukhiye we-API awuvumelekile. Wuhlole kuzilungiselelo.</string>
     <string name="error_translate_no_credit">Awunamakhredithi ku-akhawunti. Faka kukhonsoli yomhlinzeki.</string>
     <string name="error_translate_rate_limited">Kufinyelelwe umkhawulo wokusebenzisa. Zama futhi kamuva.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Ibhizinisi</string>
   <string name="api_key_clear">Sula</string>
   <string name="error_unsupported_script">Lokhu kubukeka njengombhalo we-%1$s, ongakwazi ukufundwa esikrinini. Shintshela enjinini ye-Claude ukuze uwuhumushe, noma ukhethe ulimi lomthombo uma kungolunye ulimi.</string>
+  <string name="key_save_failed">Ukhiye awukwazanga ukulondolozwa kule divayisi.</string>
+  <string name="error_screen_capture_unavailable">Ukurekhoda isikrini akutholakali kule divayisi.</string>
 </resources>

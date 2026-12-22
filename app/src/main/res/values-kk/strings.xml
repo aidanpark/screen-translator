@@ -100,6 +100,7 @@
     <string name="settings_menu_privacy_policy">Құпиялылық саясаты</string>
     <string name="settings_menu_privacy_options">Жарнама құпиялылығы параметрлері</string>
     <string name="ocr_model_preparing">Аударма жүйесі дайындалуда. Сәл күте тұрыңыз.</string>
+    <string name="handle_hold_hint">Аударма шыққанша көрсеткішті мәтіннің үстінде ұстап тұрыңыз.</string>
     <string name="error_translate_invalid_key">API кілті жарамсыз. Оны параметрлерден тексеріңіз.</string>
     <string name="error_translate_no_credit">Есептік жазбада кредит қалмады. Провайдер консолінде толтырыңыз.</string>
     <string name="error_translate_rate_limited">Пайдалану шегіне жетті. Кейінірек қайталап көріңіз.</string>
@@ -124,4 +125,6 @@
     <string name="translation_domain_business">Бизнес</string>
   <string name="api_key_clear">Тазалау</string>
   <string name="error_unsupported_script">Бұл экраннан оқылмайтын %1$s мәтініне ұқсайды. Аудару үшін Claude қозғалтқышына ауысыңыз немесе басқа тіл болса, бастапқы тілді таңдаңыз.</string>
+  <string name="key_save_failed">Кілтті бұл құрылғыда сақтау мүмкін болмады.</string>
+  <string name="error_screen_capture_unavailable">Экранды жазу бұл құрылғыда қолжетімді емес.</string>
 </resources>

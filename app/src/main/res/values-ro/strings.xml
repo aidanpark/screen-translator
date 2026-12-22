@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Politica de confidențialitate</string>
     <string name="settings_menu_privacy_options">Setări de confidențialitate pentru reclame</string>
     <string name="ocr_model_preparing">Se pregătește motorul de traducere. Așteptați un moment.</string>
+    <string name="handle_hold_hint">Ține indicatorul deasupra textului până când apare traducerea.</string>
     <string name="error_translate_invalid_key">Cheia API nu este validă. Verificați-o în setări.</string>
     <string name="error_translate_no_credit">Nu mai aveți credite în cont. Reîncărcați în consola furnizorului.</string>
     <string name="error_translate_rate_limited">Limita de utilizare a fost atinsă. Încercați mai târziu.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Afaceri</string>
   <string name="api_key_clear">Șterge</string>
   <string name="error_unsupported_script">Pare un text în %1$s, care nu poate fi citit de pe ecran. Treceți la motorul Claude pentru a-l traduce sau alegeți limba sursă dacă este altă limbă.</string>
+  <string name="key_save_failed">Cheia nu a putut fi salvată pe acest dispozitiv.</string>
+  <string name="error_screen_capture_unavailable">Înregistrarea ecranului nu este disponibilă pe acest dispozitiv.</string>
 </resources>

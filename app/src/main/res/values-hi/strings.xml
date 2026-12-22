@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">गोपनीयता नीति</string>
   <string name="settings_menu_privacy_options">विज्ञापन निजता सेटिंग</string>
   <string name="ocr_model_preparing">अनुवाद इंजन तैयार हो रहा है। कृपया थोड़ी प्रतीक्षा करें।</string>
+  <string name="handle_hold_hint">अनुवाद दिखने तक पॉइंटर को टेक्स्ट पर रोके रखें।</string>
   <string name="error_translate_invalid_key">API कुंजी अमान्य है। सेटिंग्स में जाँचें।</string>
   <string name="error_translate_no_credit">खाते में क्रेडिट नहीं बचा। प्रदाता के कंसोल में रिचार्ज करें।</string>
   <string name="error_translate_rate_limited">उपयोग सीमा पूरी हो गई। बाद में फिर प्रयास करें।</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">व्यवसाय</string>
   <string name="api_key_clear">साफ़ करें</string>
   <string name="error_unsupported_script">यह %1$s पाठ जैसा लगता है, जिसे स्क्रीन से पढ़ा नहीं जा सकता। अनुवाद के लिए Claude इंजन पर जाएँ, या कोई और भाषा हो तो स्रोत भाषा चुनें।</string>
+  <string name="key_save_failed">इस डिवाइस पर कुंजी सेव नहीं की जा सकी।</string>
+  <string name="error_screen_capture_unavailable">इस डिवाइस पर स्क्रीन रिकॉर्डिंग उपलब्ध नहीं है।</string>
 </resources>

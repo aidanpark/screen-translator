@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">គោលការណ៍ឯកជនភាព</string>
     <string name="settings_menu_privacy_options">ការកំណត់ឯកជនភាពពាណិជ្ជកម្ម</string>
     <string name="ocr_model_preparing">កំពុងរៀបចំម៉ាស៊ីនបកប្រែ។ សូមរង់ចាំបន្តិច។</string>
+    <string name="handle_hold_hint">សូមដាក់ទ្រនិចលើអត្ថបទរហូតដល់ការបកប្រែបង្ហាញឡើង។</string>
     <string name="error_translate_invalid_key">សោ API មិនត្រឹមត្រូវទេ។ ពិនិត្យវានៅក្នុងការកំណត់។</string>
     <string name="error_translate_no_credit">គ្មានឥណទាននៅក្នុងគណនីទេ។ បញ្ចូលនៅក្នុងកុងសូលអ្នកផ្តល់សេវា។</string>
     <string name="error_translate_rate_limited">បានដល់ដែនកំណត់ប្រើប្រាស់។ សូមព្យាយាមម្តងទៀតពេលក្រោយ។</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">អាជីវកម្ម</string>
   <string name="api_key_clear">សម្អាត</string>
   <string name="error_unsupported_script">នេះហាក់ដូចជាអត្ថបទ%1$s ដែលមិនអាចអានពីអេក្រង់បាន។ ប្ដូរទៅម៉ាស៊ីន Claude ដើម្បីបកប្រែ ឬជ្រើសរើសភាសាប្រភព ប្រសិនបើជាភាសាផ្សេង។</string>
+  <string name="key_save_failed">មិនអាចរក្សាទុកសោនៅលើឧបករណ៍នេះបានទេ។</string>
+  <string name="error_screen_capture_unavailable">ការថតអេក្រង់មិនមាននៅលើឧបករណ៍នេះទេ។</string>
 </resources>

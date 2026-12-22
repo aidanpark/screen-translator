@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Privaatsuspoliitika</string>
     <string name="settings_menu_privacy_options">Reklaami privaatsusseaded</string>
     <string name="ocr_model_preparing">Tõlkemootori ettevalmistamine. Palun oota hetk.</string>
+    <string name="handle_hold_hint">Hoidke kursorit teksti kohal, kuni ilmub tõlge.</string>
     <string name="error_translate_invalid_key">API võti on kehtetu. Kontrolli seda seadetes.</string>
     <string name="error_translate_no_credit">Kontol pole krediiti. Lisa seda teenusepakkuja konsoolis.</string>
     <string name="error_translate_rate_limited">Kasutuslimiit on täis. Proovi hiljem uuesti.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Äri</string>
   <string name="api_key_clear">Tühjenda</string>
   <string name="error_unsupported_script">See näib olevat %1$s tekst, mida ei saa ekraanilt lugeda. Tõlkimiseks vahetage Claude\'i mootori vastu või valige lähtekeel, kui see on mõni muu keel.</string>
+  <string name="key_save_failed">Võtit ei saanud sellesse seadmesse salvestada.</string>
+  <string name="error_screen_capture_unavailable">Ekraani salvestamine pole selles seadmes saadaval.</string>
 </resources>
 
 

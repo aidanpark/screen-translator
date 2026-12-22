@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Πολιτική απορρήτου</string>
     <string name="settings_menu_privacy_options">Ρυθμίσεις απορρήτου διαφημίσεων</string>
     <string name="ocr_model_preparing">Προετοιμασία της μηχανής μετάφρασης. Περιμένετε λίγο.</string>
+    <string name="handle_hold_hint">Κρατήστε τον δείκτη πάνω στο κείμενο μέχρι να εμφανιστεί η μετάφραση.</string>
     <string name="error_translate_invalid_key">Το κλειδί API δεν είναι έγκυρο. Ελέγξτε το στις ρυθμίσεις.</string>
     <string name="error_translate_no_credit">Δεν υπάρχουν μονάδες στον λογαριασμό. Κάντε ανανέωση στην κονσόλα του παρόχου.</string>
     <string name="error_translate_rate_limited">Συμπληρώθηκε το όριο χρήσης. Δοκιμάστε ξανά αργότερα.</string>
@@ -123,6 +124,8 @@
     <string name="translation_domain_business">Επιχειρήσεις</string>
   <string name="api_key_clear">Διαγραφή</string>
   <string name="error_unsupported_script">Φαίνεται κείμενο σε %1$s, που δεν μπορεί να διαβαστεί από την οθόνη. Αλλάξτε στη μηχανή Claude για μετάφραση ή επιλέξτε τη γλώσσα προέλευσης αν είναι άλλη γλώσσα.</string>
+  <string name="key_save_failed">Δεν ήταν δυνατή η αποθήκευση του κλειδιού σε αυτήν τη συσκευή.</string>
+  <string name="error_screen_capture_unavailable">Η εγγραφή οθόνης δεν είναι διαθέσιμη σε αυτήν τη συσκευή.</string>
 </resources>
 
 

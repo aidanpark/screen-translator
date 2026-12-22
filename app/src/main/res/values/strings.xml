@@ -121,6 +121,7 @@
     <string name="detect_mode_description_word">Point at a word to translate it instantly.</string>
     <string name="detect_mode_description_fixed_area">You can continuously translate fixed areas, such as movie subtitles.</string>
     <string name="ocr_model_preparing">Preparing the translation engine. Please wait a moment.</string>
+    <string name="handle_hold_hint">Hold the pointer over the text until the translation appears.</string>
 
     <!-- 번역 API 실패 원인 안내 (무소음 실패 방지) -->
     <string name="error_translate_invalid_key">API key is invalid. Check it in Settings.</string>
@@ -133,4 +134,6 @@
     <string name="key_saved_credit_hint">Key verified. Translation also requires credits or free quota on your account.</string>
     <string name="api_key_clear">Clear</string>
     <string name="error_unsupported_script">This looks like %1$s text, which can\'t be read from the screen. Switch to the Claude engine to translate it, or choose the source language if it\'s another language.</string>
+    <string name="key_save_failed">The key could not be saved on this device.</string>
+    <string name="error_screen_capture_unavailable">Screen recording is not available on this device.</string>
 </resources>

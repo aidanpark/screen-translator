@@ -180,8 +180,6 @@ import com.galaxy.airviewdictionary.ui.screen.overlay.targethandle.TargetHandleV
 import com.galaxy.airviewdictionary.ui.screen.overlay.voicelist.VoiceListView
 import com.galaxy.airviewdictionary.ui.screen.permissions.ScreenCapturePermissionRequesterActivity
 import com.galaxy.airviewdictionary.ui.theme.ScreenTranslatorTheme
-import com.google.firebase.Firebase
-import com.google.firebase.analytics.analytics
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -673,7 +671,6 @@ class SettingsActivity : AVDActivity() {
                             )
 
                             coroutineScope.launch {
-                                Firebase.analytics.setAnalyticsCollectionEnabled(false)
                                 delay(200L)
                                 finish()
 //                            moveTaskToBack(true)
@@ -2207,7 +2204,11 @@ class SettingsActivity : AVDActivity() {
             coroutineScope.launch {
                 when (DeepLKit.validateApiKey(trimmedKey)) {
                     KeyValidationResult.VALID -> {
-                        DeepLKit.storeApiKey(context, trimmedKey)
+                        if (!DeepLKit.storeApiKey(context, trimmedKey)) {
+                            isValidating = false
+                            Toast.makeText(context, context.getString(R.string.key_save_failed), Toast.LENGTH_LONG).show()
+                            return@launch
+                        }
                         onDismissRequest()
                     }
 
@@ -2217,7 +2218,11 @@ class SettingsActivity : AVDActivity() {
                     }
 
                     KeyValidationResult.NETWORK_ERROR -> {
-                        DeepLKit.storeApiKey(context, trimmedKey)
+                        if (!DeepLKit.storeApiKey(context, trimmedKey)) {
+                            isValidating = false
+                            Toast.makeText(context, context.getString(R.string.key_save_failed), Toast.LENGTH_LONG).show()
+                            return@launch
+                        }
                         Toast.makeText(context, getString(R.string.deepl_key_network_error), Toast.LENGTH_LONG).show()
                         onDismissRequest()
                     }
@@ -2363,7 +2368,7 @@ class SettingsActivity : AVDActivity() {
         val urlApiKeys: String,
         val urlBilling: String,
         val storedKey: (Context) -> String?,
-        val storeKey: (Context, String) -> Unit,
+        val storeKey: (Context, String) -> Boolean,
         val validate: suspend (String) -> KeyValidationResult,
         val models: () -> List<String>,
         val modelFlow: Flow<String?>,
@@ -2493,7 +2498,11 @@ class SettingsActivity : AVDActivity() {
             coroutineScope.launch {
                 when (spec.validate(trimmedKey)) {
                     KeyValidationResult.VALID -> {
-                        spec.storeKey(context, trimmedKey)
+                        if (!spec.storeKey(context, trimmedKey)) {
+                            isValidating = false
+                            Toast.makeText(context, context.getString(R.string.key_save_failed), Toast.LENGTH_LONG).show()
+                            return@launch
+                        }
                         // 키 유효 ≠ 크레딧 보유 — 기대치를 미리 맞춰 "앱 고장" 오해를 줄인다
                         Toast.makeText(context, context.getString(R.string.key_saved_credit_hint), Toast.LENGTH_LONG).show()
                         onDismissRequest()
@@ -2505,7 +2514,11 @@ class SettingsActivity : AVDActivity() {
                     }
 
                     KeyValidationResult.NETWORK_ERROR -> {
-                        spec.storeKey(context, trimmedKey)
+                        if (!spec.storeKey(context, trimmedKey)) {
+                            isValidating = false
+                            Toast.makeText(context, context.getString(R.string.key_save_failed), Toast.LENGTH_LONG).show()
+                            return@launch
+                        }
                         Toast.makeText(context, getString(R.string.deepl_key_network_error), Toast.LENGTH_LONG).show()
                         onDismissRequest()
                     }

@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Политика за поверителност</string>
     <string name="settings_menu_privacy_options">Настройки за поверителност на рекламите</string>
     <string name="ocr_model_preparing">Подготвя се механизмът за превод. Моля, изчакайте малко.</string>
+    <string name="handle_hold_hint">Задръжте показалеца върху текста, докато се появи преводът.</string>
     <string name="error_translate_invalid_key">API ключът е невалиден. Проверете го в настройките.</string>
     <string name="error_translate_no_credit">Нямате кредити в акаунта. Заредете от конзолата на доставчика.</string>
     <string name="error_translate_rate_limited">Достигнат е лимитът на използване. Опитайте по-късно.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Бизнес</string>
   <string name="api_key_clear">Изчистване</string>
   <string name="error_unsupported_script">Това изглежда като текст на %1$s, който не може да се прочете от екрана. Превключете на Claude, за да го преведете, или изберете изходния език, ако е друг език.</string>
+  <string name="key_save_failed">Ключът не можа да бъде запазен на това устройство.</string>
+  <string name="error_screen_capture_unavailable">Записването на екрана не е налично на това устройство.</string>
 </resources>

@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">गोपनीयता धोरण</string>
     <string name="settings_menu_privacy_options">जाहिरात गोपनीयता सेटिंग्ज</string>
     <string name="ocr_model_preparing">भाषांतर इंजिन तयार होत आहे. कृपया थोडी प्रतीक्षा करा.</string>
+    <string name="handle_hold_hint">भाषांतर दिसेपर्यंत पॉइंटर मजकुरावर धरून ठेवा.</string>
     <string name="error_translate_invalid_key">API की अवैध आहे. सेटिंग्जमध्ये तपासा.</string>
     <string name="error_translate_no_credit">खात्यात क्रेडिट शिल्लक नाही. प्रदात्याच्या कन्सोलमध्ये टॉप-अप करा.</string>
     <string name="error_translate_rate_limited">वापर मर्यादा गाठली. नंतर पुन्हा प्रयत्न करा.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">व्यवसाय</string>
   <string name="api_key_clear">साफ करा</string>
   <string name="error_unsupported_script">हा %1$s मजकूर दिसतो, जो स्क्रीनवरून वाचता येत नाही. भाषांतरासाठी Claude इंजिनवर जा, किंवा दुसरी भाषा असल्यास मूळ भाषा निवडा.</string>
+  <string name="key_save_failed">या डिव्हाइसवर की सेव्ह करता आली नाही.</string>
+  <string name="error_screen_capture_unavailable">या डिव्हाइसवर स्क्रीन रेकॉर्डिंग उपलब्ध नाही.</string>
 </resources>

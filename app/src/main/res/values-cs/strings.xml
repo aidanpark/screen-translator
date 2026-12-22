@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="settings_menu_privacy_options">Nastavení soukromí reklam</string>
     <string name="ocr_model_preparing">Připravuje se překladový modul. Chvíli počkejte, prosím.</string>
+    <string name="handle_hold_hint">Podržte ukazatel nad textem, dokud se nezobrazí překlad.</string>
     <string name="error_translate_invalid_key">Klíč API je neplatný. Zkontrolujte ho v nastavení.</string>
     <string name="error_translate_no_credit">Na účtu nezbývají kredity. Dobijte je v konzoli poskytovatele.</string>
     <string name="error_translate_rate_limited">Bylo dosaženo limitu využití. Zkuste to později.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Byznys</string>
   <string name="api_key_clear">Vymazat</string>
   <string name="error_unsupported_script">Vypadá to jako text v jazyce %1$s, který nelze přečíst z obrazovky. Pro překlad přepněte na Claude, nebo vyberte zdrojový jazyk, pokud jde o jiný jazyk.</string>
+  <string name="key_save_failed">Klíč se na tomto zařízení nepodařilo uložit.</string>
+  <string name="error_screen_capture_unavailable">Záznam obrazovky není na tomto zařízení k dispozici.</string>
 </resources>

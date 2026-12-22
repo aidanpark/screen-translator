@@ -99,6 +99,7 @@
   <string name="settings_menu_privacy_policy">プライバシーポリシー</string>
   <string name="settings_menu_privacy_options">広告のプライバシー設定</string>
   <string name="ocr_model_preparing">翻訳エンジンを準備しています。しばらくお待ちください。</string>
+  <string name="handle_hold_hint">翻訳が表示されるまで、ポインターを文字の上に置いたままにしてください。</string>
   <string name="error_translate_invalid_key">APIキーが無効です。設定で確認してください。</string>
   <string name="error_translate_no_credit">アカウントのクレジットがありません。提供元のコンソールでチャージしてください。</string>
   <string name="error_translate_rate_limited">利用上限に達しました。しばらくしてからお試しください。</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">ビジネス</string>
   <string name="api_key_clear">クリア</string>
   <string name="error_unsupported_script">これは%1$sの文字のようで、画面から読み取れません。翻訳するには Claude エンジンに切り替えるか、別の言語の場合は原文の言語を選択してください。</string>
+  <string name="key_save_failed">このデバイスにキーを保存できませんでした。</string>
+  <string name="error_screen_capture_unavailable">このデバイスでは画面の録画を利用できません。</string>
 </resources>

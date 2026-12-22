@@ -99,6 +99,7 @@
     <string name="settings_menu_privacy_policy">Politika e privatësisë</string>
     <string name="settings_menu_privacy_options">Cilësimet e privatësisë së reklamave</string>
     <string name="ocr_model_preparing">Motori i përkthimit po përgatitet. Ju lutemi prisni pak.</string>
+    <string name="handle_hold_hint">Mbaje treguesin mbi tekst derisa të shfaqet përkthimi.</string>
     <string name="error_translate_invalid_key">Çelësi API është i pavlefshëm. Kontrollojeni te cilësimet.</string>
     <string name="error_translate_no_credit">Nuk kanë mbetur kredite në llogari. Rimbushni në konsolën e ofruesit.</string>
     <string name="error_translate_rate_limited">U arrit kufiri i përdorimit. Provoni më vonë.</string>
@@ -123,4 +124,6 @@
     <string name="translation_domain_business">Biznes</string>
   <string name="api_key_clear">Pastro</string>
   <string name="error_unsupported_script">Kjo duket si tekst në %1$s, që nuk mund të lexohet nga ekrani. Kaloni te motori Claude për ta përkthyer, ose zgjidhni gjuhën burimore nëse është gjuhë tjetër.</string>
+  <string name="key_save_failed">Çelësi nuk mund të ruhej në këtë pajisje.</string>
+  <string name="error_screen_capture_unavailable">Regjistrimi i ekranit nuk ofrohet në këtë pajisje.</string>
 </resources>
