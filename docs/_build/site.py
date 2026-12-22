@@ -56,10 +56,10 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer>
 
 UI = {
  "en": dict(name="Screen Translate", nav=["Games","Manga","Chat","User guide"], other="한국어", get="Get it on Google Play",
-   need="Free with ads. Android 8.0 or later.", steps="How to do it", limits="What it can’t do", faq="Questions", more="Other uses",
+   need="Free. One short ad, then no ads until you close the app. Android 8.0 or later.", steps="How to do it", limits="What it can’t do", faq="Questions", more="Other uses",
    demo="Illustration made for this page, not a screenshot of a real title or conversation.", privacy="Privacy policy", src="Source code", upd="Checked against version 2.8.16, December 2026."),
  "ko": dict(name="화면 번역", nav=["게임","만화","채팅","사용법"], other="English", get="Google Play에서 받기",
-   need="광고를 포함한 무료 앱입니다. Android 8.0 이상에서 동작합니다.", steps="사용 방법", limits="할 수 없는 일", faq="자주 묻는 질문", more="다른 용도",
+   need="무료입니다. 짧은 광고 1편을 보면 앱을 닫을 때까지 광고가 없습니다. Android 8.0 이상에서 동작합니다.", steps="사용 방법", limits="할 수 없는 일", faq="자주 묻는 질문", more="다른 용도",
    demo="이 페이지를 위해 만든 예시 화면이며, 실제 작품이나 대화의 화면이 아닙니다.", privacy="개인정보처리방침", src="소스 코드", upd="2026년 12월, 2.8.16 버전을 기준으로 확인했습니다."),
 }
 
