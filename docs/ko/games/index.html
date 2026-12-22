@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android에서 일본어·중국어·영어 게임을 번역하는 방법</title>
+<meta name="description" content="번역되지 않은 Android 게임을 플레이하면서 번역하는 방법입니다. 무료 앱 화면 번역으로 메뉴를 가리키거나 대사창에 영역을 고정합니다. 사용 방법, 지원 언어, 한계를 설명합니다.">
+<link rel="canonical" href="https://aidanpark.github.io/screen-translator/ko/games/">
+<link rel="alternate" hreflang="en" href="https://aidanpark.github.io/screen-translator/games/">
+<link rel="alternate" hreflang="ko" href="https://aidanpark.github.io/screen-translator/ko/games/">
+<link rel="alternate" hreflang="x-default" href="https://aidanpark.github.io/screen-translator/games/">
+<link rel="icon" href="/screen-translator/media/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Android에서 일본어·중국어·영어 게임을 번역하는 방법">
+<meta property="og:description" content="번역되지 않은 Android 게임을 플레이하면서 번역하는 방법입니다. 무료 앱 화면 번역으로 메뉴를 가리키거나 대사창에 영역을 고정합니다. 사용 방법, 지원 언어, 한계를 설명합니다.">
+<meta property="og:url" content="https://aidanpark.github.io/screen-translator/ko/games/">
+<meta property="og:image" content="https://aidanpark.github.io/screen-translator/media/demo.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Screen Translate: OCR & Live", "operatingSystem": "Android 8.0+", "applicationCategory": "UtilitiesApplication", "description": "화면 번역은 다른 앱 위에서 화면의 글자를 번역하는 무료 Android 앱입니다. 단어, 문장, 문단을 가리키면 그 옆에 번역이 표시됩니다. 복사할 필요가 없습니다.", "url": "https://aidanpark.github.io/screen-translator/ko/", "downloadUrl": "https://play.google.com/store/apps/details?id=com.galaxy.airviewdictionary", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "BoxBee Corp.", "url": "https://aidanpark.github.io/"}}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121413);--ink:light-dark(#17201c,#edf2ef);--soft:light-dark(#56635d,#a5b2ab);
+--field:light-dark(#ffb323,#ffb323);--panel:light-dark(#f3f5f4,#1d211f);--line:light-dark(#d9dfdc,#343b37);--act:light-dark(#00704e,#5fd3a8)}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;overflow-x:clip}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--act)}img,video{max-width:100%;height:auto;display:block}
+nav,main>section,footer{padding-inline:max(5vw,18px)}
+nav>div,main>section>div,footer>div{max-width:1080px;margin-inline:auto}
+nav{background:#ffb323}nav>div{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
+nav a{color:#231700;text-decoration:none;font-size:15px;padding:8px 0}nav a:hover{text-decoration:underline}
+nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;margin-inline-end:auto}nav img{width:32px;height:32px;border-radius:8px}
+nav [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.hero{background:#ffb323;color:#231700}.hero>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 52px;align-items:center;padding-block:36px 56px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+:lang(ko) h1{line-height:1.22}
+.hero p{font-size:19px;margin-top:18px;max-width:34em}.hero .note{font-size:15px;margin-top:12px}
+.btn{display:inline-block;background:#231700;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:10px;margin-top:24px}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}.hero :focus-visible,nav :focus-visible{outline-color:#231700}
+.shot{border-radius:16px;box-shadow:0 14px 34px #6b430055;width:100%}
+figcaption{font-size:14px;margin-top:10px}
+main>section>div{padding-block:44px 0}main>section:last-child>div{padding-bottom:64px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin-bottom:16px;text-wrap:balance}h3{font-size:19px;margin-bottom:4px}
+section p,section li,dd{max-width:68ch}p+p{margin-top:12px}ul,ol{padding-inline-start:1.3em}li+li{margin-top:8px}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px}
+.uses p{color:var(--soft)}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}
+th{width:30%;font-weight:600}
+dt{font-weight:650;font-size:18px}dd{margin:4px 0 22px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer>div{padding-block:22px 36px}footer a{color:inherit}footer p{max-width:none}
+.mock{border-radius:16px;overflow:hidden;box-shadow:0 14px 34px #6b430055;color:#fff;font-size:16px;line-height:1.5}
+.pop{background:#fff;color:#1c2320;border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px #0004}.pop b{color:#2b5fc4;font-weight:600;display:block}
+.game{background:linear-gradient(#273a6b,#8a5a86 60%,#2a2140);padding:26px 18px 18px;display:grid;gap:12px;align-content:end;min-height:310px}
+.game .box{border:2px solid #cfd6ff;background:#0d1230e6;border-radius:8px;padding:12px 16px}.game small{color:#ffd77a;font-size:14px}
+.manga{background:#fff;padding:20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;min-height:310px;border:3px solid #222}
+.manga .bub{writing-mode:vertical-rl;border:3px solid #222;border-radius:50%;padding:34px 26px;color:#111;font-size:22px;line-height:1.5;height:250px;display:grid;place-content:center}
+.chat{background:#dfe8e4;padding:18px;display:grid;gap:12px;min-height:310px;align-content:center}
+.chat>*{max-width:84%;justify-self:start;border-radius:14px;padding:10px 14px;color:#17201c}.chat .in{background:#fff}.chat .me{justify-self:end;background:#00704e;color:#fff}
+@media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding-block:26px 40px}nav .brand{flex-basis:100%}th{width:36%}table{font-size:16px}}
+</style>
+</head>
+<body>
+<nav><div><a class="brand" href="/screen-translator/ko/"><img src="/screen-translator/media/icon.png" alt="" width="32" height="32">화면 번역</a><a href="/screen-translator/ko/games/" aria-current="page">게임</a><a href="/screen-translator/ko/manga/">만화</a><a href="/screen-translator/ko/chat/">채팅</a><a href="/screen-translator/guide/ko/">사용법</a><a href="/screen-translator/games/" lang="en" hreflang="en">English</a></div></nav>
+<main>
+<section class="hero"><div><div><h1>Android 게임을 플레이하면서 번역하는 방법</h1><p>게임 위에서 화면을 읽는 앱을 사용하면 됩니다. 화면 번역에서는 메뉴나 대사를 가리켜 번역하거나, 대사창에 영역을 고정하여 새 대사가 나올 때마다 번역할 수 있습니다.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.galaxy.airviewdictionary">Google Play에서 받기</a><p class="note">광고를 포함한 무료 앱입니다. Android 8.0 이상에서 동작합니다.</p></div><figure><div class="mock game"><div class="pop"><b>この先は危険だ。準備はいいか？</b>이 앞은 위험해. 준비됐어?</div><div class="box"><small>ガイド</small><br>この先は危険だ。<br>準備はいいか？</div></div><figcaption>이 페이지를 위해 만든 예시 화면이며, 실제 작품이나 대화의 화면이 아닙니다.</figcaption></figure></div></section>
+<section><div><h2>사용 방법</h2><ol><li>화면 번역을 설치하고 다른 앱 위에 표시와 화면 캡처를 허용합니다. Android 14 이상에서는 “전체 화면”을 선택합니다.</li><li>게임을 엽니다. 화면에 떠 있는 메뉴바에서 원문 언어를 게임의 언어로 지정합니다. 자동 감지보다 빠릅니다.</li><li>메뉴, 아이템, 퀘스트는 문장 또는 문단 모드에서 포인터를 글자 위로 끌어 멈춥니다.</li><li>스토리 대사는 고정 영역을 선택하고 대사창을 둘러싸도록 영역을 그린 뒤 시작합니다. 글자가 바뀔 때마다 다시 번역합니다.</li></ol></div></section>
+<section><div><h2>할 수 없는 일</h2><ul><li>고정 영역은 화면의 절반까지만 지정할 수 있습니다. 대사창에 맞게 작게 지정하세요.</li><li>매우 빠르게 바뀌는 대사는 번역이 표시되기 전에 지나갈 수 있습니다.</li><li>도트 글꼴과 장식이 많은 글자는 잘못 읽는 경우가 많습니다.</li><li>화면 캡처를 막는 일부 게임은 읽을 수 없습니다.</li><li>Android 휴대전화와 태블릿에서만 동작합니다. 콘솔, PC, iPhone은 지원하지 않습니다.</li></ul></div></section>
+<section><div><h2>자주 묻는 질문</h2><dl><dt>비주얼 노벨에는 어떤 모드가 좋은가요?</dt><dd>고정 영역입니다. 대사창에 한 번 지정하면 이야기를 넘기는 동안 계속 번역합니다.</dd><dt>게임 파일을 변경하나요?</dt><dd>변경하지 않습니다. 화면에 보이는 그림을 읽고 그 위에 번역창을 표시할 뿐입니다.</dd><dt>게임 대사에 더 어울리는 번역을 얻을 수 있나요?</dt><dd>본인의 OpenAI, Gemini, Claude API 키를 등록하면 분야를 게임으로 지정하고 주변 글을 문맥으로 함께 보낼 수 있습니다.</dd></dl></div></section>
+<section><div><h2>다른 용도</h2><div class="uses"><div><h3><a href="/screen-translator/ko/manga/">번역되지 않은 만화와 웹툰</a></h3><p>일본어 세로쓰기와 말풍선을 읽습니다. 말풍선을 하나씩 번역합니다.</p></div><div><h3><a href="/screen-translator/ko/chat/">외국어 채팅</a></h3><p>메시지를 번역하고, 내 언어로 답장을 입력하면 상대방의 언어로 번역합니다.</p></div></div></div></section>
+</main>
+<footer><div><p>2026년 12월, 2.8.16 버전을 기준으로 확인했습니다.</p><p>© 2026 BoxBee Corp. · <a href="https://aidanpark.github.io/privacy.html">개인정보처리방침</a> · <a href="https://github.com/AidanPark/screen-translator">소스 코드</a></p></div></footer>
+</body>
+</html>
