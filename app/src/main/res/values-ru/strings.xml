@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Похоже, это текст на языке «%1$s», который нельзя прочитать с экрана. Чтобы перевести его, переключитесь на Claude или выберите язык оригинала, если это другой язык.</string>
   <string name="key_save_failed">Не удалось сохранить ключ на этом устройстве.</string>
   <string name="error_screen_capture_unavailable">Запись экрана недоступна на этом устройстве.</string>
+    <string name="practice_drag">Перетащите маркер на пример предложения</string>
+    <string name="practice_done">Отлично! Так же можно переводить текст в любом приложении.</string>
+    <string name="practice_skip">Пропустить</string>
+    <string name="practice_start">Начать</string>
+    <string name="hint_drag_handle">Перетащите маркер на текст, который нужно перевести</string>
 </resources>

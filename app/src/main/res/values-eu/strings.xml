@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">%1$s testua dirudi, eta ezin da pantailatik irakurri. Itzultzeko, aldatu Claude motorrera, edo aukeratu jatorrizko hizkuntza beste hizkuntza bat bada.</string>
   <string name="key_save_failed">Ezin izan da gakoa gorde gailu honetan.</string>
   <string name="error_screen_capture_unavailable">Pantaila-grabaketa ez dago erabilgarri gailu honetan.</string>
+    <string name="practice_drag">Arrastatu heldulekua adibideko esaldiaren gainera</string>
+    <string name="practice_done">Oso ondo! Modu berean itzul dezakezu edozein aplikaziotako testua.</string>
+    <string name="practice_skip">Saltatu</string>
+    <string name="practice_start">Hasi</string>
+    <string name="hint_drag_handle">Arrastatu heldulekua itzuli nahi duzun testuaren gainera</string>
 </resources>

@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Parece texto en %1$s, que non se pode ler da pantalla. Cambia ao motor Claude para traducilo ou escolle o idioma de orixe se é outro idioma.</string>
   <string name="key_save_failed">Non se puido gardar a clave neste dispositivo.</string>
   <string name="error_screen_capture_unavailable">A gravación de pantalla non está dispoñible neste dispositivo.</string>
+    <string name="practice_drag">Arrastra o controlador ata a frase de exemplo</string>
+    <string name="practice_done">Moi ben! Podes traducir texto en calquera aplicación do mesmo xeito.</string>
+    <string name="practice_skip">Omitir</string>
+    <string name="practice_start">Comezar</string>
+    <string name="hint_drag_handle">Arrastra o controlador ata o texto que queiras traducir</string>
 </resources>

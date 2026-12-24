@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Det här ser ut som text på %1$s, som inte kan läsas från skärmen. Byt till Claude-motorn för att översätta den, eller välj källspråket om det är ett annat språk.</string>
   <string name="key_save_failed">Nyckeln kunde inte sparas på den här enheten.</string>
   <string name="error_screen_capture_unavailable">Skärminspelning är inte tillgänglig på den här enheten.</string>
+    <string name="practice_drag">Dra handtaget till exempelmeningen</string>
+    <string name="practice_done">Bra jobbat! Du kan översätta text i alla appar på samma sätt.</string>
+    <string name="practice_skip">Hoppa över</string>
+    <string name="practice_start">Börja</string>
+    <string name="hint_drag_handle">Dra handtaget till texten som du vill översätta</string>
 </resources>
 
 

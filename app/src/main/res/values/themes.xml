@@ -32,6 +32,10 @@
         <item name="android:windowBackground">@null</item>
     </style>
 
+    <style name="Theme.PracticeActivity" parent="Theme.ScreenTranslator">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
     <style name="Theme.SettingsActivity" parent="Theme.ScreenTranslator">
     </style>
 

@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">ਇਹ %1$s ਲਿਖਤ ਜਾਪਦੀ ਹੈ, ਜੋ ਸਕ੍ਰੀਨ ਤੋਂ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਅਨੁਵਾਦ ਲਈ Claude ਇੰਜਣ \'ਤੇ ਜਾਓ, ਜਾਂ ਹੋਰ ਭਾਸ਼ਾ ਹੋਵੇ ਤਾਂ ਸਰੋਤ ਭਾਸ਼ਾ ਚੁਣੋ।</string>
   <string name="key_save_failed">ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਕੁੰਜੀ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।</string>
   <string name="error_screen_capture_unavailable">ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਸਕ੍ਰੀਨ ਰਿਕਾਰਡਿੰਗ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="practice_drag">ਹੈਂਡਲ ਨੂੰ ਨਮੂਨਾ ਵਾਕ ਉੱਤੇ ਖਿੱਚੋ</string>
+    <string name="practice_done">ਬਹੁਤ ਵਧੀਆ! ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਐਪ ਦੀ ਲਿਖਤ ਦਾ ਇਸੇ ਤਰ੍ਹਾਂ ਅਨੁਵਾਦ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="practice_skip">ਛੱਡੋ</string>
+    <string name="practice_start">ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="hint_drag_handle">ਜਿਸ ਲਿਖਤ ਦਾ ਅਨੁਵਾਦ ਕਰਨਾ ਹੈ, ਹੈਂਡਲ ਨੂੰ ਉਸ ਉੱਤੇ ਖਿੱਚੋ</string>
 </resources>

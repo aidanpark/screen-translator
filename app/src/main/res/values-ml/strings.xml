@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">ഇത് %1$s എഴുത്താണെന്ന് തോന്നുന്നു, സ്ക്രീനിൽ നിന്ന് വായിക്കാനാകില്ല. വിവർത്തനം ചെയ്യാൻ Claude എഞ്ചിനിലേക്ക് മാറുക, അല്ലെങ്കിൽ മറ്റൊരു ഭാഷയാണെങ്കിൽ ഉറവിട ഭാഷ തിരഞ്ഞെടുക്കുക.</string>
   <string name="key_save_failed">ഈ ഉപകരണത്തിൽ കീ സംരക്ഷിക്കാനായില്ല.</string>
   <string name="error_screen_capture_unavailable">ഈ ഉപകരണത്തിൽ സ്ക്രീൻ റെക്കോർഡിംഗ് ലഭ്യമല്ല.</string>
+    <string name="practice_drag">ഹാൻഡിൽ മാതൃകാ വാക്യത്തിന് മുകളിലേക്ക് വലിച്ചിടുക</string>
+    <string name="practice_done">കൊള്ളാം! ഏത് ആപ്പിലെയും ടെക്സ്റ്റ് ഇതേ രീതിയിൽ വിവർത്തനം ചെയ്യാം.</string>
+    <string name="practice_skip">ഒഴിവാക്കുക</string>
+    <string name="practice_start">ആരംഭിക്കുക</string>
+    <string name="hint_drag_handle">വിവർത്തനം ചെയ്യേണ്ട ടെക്സ്റ്റിന് മുകളിലേക്ക് ഹാൻഡിൽ വലിച്ചിടുക</string>
 </resources>

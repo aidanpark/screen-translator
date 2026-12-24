@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Энэ нь дэлгэцээс уншиж болохгүй %1$s бичвэр шиг харагдаж байна. Орчуулахын тулд Claude хөдөлгүүрт шилжих эсвэл өөр хэл бол эх хэлийг сонгоно уу.</string>
   <string name="key_save_failed">Түлхүүрийг энэ төхөөрөмжид хадгалж чадсангүй.</string>
   <string name="error_screen_capture_unavailable">Дэлгэцийн бичлэг энэ төхөөрөмжид боломжгүй байна.</string>
+    <string name="practice_drag">Бариулыг жишээ өгүүлбэр дээр чирнэ үү</string>
+    <string name="practice_done">Сайн байна! Ямар ч апп дахь текстийг ингэж орчуулж болно.</string>
+    <string name="practice_skip">Алгасах</string>
+    <string name="practice_start">Эхлэх</string>
+    <string name="hint_drag_handle">Бариулыг орчуулахыг хүссэн текст дээрээ чирнэ үү</string>
 </resources>

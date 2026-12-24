@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Ini tampaknya teks %1$s, yang tidak dapat dibaca dari layar. Beralihlah ke mesin Claude untuk menerjemahkannya, atau pilih bahasa sumber jika itu bahasa lain.</string>
   <string name="key_save_failed">Kunci tidak dapat disimpan di perangkat ini.</string>
   <string name="error_screen_capture_unavailable">Perekaman layar tidak tersedia di perangkat ini.</string>
+    <string name="practice_drag">Seret gagang ke kalimat contoh</string>
+    <string name="practice_done">Bagus! Anda dapat menerjemahkan teks di aplikasi apa pun dengan cara yang sama.</string>
+    <string name="practice_skip">Lewati</string>
+    <string name="practice_start">Mulai</string>
+    <string name="hint_drag_handle">Seret gagang ke teks yang ingin diterjemahkan</string>
 </resources>

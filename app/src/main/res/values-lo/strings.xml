@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">ນີ້ເບິ່ງຄືຂໍ້ຄວາມພາສາ%1$s ທີ່ອ່ານຈາກໜ້າຈໍບໍ່ໄດ້. ປ່ຽນໄປໃຊ້ Claude ເພື່ອແປ ຫຼື ເລືອກພາສາຕົ້ນສະບັບຖ້າເປັນພາສາອື່ນ.</string>
   <string name="key_save_failed">ບໍ່ສາມາດບັນທຶກກະແຈໃນອຸປະກອນນີ້ໄດ້.</string>
   <string name="error_screen_capture_unavailable">ການບັນທຶກໜ້າຈໍບໍ່ສາມາດໃຊ້ໄດ້ໃນອຸປະກອນນີ້.</string>
+    <string name="practice_drag">ລາກບ່ອນຈັບໄປໃສ່ປະໂຫຍກຕົວຢ່າງ</string>
+    <string name="practice_done">ດີຫຼາຍ! ທ່ານສາມາດແປຂໍ້ຄວາມໃນແອັບໃດກໍໄດ້ດ້ວຍວິທີດຽວກັນ.</string>
+    <string name="practice_skip">ຂ້າມ</string>
+    <string name="practice_start">ເລີ່ມ</string>
+    <string name="hint_drag_handle">ລາກບ່ອນຈັບໄປໃສ່ຂໍ້ຄວາມທີ່ທ່ານຕ້ອງການແປ</string>
 </resources>

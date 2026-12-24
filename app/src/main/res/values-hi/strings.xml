@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">यह %1$s पाठ जैसा लगता है, जिसे स्क्रीन से पढ़ा नहीं जा सकता। अनुवाद के लिए Claude इंजन पर जाएँ, या कोई और भाषा हो तो स्रोत भाषा चुनें।</string>
   <string name="key_save_failed">इस डिवाइस पर कुंजी सेव नहीं की जा सकी।</string>
   <string name="error_screen_capture_unavailable">इस डिवाइस पर स्क्रीन रिकॉर्डिंग उपलब्ध नहीं है।</string>
+    <string name="practice_drag">हैंडल को नमूना वाक्य पर खींचें</string>
+    <string name="practice_done">बहुत बढ़िया! इसी तरह आप किसी भी ऐप के टेक्स्ट का अनुवाद कर सकते हैं।</string>
+    <string name="practice_skip">छोड़ें</string>
+    <string name="practice_start">शुरू करें</string>
+    <string name="hint_drag_handle">जिस टेक्स्ट का अनुवाद करना है, हैंडल को उस पर खींचें</string>
 </resources>

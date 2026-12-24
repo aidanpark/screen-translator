@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Падобна, гэта тэкст на мове «%1$s», які немагчыма прачытаць з экрана. Каб перакласці, пераключыцеся на рухавік Claude або выберыце мову арыгінала, калі гэта іншая мова.</string>
   <string name="key_save_failed">Не ўдалося захаваць ключ на гэтай прыладзе.</string>
   <string name="error_screen_capture_unavailable">Запіс экрана недаступны на гэтай прыладзе.</string>
+    <string name="practice_drag">Перацягніце маркер на прыклад сказа</string>
+    <string name="practice_done">Выдатна! Гэтак жа можна перакладаць тэкст у любой праграме.</string>
+    <string name="practice_skip">Прапусціць</string>
+    <string name="practice_start">Пачаць</string>
+    <string name="hint_drag_handle">Перацягніце маркер на тэкст, які трэба перакласці</string>
 </resources>

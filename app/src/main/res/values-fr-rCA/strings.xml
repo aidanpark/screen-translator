@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Cela ressemble à du texte en %1$s, qui ne peut pas être lu à l\'écran. Passez au moteur Claude pour le traduire, ou choisissez la langue source s\'il s\'agit d\'une autre langue.</string>
   <string name="key_save_failed">Impossible d\'enregistrer la clé sur cet appareil.</string>
   <string name="error_screen_capture_unavailable">L\'enregistrement de l\'écran n\'est pas disponible sur cet appareil.</string>
+    <string name="practice_drag">Faites glisser la poignée sur la phrase d’exemple</string>
+    <string name="practice_done">Bravo! Vous pouvez traduire le texte de n’importe quelle application de la même façon.</string>
+    <string name="practice_skip">Passer</string>
+    <string name="practice_start">Commencer</string>
+    <string name="hint_drag_handle">Faites glisser la poignée sur le texte à traduire</string>
 </resources>

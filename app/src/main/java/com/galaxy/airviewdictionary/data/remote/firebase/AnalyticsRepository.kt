@@ -21,6 +21,7 @@ object Event {
     const val AD_GATE = "ad_gate"
     const val HANDLE_DRAG = "handle_drag"
     const val RECOGNIZE_FAIL = "recognize_fail"
+    const val PRACTICE = "practice"
 }
 
 object Param {
@@ -46,7 +47,7 @@ object Param {
     /** 실패·이탈의 사유. */
     const val REASON = "reason"
 
-    /** 광고 안내 팝업의 단계(`AdGateStage`). 사유는 [REASON]. */
+    /** 광고 안내 팝업의 단계(`AdGateStage`)와 첫 번역 체험의 단계(`PracticeStage`). 사유는 [REASON]. */
     const val AD_STAGE = "stage"
     const val AD_FREE_MINUTES = "free_min"
     const val AD_FAILURE_STREAK = "streak"
@@ -187,6 +188,26 @@ class AnalyticsRepository @Inject constructor(@ApplicationContext val context: C
         }
     }
 
+    @Volatile
+    private var practiceShownReported = false
+
+    /**
+     * 첫 번역 체험 화면. [stage] 는 [PracticeStage], [reason] 은 실패의 까닭(`HandleGesture.Failure`)이다.
+     * 체험의 번역은 [translationReport] 로 남기지 않는다 — 넣으면 실제 번역에 도달한 신규 사용자가 부풀려진다.
+     */
+    fun practiceReport(stage: String, reason: String? = null) {
+        if (stage == PracticeStage.SHOWN) {
+            if (practiceShownReported) return
+            practiceShownReported = true
+        }
+        if (BuildConfig.DEBUG) return
+
+        firebaseAnalytics.logEvent(Event.PRACTICE) {
+            param(Param.AD_STAGE, stage)
+            reason?.let { param(Param.REASON, it) }
+        }
+    }
+
     fun hoursTakenReport(trialCount: Int, hour: Int) {
         if (BuildConfig.DEBUG) return
 
@@ -201,6 +222,14 @@ class AnalyticsRepository @Inject constructor(@ApplicationContext val context: C
         firebaseAnalytics.logEvent(Event.TIME_TAKEN) {
             param("${Param.DAYS_TAKEN}$trialCount", day.toLong())
         }
+    }
+
+    /** [practiceReport] 의 단계 값. */
+    object PracticeStage {
+        const val SHOWN = "shown"
+        const val DONE = "done"
+        const val SKIP = "skip"
+        const val FAIL = "fail"
     }
 
     /** [adGateReport] 의 단계 값. */

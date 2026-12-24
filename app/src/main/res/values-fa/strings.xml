@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">به نظر می‌رسد این متن به زبان %1$s است که از روی صفحه خوانده نمی‌شود. برای ترجمه به موتور Claude بروید یا اگر زبان دیگری است، زبان مبدأ را انتخاب کنید.</string>
   <string name="key_save_failed">کلید در این دستگاه ذخیره نشد.</string>
   <string name="error_screen_capture_unavailable">ضبط صفحه در این دستگاه در دسترس نیست.</string>
+    <string name="practice_drag">دستگیره را روی جمله نمونه بکشید</string>
+    <string name="practice_done">آفرین! می‌توانید متن هر برنامه‌ای را به همین روش ترجمه کنید.</string>
+    <string name="practice_skip">رد شدن</string>
+    <string name="practice_start">شروع</string>
+    <string name="hint_drag_handle">دستگیره را روی متنی که می‌خواهید ترجمه کنید بکشید</string>
 </resources>

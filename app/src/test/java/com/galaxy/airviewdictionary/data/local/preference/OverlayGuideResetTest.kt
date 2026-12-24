@@ -21,6 +21,7 @@ class OverlayGuideResetTest {
             PreferenceRepository.IS_SAY_HERE_L_SHOWN to true,
             PreferenceRepository.IS_SAY_HERE_R_SHOWN to true,
             PreferenceRepository.IS_SETTINGS_REOPEN_HINT_SHOWN to true,
+            PreferenceRepository.IS_DRAG_HINT_SHOWN to true,
             PreferenceRepository.WAS_TRAILER_SHOWN to true,
             PreferenceRepository.IS_REVIEW_DONE to true,
             PreferenceRepository.AD_GATE_SUPPRESSED_UNTIL to 1234L,
@@ -32,6 +33,7 @@ class OverlayGuideResetTest {
         assertNull(preferences[PreferenceRepository.IS_SAY_HERE_L_SHOWN])
         assertNull(preferences[PreferenceRepository.IS_SAY_HERE_R_SHOWN])
         assertNull(preferences[PreferenceRepository.IS_SETTINGS_REOPEN_HINT_SHOWN])
+        assertNull(preferences[PreferenceRepository.IS_DRAG_HINT_SHOWN])
 
         assertEquals(true, preferences[PreferenceRepository.WAS_TRAILER_SHOWN])
         assertEquals(true, preferences[PreferenceRepository.IS_REVIEW_DONE])

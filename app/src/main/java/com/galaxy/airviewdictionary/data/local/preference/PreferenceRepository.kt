@@ -72,6 +72,12 @@ class PreferenceRepository @Inject constructor(@ApplicationContext val context: 
         // 설정 화면이 처음 닫힌 뒤, 핸들 더블탭으로 설정을 다시 열 수 있음을 한 번만 안내했는지
         val IS_SETTINGS_REOPEN_HINT_SHOWN = booleanPreferencesKey("is_settings_reopen_hint_shown")
 
+        // 번역에 성공한 적이 없는 사용자에게, 설정 화면을 닫을 때 핸들을 글자 위로 끌라고 한 번 안내했는지
+        val IS_DRAG_HINT_SHOWN = booleanPreferencesKey("is_drag_hint_shown")
+
+        // 첫 번역 체험의 결과(FirstTranslationPractice.RESULT_*). 미설정이면 아직 하지 않았다.
+        val PRACTICE_RESULT = stringPreferencesKey("practice_result")
+
         // 첫 실행 때 한 번씩만 뜨는 오버레이 안내(핸들 "여기 있어요" 말풍선 좌/우, 설정 재진입 코치마크)의 플래그.
         // "사용법 안내" 를 누르면 이 목록만 지워 안내를 다시 보여준다.
         // 온보딩 완료(WAS_TRAILER_SHOWN)·리뷰 요청(IS_REVIEW_DONE)처럼 안내 표시가 아닌 값은 넣지 않는다.
@@ -79,6 +85,7 @@ class PreferenceRepository @Inject constructor(@ApplicationContext val context: 
             IS_SAY_HERE_L_SHOWN,
             IS_SAY_HERE_R_SHOWN,
             IS_SETTINGS_REOPEN_HINT_SHOWN,
+            IS_DRAG_HINT_SHOWN,
         )
 
         val TEXT_DETECT_MODE: Preferences.Key<String> = stringPreferencesKey("text_detect_mode")
@@ -194,6 +201,14 @@ class PreferenceRepository @Inject constructor(@ApplicationContext val context: 
 
     val isSettingsReopenHintShownFlow: Flow<Boolean> = preferenceFlow.map { preferences ->
         preferences[IS_SETTINGS_REOPEN_HINT_SHOWN] ?: false
+    }
+
+    val isDragHintShownFlow: Flow<Boolean> = preferenceFlow.map { preferences ->
+        preferences[IS_DRAG_HINT_SHOWN] ?: false
+    }
+
+    val practiceResultFlow: Flow<String?> = preferenceFlow.map { preferences ->
+        preferences[PRACTICE_RESULT]
     }
 
     /**

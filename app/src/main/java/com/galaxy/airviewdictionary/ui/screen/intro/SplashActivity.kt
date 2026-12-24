@@ -51,6 +51,7 @@ import com.galaxy.airviewdictionary.data.local.capture.CaptureRepository
 import com.galaxy.airviewdictionary.ui.screen.AVDActivity
 import com.galaxy.airviewdictionary.ui.common.MyDialog
 import com.galaxy.airviewdictionary.ui.screen.main.SettingsActivity
+import com.galaxy.airviewdictionary.ui.screen.practice.PracticeActivity
 import com.galaxy.airviewdictionary.ui.screen.onboarding.OnBoardingActivity
 import com.galaxy.airviewdictionary.ui.screen.overlay.menubar.MenuBarView
 import com.galaxy.airviewdictionary.ui.screen.overlay.targethandle.TargetHandleView
@@ -72,11 +73,6 @@ class SplashActivity : AVDActivity() {
         /** 참이면 번역 핸들이 떠 있어도 화면 캡처 동의를 받은 것으로 보지 않는다. 서비스가 동의 없음(SecurityException)을 알릴 때 쓴다. */
         const val EXTRA_CAPTURE_CONSENT_REQUIRED = "capture_consent_required"
 
-        fun start(context: Context) {
-            val intent = Intent(context, SplashActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
-        }
     }
 
     private val viewModel: SplashViewModel by viewModels()
@@ -394,7 +390,11 @@ class SplashActivity : AVDActivity() {
                 && mediaProjectionState == PermissionStatus.Granted
             ) {
                 delay(200)
-                SettingsActivity.start(context)
+                if (viewModel.needsPractice()) {
+                    startActivity(Intent(this@SplashActivity, PracticeActivity::class.java))
+                } else {
+                    SettingsActivity.start(context)
+                }
                 finish()
             }
         }

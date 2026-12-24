@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Sembla text en %1$s, que no es pot llegir de la pantalla. Canvia al motor Claude per traduir-lo o tria l\'idioma d\'origen si és un altre idioma.</string>
   <string name="key_save_failed">No s\'ha pogut desar la clau en aquest dispositiu.</string>
   <string name="error_screen_capture_unavailable">La gravació de pantalla no està disponible en aquest dispositiu.</string>
+    <string name="practice_drag">Arrossega el mànec fins a la frase d’exemple</string>
+    <string name="practice_done">Molt bé! Pots traduir text de qualsevol aplicació de la mateixa manera.</string>
+    <string name="practice_skip">Omet</string>
+    <string name="practice_start">Comença</string>
+    <string name="hint_drag_handle">Arrossega el mànec fins al text que vulguis traduir</string>
 </resources>

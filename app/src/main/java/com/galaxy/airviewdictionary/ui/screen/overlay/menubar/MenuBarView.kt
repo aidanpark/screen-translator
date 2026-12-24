@@ -93,11 +93,13 @@ import com.galaxy.airviewdictionary.ui.screen.ads.AdGateActivity
 import com.galaxy.airviewdictionary.ui.screen.main.SettingsActivity
 import com.galaxy.airviewdictionary.ui.screen.overlay.Event
 import com.galaxy.airviewdictionary.ui.screen.overlay.OverlayView
+import com.galaxy.airviewdictionary.ui.screen.overlay.repositionOnResize
 import com.galaxy.airviewdictionary.ui.screen.overlay.fixedarea.FixedAreaView
 import com.galaxy.airviewdictionary.ui.screen.overlay.settings.HelpTextDetectModeView
 import com.galaxy.airviewdictionary.ui.screen.overlay.settings.HelpTranslationKitView
 import com.galaxy.airviewdictionary.ui.screen.overlay.settings.SliderDialogView
 import com.galaxy.airviewdictionary.ui.screen.overlay.targethandle.CaptureStatus
+import com.galaxy.airviewdictionary.ui.screen.overlay.targethandle.FirstTranslationPractice
 import com.galaxy.airviewdictionary.ui.screen.overlay.targethandle.TargetHandleViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -127,6 +129,9 @@ class MenuBarView private constructor() : OverlayView() {
     private lateinit var targetHandleViewModel: TargetHandleViewModel
 
     override lateinit var layoutParams: WindowManager.LayoutParams
+
+    /** [layoutParams] 의 위치를 정할 때의 화면. 회전하면 액티비티가 [ScreenInfoHolder] 를 먼저 갱신할 수 있어 따로 기억한다. */
+    private var placedOn: ScreenInfo = ScreenInfoHolder.get()
 
     private var debounceSetOperatingStateJob: Job? = null
 
@@ -160,6 +165,9 @@ class MenuBarView private constructor() : OverlayView() {
             // 광고 게이트·광고 화면이 오버레이를 가리는 동안에는 메뉴바를 숨긴다
             val adGateCovering by AdGateActivity.coveringFlow.collectAsStateWithLifecycle()
 
+            // 첫 번역 체험 화면에는 예문과 핸들만 보인다
+            val practiceLive by FirstTranslationPractice.screenLiveFlow.collectAsStateWithLifecycle()
+
             // Drag handle dock state
             val dragHandleDockState by targetHandleViewModel.dockStateFlow.collectAsStateWithLifecycle()
 
@@ -178,6 +186,7 @@ class MenuBarView private constructor() : OverlayView() {
                 targetHandleMotionEventState,
                 settingsActivityLiveState,
                 adGateCovering,
+                practiceLive,
                 dragHandleDockState,
                 textDetectMode,
                 fixedAreaViewState
@@ -186,6 +195,7 @@ class MenuBarView private constructor() : OverlayView() {
                 view?.let {
                     val menuVisible = when {
                         adGateCovering -> false // 광고 게이트/광고 표시 중에는 숨김
+                        practiceLive -> false
                         settingsActivityLiveState -> true
                         captureStatus != CaptureStatus.Requested
                                 && targetHandleMotionEventState != MotionEvent.ACTION_MOVE
@@ -443,6 +453,7 @@ class MenuBarView private constructor() : OverlayView() {
 
     override suspend fun cast(applicationContext: Context) {
         val screenInfo: ScreenInfo = ScreenInfoHolder.get()
+        placedOn = screenInfo
         layoutParams = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -461,6 +472,7 @@ class MenuBarView private constructor() : OverlayView() {
 
     suspend fun castAtStartPosition(applicationContext: Context) {
         val screenInfo: ScreenInfo = ScreenInfoHolder.get()
+        placedOn = screenInfo
         layoutParams.x = 0
         layoutParams.y = (screenInfo.height / 5)
         super.cast(applicationContext)
@@ -484,7 +496,7 @@ class MenuBarView private constructor() : OverlayView() {
     }
 
     /**
-     * 화면 회전 되었을 시 위치 재설정
+     * 구성 변경 시 호출된다. 화면 크기가 바뀌었으면(회전 등) 위치를 다시 정한다.
      */
     private fun onConfigurationChanged(context: Context) {
         Timber.tag(TAG).d("#### onConfigurationChanged() ####")
@@ -496,32 +508,10 @@ class MenuBarView private constructor() : OverlayView() {
         }
         Timber.tag(TAG).d("viewWidth $viewWidth viewHeight $viewHeight")
 
-        // 화면 회전 전의 위치에 비례하게 위치 재설정
-        layoutParams.x = when (layoutParams.x + viewWidth) {
-            viewWidth -> 0
-            screenInfo.height -> screenInfo.width - viewWidth
-            screenInfo.width -> screenInfo.height - viewWidth
-            else -> (layoutParams.x + viewWidth / 2) * screenInfo.width / screenInfo.height - viewWidth / 2
-        }
-
-        if (layoutParams.x < 0) {
-            layoutParams.x = 0
-        } else if ((layoutParams.x + viewWidth) > screenInfo.width) {
-            layoutParams.x = screenInfo.width - viewWidth
-        }
-
-        layoutParams.y = when (layoutParams.y + viewHeight) {
-            viewHeight -> 0
-            screenInfo.height -> screenInfo.width - viewHeight
-            screenInfo.width -> screenInfo.height - viewHeight
-            else -> (layoutParams.y + viewHeight / 2) * screenInfo.height / screenInfo.width - viewHeight / 2
-        }
-
-        if (layoutParams.y < 0) {
-            layoutParams.y = 0
-        } else if ((layoutParams.y + viewHeight) > screenInfo.height) {
-            layoutParams.y = screenInfo.height - viewHeight
-        }
+        // 화면 크기가 바뀌기 전의 위치에 비례하게 위치 재설정
+        layoutParams.x = repositionOnResize(layoutParams.x, viewWidth, placedOn.width, screenInfo.width)
+        layoutParams.y = repositionOnResize(layoutParams.y, viewHeight, placedOn.height, screenInfo.height)
+        placedOn = screenInfo
 
         updateLayout(context)
     }

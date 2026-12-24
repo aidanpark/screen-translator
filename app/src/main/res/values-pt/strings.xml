@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Parece texto em %1$s, que não pode ser lido da tela. Mude para o mecanismo Claude para traduzir ou escolha o idioma de origem se for outro idioma.</string>
   <string name="key_save_failed">Não foi possível salvar a chave neste dispositivo.</string>
   <string name="error_screen_capture_unavailable">A gravação de tela não está disponível neste dispositivo.</string>
+    <string name="practice_drag">Arraste a alça até a frase de exemplo</string>
+    <string name="practice_done">Muito bem! Você pode traduzir textos em qualquer app da mesma forma.</string>
+    <string name="practice_skip">Pular</string>
+    <string name="practice_start">Começar</string>
+    <string name="hint_drag_handle">Arraste a alça até o texto que você quer traduzir</string>
 </resources>

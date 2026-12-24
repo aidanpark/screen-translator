@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">हा %1$s मजकूर दिसतो, जो स्क्रीनवरून वाचता येत नाही. भाषांतरासाठी Claude इंजिनवर जा, किंवा दुसरी भाषा असल्यास मूळ भाषा निवडा.</string>
   <string name="key_save_failed">या डिव्हाइसवर की सेव्ह करता आली नाही.</string>
   <string name="error_screen_capture_unavailable">या डिव्हाइसवर स्क्रीन रेकॉर्डिंग उपलब्ध नाही.</string>
+    <string name="practice_drag">हँडल नमुना वाक्यावर ड्रॅग करा</string>
+    <string name="practice_done">छान! तुम्ही कोणत्याही अ‍ॅपमधील मजकुराचे भाषांतर याच पद्धतीने करू शकता.</string>
+    <string name="practice_skip">वगळा</string>
+    <string name="practice_start">सुरू करा</string>
+    <string name="hint_drag_handle">ज्या मजकुराचे भाषांतर करायचे आहे त्यावर हँडल ड्रॅग करा</string>
 </resources>

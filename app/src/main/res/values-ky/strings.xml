@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Бул экрандан окулбаган %1$s текстине окшош. Которуу үчүн Claude кыймылдаткычына өтүңүз же башка тил болсо, баштапкы тилди тандаңыз.</string>
   <string name="key_save_failed">Ачкычты бул түзмөктө сактоо мүмкүн болгон жок.</string>
   <string name="error_screen_capture_unavailable">Экранды жаздыруу бул түзмөктө жеткиликсиз.</string>
+    <string name="practice_drag">Тутканы үлгү сүйлөмдүн үстүнө сүйрөңүз</string>
+    <string name="practice_done">Азаматсыз! Каалаган колдонмодогу текстти ушундай эле которо аласыз.</string>
+    <string name="practice_skip">Өткөрүп жиберүү</string>
+    <string name="practice_start">Баштоо</string>
+    <string name="hint_drag_handle">Тутканы которгуңуз келген тексттин үстүнө сүйрөңүз</string>
 </resources>

@@ -127,4 +127,9 @@
   <string name="error_unsupported_script">Бұл экраннан оқылмайтын %1$s мәтініне ұқсайды. Аудару үшін Claude қозғалтқышына ауысыңыз немесе басқа тіл болса, бастапқы тілді таңдаңыз.</string>
   <string name="key_save_failed">Кілтті бұл құрылғыда сақтау мүмкін болмады.</string>
   <string name="error_screen_capture_unavailable">Экранды жазу бұл құрылғыда қолжетімді емес.</string>
+    <string name="practice_drag">Тұтқаны үлгі сөйлемнің үстіне сүйреңіз</string>
+    <string name="practice_done">Жарайсыз! Кез келген қолданбадағы мәтінді осылай аудара аласыз.</string>
+    <string name="practice_skip">Өткізіп жіберу</string>
+    <string name="practice_start">Бастау</string>
+    <string name="hint_drag_handle">Тұтқаны аударғыңыз келетін мәтіннің үстіне сүйреңіз</string>
 </resources>

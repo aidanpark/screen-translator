@@ -126,5 +126,10 @@
   <string name="error_unsupported_script">ይህ የ%1$s ጽሑፍ ይመስላል፣ ከማያ ገጹ ሊነበብ አይችልም። ለመተርጎም ወደ Claude ሞተር ይቀይሩ፣ ወይም ሌላ ቋንቋ ከሆነ የምንጭ ቋንቋውን ይምረጡ።</string>
   <string name="key_save_failed">ቁልፉን በዚህ መሣሪያ ላይ ማስቀመጥ አልተቻለም።</string>
   <string name="error_screen_capture_unavailable">የማያ ገጽ ቀረጻ በዚህ መሣሪያ ላይ አይገኝም።</string>
+    <string name="practice_drag">እጀታውን ወደ ናሙናው ዓረፍተ ነገር ይጎትቱት</string>
+    <string name="practice_done">ጥሩ ነው! በማንኛውም መተግበሪያ ውስጥ ያለ ጽሑፍን በተመሳሳይ መንገድ መተርጎም ይችላሉ።</string>
+    <string name="practice_skip">ዝለል</string>
+    <string name="practice_start">ጀምር</string>
+    <string name="hint_drag_handle">እጀታውን መተርጎም ወደሚፈልጉት ጽሑፍ ይጎትቱት</string>
 </resources>
 

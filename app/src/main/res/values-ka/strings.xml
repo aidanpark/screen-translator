@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">როგორც ჩანს, ეს არის %1$s ტექსტი, რომლის წაკითხვაც ეკრანიდან შეუძლებელია. სათარგმნად გადაერთეთ Claude-ზე, ან აირჩიეთ საწყისი ენა, თუ ეს სხვა ენაა.</string>
   <string name="key_save_failed">ამ მოწყობილობაზე გასაღების შენახვა ვერ მოხერხდა.</string>
   <string name="error_screen_capture_unavailable">ეკრანის ჩაწერა ამ მოწყობილობაზე მიუწვდომელია.</string>
+    <string name="practice_drag">გადაიტანეთ სახელური ნიმუშ წინადადებაზე</string>
+    <string name="practice_done">შესანიშნავია! ნებისმიერ აპში ტექსტის თარგმნა იმავე გზით შეგიძლიათ.</string>
+    <string name="practice_skip">გამოტოვება</string>
+    <string name="practice_start">დაწყება</string>
+    <string name="hint_drag_handle">გადაიტანეთ სახელური ტექსტზე, რომლის თარგმნაც გსურთ</string>
 </resources>

@@ -362,9 +362,8 @@ class SettingsActivity : AVDActivity() {
         val canDrawOverlays = android.provider.Settings.canDrawOverlays(applicationContext)
 
         if (!areNotificationsEnabled || !canDrawOverlays) {
-            val intent = Intent(applicationContext, SplashActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            startActivity(intent)
+            // NEW_TASK 로 부르면 Android 17 에서 열리지 않을 수 있다([OnBoardingActivity] 의 START 참고)
+            startActivity(Intent(this, SplashActivity::class.java))
             finish()
             return
         }

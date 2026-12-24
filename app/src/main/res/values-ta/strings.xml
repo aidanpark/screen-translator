@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">இது %1$s உரை போலத் தெரிகிறது, இதைத் திரையிலிருந்து படிக்க முடியாது. மொழிபெயர்க்க Claude இயந்திரத்துக்கு மாறவும், அல்லது வேறு மொழி என்றால் மூல மொழியைத் தேர்ந்தெடுக்கவும்.</string>
   <string name="key_save_failed">இந்தச் சாதனத்தில் விசையைச் சேமிக்க முடியவில்லை.</string>
   <string name="error_screen_capture_unavailable">இந்தச் சாதனத்தில் திரைப் பதிவு கிடைக்கவில்லை.</string>
+    <string name="practice_drag">கைப்பிடியை மாதிரி வாக்கியத்தின் மேல் இழுக்கவும்</string>
+    <string name="practice_done">அருமை! எந்த ஆப்ஸில் உள்ள உரையையும் இதே முறையில் மொழிபெயர்க்கலாம்.</string>
+    <string name="practice_skip">தவிர்</string>
+    <string name="practice_start">தொடங்கு</string>
+    <string name="hint_drag_handle">மொழிபெயர்க்க விரும்பும் உரையின் மேல் கைப்பிடியை இழுக்கவும்</string>
 </resources>

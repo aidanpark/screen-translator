@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">ಇದು %1$s ಪಠ್ಯದಂತೆ ಕಾಣುತ್ತದೆ, ಇದನ್ನು ಪರದೆಯಿಂದ ಓದಲಾಗುವುದಿಲ್ಲ. ಅನುವಾದಿಸಲು Claude ಎಂಜಿನ್‌ಗೆ ಬದಲಿಸಿ, ಅಥವಾ ಬೇರೆ ಭಾಷೆಯಾಗಿದ್ದರೆ ಮೂಲ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
   <string name="key_save_failed">ಈ ಸಾಧನದಲ್ಲಿ ಕೀಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
   <string name="error_screen_capture_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="practice_drag">ಹ್ಯಾಂಡಲ್ ಅನ್ನು ಮಾದರಿ ವಾಕ್ಯದ ಮೇಲೆ ಎಳೆಯಿರಿ</string>
+    <string name="practice_done">ಚೆನ್ನಾಗಿದೆ! ಯಾವುದೇ ಆ್ಯಪ್‌ನಲ್ಲಿನ ಪಠ್ಯವನ್ನು ಇದೇ ರೀತಿ ಅನುವಾದಿಸಬಹುದು.</string>
+    <string name="practice_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="practice_start">ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="hint_drag_handle">ನೀವು ಅನುವಾದಿಸಲು ಬಯಸುವ ಪಠ್ಯದ ಮೇಲೆ ಹ್ಯಾಂಡಲ್ ಅನ್ನು ಎಳೆಯಿರಿ</string>
 </resources>

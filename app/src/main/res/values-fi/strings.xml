@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Tämä näyttää olevan tekstiä kielellä %1$s, jota ei voi lukea näytöltä. Vaihda Claude-moottoriin kääntääksesi sen tai valitse lähdekieli, jos kyse on toisesta kielestä.</string>
   <string name="key_save_failed">Avainta ei voitu tallentaa tähän laitteeseen.</string>
   <string name="error_screen_capture_unavailable">Näytön tallennus ei ole käytettävissä tällä laitteella.</string>
+    <string name="practice_drag">Vedä kahva esimerkkilauseen päälle</string>
+    <string name="practice_done">Hienoa! Voit kääntää tekstiä samalla tavalla missä tahansa sovelluksessa.</string>
+    <string name="practice_skip">Ohita</string>
+    <string name="practice_start">Aloita</string>
+    <string name="hint_drag_handle">Vedä kahva käännettävän tekstin päälle</string>
 </resources>

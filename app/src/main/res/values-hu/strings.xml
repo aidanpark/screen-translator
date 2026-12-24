@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Ez %1$s nyelvű szövegnek tűnik, amely nem olvasható le a képernyőről. A fordításhoz váltson a Claude motorra, vagy válassza ki a forrásnyelvet, ha más nyelvről van szó.</string>
   <string name="key_save_failed">A kulcsot nem sikerült menteni ezen az eszközön.</string>
   <string name="error_screen_capture_unavailable">A képernyőfelvétel nem érhető el ezen az eszközön.</string>
+    <string name="practice_drag">Húzza a fogantyút a mintamondatra</string>
+    <string name="practice_done">Remek! Ugyanígy bármelyik alkalmazásban lefordíthatja a szöveget.</string>
+    <string name="practice_skip">Kihagyás</string>
+    <string name="practice_start">Kezdés</string>
+    <string name="hint_drag_handle">Húzza a fogantyút a lefordítani kívánt szövegre</string>
 </resources>
 
 

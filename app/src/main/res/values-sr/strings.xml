@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Ово изгледа као текст на језику %1$s, који се не може прочитати са екрана. За превод пређите на Claude или изаберите изворни језик ако је реч о другом језику.</string>
   <string name="key_save_failed">Чување кључа на овом уређају није успело.</string>
   <string name="error_screen_capture_unavailable">Снимање екрана није доступно на овом уређају.</string>
+    <string name="practice_drag">Превуците ручицу на пример реченице</string>
+    <string name="practice_done">Одлично! На исти начин можете да преводите текст у било којој апликацији.</string>
+    <string name="practice_skip">Прескочи</string>
+    <string name="practice_start">Започни</string>
+    <string name="hint_drag_handle">Превуците ручицу на текст који желите да преведете</string>
 </resources>
 
 

@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Dit lyk soos %1$s-teks, wat nie van die skerm af gelees kan word nie. Skakel oor na die Claude-enjin om dit te vertaal, of kies die brontaal as dit \'n ander taal is.</string>
   <string name="key_save_failed">Die sleutel kon nie op hierdie toestel gestoor word nie.</string>
   <string name="error_screen_capture_unavailable">Skermopname is nie op hierdie toestel beskikbaar nie.</string>
+    <string name="practice_drag">Sleep die handvatsel na die voorbeeldsin</string>
+    <string name="practice_done">Mooi so! Jy kan teks in enige toep op dieselfde manier vertaal.</string>
+    <string name="practice_skip">Slaan oor</string>
+    <string name="practice_start">Begin</string>
+    <string name="hint_drag_handle">Sleep die handvatsel na die teks wat jy wil vertaal</string>
 </resources>
 
 

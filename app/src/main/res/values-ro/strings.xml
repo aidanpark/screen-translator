@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Pare un text în %1$s, care nu poate fi citit de pe ecran. Treceți la motorul Claude pentru a-l traduce sau alegeți limba sursă dacă este altă limbă.</string>
   <string name="key_save_failed">Cheia nu a putut fi salvată pe acest dispozitiv.</string>
   <string name="error_screen_capture_unavailable">Înregistrarea ecranului nu este disponibilă pe acest dispozitiv.</string>
+    <string name="practice_drag">Trage mânerul peste propoziția de exemplu</string>
+    <string name="practice_done">Foarte bine! Poți traduce text din orice aplicație în același mod.</string>
+    <string name="practice_skip">Omite</string>
+    <string name="practice_start">Începe</string>
+    <string name="hint_drag_handle">Trage mânerul peste textul pe care vrei să îl traduci</string>
 </resources>

@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">See näib olevat %1$s tekst, mida ei saa ekraanilt lugeda. Tõlkimiseks vahetage Claude\'i mootori vastu või valige lähtekeel, kui see on mõni muu keel.</string>
   <string name="key_save_failed">Võtit ei saanud sellesse seadmesse salvestada.</string>
   <string name="error_screen_capture_unavailable">Ekraani salvestamine pole selles seadmes saadaval.</string>
+    <string name="practice_drag">Lohistage pide näidislausele</string>
+    <string name="practice_done">Tubli! Samamoodi saate tõlkida teksti igas rakenduses.</string>
+    <string name="practice_skip">Jäta vahele</string>
+    <string name="practice_start">Alusta</string>
+    <string name="hint_drag_handle">Lohistage pide tekstile, mida soovite tõlkida</string>
 </resources>
 
 

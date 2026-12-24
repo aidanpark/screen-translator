@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Dette ser ut som tekst på %1$s, som ikke kan leses fra skjermen. Bytt til Claude-motoren for å oversette den, eller velg kildespråket hvis det er et annet språk.</string>
   <string name="key_save_failed">Nøkkelen kunne ikke lagres på denne enheten.</string>
   <string name="error_screen_capture_unavailable">Skjermopptak er ikke tilgjengelig på denne enheten.</string>
+    <string name="practice_drag">Dra håndtaket til eksempelsetningen</string>
+    <string name="practice_done">Bra! Du kan oversette tekst i alle apper på samme måte.</string>
+    <string name="practice_skip">Hopp over</string>
+    <string name="practice_start">Start</string>
+    <string name="hint_drag_handle">Dra håndtaket til teksten du vil oversette</string>
 </resources>

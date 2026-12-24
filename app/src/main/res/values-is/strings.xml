@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Þetta virðist vera texti á %1$s, sem ekki er hægt að lesa af skjánum. Skiptu yfir í Claude til að þýða hann, eða veldu upprunatungumálið ef þetta er annað tungumál.</string>
   <string name="key_save_failed">Ekki tókst að vista lykilinn í þessu tæki.</string>
   <string name="error_screen_capture_unavailable">Skjáupptaka er ekki í boði í þessu tæki.</string>
+    <string name="practice_drag">Dragðu handfangið yfir á dæmisetninguna</string>
+    <string name="practice_done">Vel gert! Þú getur þýtt texta í hvaða forriti sem er á sama hátt.</string>
+    <string name="practice_skip">Sleppa</string>
+    <string name="practice_start">Byrja</string>
+    <string name="hint_drag_handle">Dragðu handfangið yfir á textann sem þú vilt þýða</string>
 </resources>
 
 

@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -65,9 +66,13 @@ import com.galaxy.airviewdictionary.data.remote.translation.Language
 import com.galaxy.airviewdictionary.extensions.isNetworkAvailable
 import com.galaxy.airviewdictionary.extensions.toPx
 import com.galaxy.airviewdictionary.extensions.vibrate
+import com.galaxy.airviewdictionary.data.local.capture.CaptureRepository
+import com.galaxy.airviewdictionary.ui.screen.ads.AdGateActivity
 import com.galaxy.airviewdictionary.ui.screen.main.SettingsActivity
+import com.galaxy.airviewdictionary.ui.screen.permissions.ScreenCapturePermissionRequesterActivity
 import com.galaxy.airviewdictionary.ui.screen.overlay.Event
 import com.galaxy.airviewdictionary.ui.screen.overlay.OverlayView
+import com.galaxy.airviewdictionary.ui.screen.overlay.repositionOnResize
 import com.galaxy.airviewdictionary.ui.screen.overlay.dialog.DialogView
 import com.galaxy.airviewdictionary.ui.screen.overlay.fixedarea.FixedAreaView
 import com.galaxy.airviewdictionary.ui.screen.overlay.menubar.MenuBarView
@@ -92,6 +97,22 @@ class TargetHandleView private constructor() : OverlayView() {
 
     companion object {
         val INSTANCE: TargetHandleView by lazy(LazyThreadSafetyMode.SYNCHRONIZED) { TargetHandleView() }
+
+        const val DEFAULT_CENTER_Y = 0.5f
+
+        /** 첫 번역 체험의 검은 바탕에서 쓰는 핸들 — 어두운 화면용 그림을 불투명하게 한다. 원래 그림은 다른 앱을 가리지 않게 반투명이다. */
+        val onBlackFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(1f, 1f, 1f, 2.6f) })
+    }
+
+    /** 핸들을 처음 놓는 세로 자리(화면 높이에 대한 비). 첫 번역 체험은 예문에서 떨어지게 낮춘다. */
+    var startCenterYFraction = DEFAULT_CENTER_Y
+
+    /** 핸들의 왼쪽 위 자리(화면 좌표). 떠 있지 않으면 null. */
+    fun positionOnScreen(): Point? {
+        val location = IntArray(2)
+        val handle = view?.takeIf { isRunning.get() && it.isAttachedToWindow } ?: return null
+        handle.getLocationOnScreen(location)
+        return Point(location[0], location[1])
     }
 
     private lateinit var viewModel: TargetHandleViewModel
@@ -107,6 +128,9 @@ class TargetHandleView private constructor() : OverlayView() {
     private val pointerOffsetYState = MutableStateFlow(0)
 
     override lateinit var layoutParams: WindowManager.LayoutParams
+
+    /** [layoutParams] 의 위치를 정할 때의 화면. 회전하면 액티비티가 [ScreenInfoHolder] 를 먼저 갱신할 수 있어 따로 기억한다. */
+    private var placedOn: ScreenInfo = ScreenInfoHolder.get()
 
     override val composable: @Composable () -> Unit = @Composable {
         val context = LocalContext.current
@@ -212,21 +236,33 @@ class TargetHandleView private constructor() : OverlayView() {
             }
         }
 
-        // 설정 화면이 처음 닫힌 뒤, 핸들 더블탭으로 설정을 다시 열 수 있음을 딱 한 번 안내한다.
-        val settingsLive by SettingsActivity.liveStateFlow.collectAsStateWithLifecycle()
+        // 설정 화면이 닫히면 한 번 안내한다. 번역에 성공한 적이 없으면 핸들을 글자 위로 끌라고, 있으면 핸들 더블탭으로 설정을 다시 열 수 있다고.
+        // 첫 번역 체험 화면도 설정 화면처럼 앱 안이다. 체험 도중 앱을 떠나도 안내한다.
+        val settingsScreenLive by SettingsActivity.liveStateFlow.collectAsStateWithLifecycle()
+        val practiceLive by FirstTranslationPractice.screenLiveFlow.collectAsStateWithLifecycle()
+        val settingsLive = settingsScreenLive || practiceLive
         val wasSettingsLive = remember { mutableStateOf(false) }
         LaunchedEffect(settingsLive) {
             val justClosed = wasSettingsLive.value && !settingsLive
             wasSettingsLive.value = settingsLive
-            if (justClosed
-                && !viewModel.preferenceRepository.isSettingsReopenHintShownFlow.first()
-                && !SettingsReopenHintView.INSTANCE.isRunning.get()
-            ) {
-                delay(600) // 설정이 닫히고 핸들이 자리 잡을 시간
-                if (!SettingsActivity.liveStateFlow.value) {
-                    SettingsReopenHintView.INSTANCE.cast(context, Point(layoutParams.x, layoutParams.y))
-                }
+            if (!justClosed) return@LaunchedEffect
+            delay(600) // 설정이 닫히고 핸들이 자리 잡을 시간
+            // 화면 캡처 동의 창이 앞에 와도 설정 화면은 닫힌 것으로 보인다 — 그때는 안내하지 않는다
+            if (CaptureRepository.mediaProjectionToken == null && !ScreenCapturePermissionRequesterActivity.wasDeclined) return@LaunchedEffect
+            if (viewModel.knowsHowToTranslate()) {
+                showSettingsReopenHintIfNeeded(context)
+            } else if (!viewModel.preferenceRepository.isDragHintShownFlow.first() && !DragHintView.INSTANCE.isRunning.get()) {
+                DragHintView.INSTANCE.cast(context, Point(layoutParams.x, layoutParams.y))
             }
+        }
+
+        // 설정을 닫을 때 끄는 법을 안내받은 사용자에게는, 첫 번역을 마치고 번역창과 광고가 닫힌 뒤에 설정을 다시 여는 법을 안내한다.
+        val adCovering by AdGateActivity.coveringFlow.collectAsStateWithLifecycle()
+        val idle = translationState == null && !adCovering && motionEventState == MotionEvent.ACTION_UP
+        LaunchedEffect(idle) {
+            if (!idle || !viewModel.preferenceRepository.isDragHintShownFlow.first() || !viewModel.knowsHowToTranslate()) return@LaunchedEffect
+            delay(1000) // 바로 이어서 번역하면 취소된다
+            if (!SayHereView.INSTANCE.isRunning.get()) showSettingsReopenHintIfNeeded(context)
         }
 
         Column(
@@ -293,8 +329,9 @@ class TargetHandleView private constructor() : OverlayView() {
                  * 오버레이 뷰가 정적인 상태가 되면 capture response 가 유지되지 않는다.
                  */
                 Image(
-                    painter = painterResource(id = if (isDarkMode) R.drawable.drag_handle_dark else R.drawable.drag_handle),
+                    painter = painterResource(id = if (isDarkMode || practiceLive) R.drawable.drag_handle_dark else R.drawable.drag_handle),
                     contentDescription = null,
+                    colorFilter = if (practiceLive) onBlackFilter else null,
                     modifier = Modifier
                         .size(dimensionResource(id = R.dimen.target_handle_thumb_dimen))
                         .alpha(alpha)
@@ -340,7 +377,7 @@ class TargetHandleView private constructor() : OverlayView() {
                 }
 
                 override fun onDoubleTap(e: MotionEvent): Boolean {
-                    if (!SettingsActivity.liveStateFlow.value) {
+                    if (!SettingsActivity.liveStateFlow.value && !FirstTranslationPractice.screenLiveFlow.value) {
                         launchInAVDCoroutineScope {
                             delay(200)
                             if (!VisionTextView.INSTANCE.isRunning.get()) {
@@ -366,6 +403,13 @@ class TargetHandleView private constructor() : OverlayView() {
             @SuppressLint("ClickableViewAccessibility")
             override fun onTouch(v: View, event: MotionEvent): Boolean {
                 tapDetector.onTouchEvent(event)
+
+                if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                    viewModel.practice = FirstTranslationPractice.current()
+                    FirstTranslationPractice.handleTouchedFlow.value = true
+                } else if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+                    FirstTranslationPractice.handleTouchedFlow.value = false
+                }
 
                 // actionMasked 를 써야 멀티터치의 포인터 인덱스 비트에 분기가 어긋나지 않는다.
                 viewModel.motionEventFlow.value = event.actionMasked
@@ -442,6 +486,7 @@ class TargetHandleView private constructor() : OverlayView() {
 
     override suspend fun cast(applicationContext: Context) {
         val screenInfo: ScreenInfo = ScreenInfoHolder.get()
+        placedOn = screenInfo
         viewWidth = applicationContext.resources.getDimensionPixelSize(R.dimen.target_handle_width)
         viewHeight = applicationContext.resources.getDimensionPixelSize(R.dimen.target_handle_height)
         pointerDimen = applicationContext.resources.getDimensionPixelSize(R.dimen.target_pointer_dimen)
@@ -450,7 +495,7 @@ class TargetHandleView private constructor() : OverlayView() {
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             screenInfo.width / 2 - viewWidth / 2,
-            screenInfo.height / 2 - viewHeight / 2,
+            startY(screenInfo),
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                     or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
@@ -472,9 +517,11 @@ class TargetHandleView private constructor() : OverlayView() {
         SayHereView.INSTANCE.clear()
         cancelDockDragHandle()
         layoutParams.x = screenInfo.width / 2 - viewWidth / 2
-        layoutParams.y = screenInfo.height / 2 - viewHeight / 2
+        layoutParams.y = startY(screenInfo)
         updateLayout(context)
     }
+
+    private fun startY(screenInfo: ScreenInfo): Int = (screenInfo.height * startCenterYFraction).toInt() - viewHeight / 2
 
     override fun onServiceConnected(overlayService: OverlayService) {
         viewModel = overlayService.getTargetHandleViewModel()
@@ -494,6 +541,7 @@ class TargetHandleView private constructor() : OverlayView() {
                 viewModel.updateTextDetectMode(TextDetectMode.SENTENCE)
                 delay(100L)
             }
+            viewModel.practice = null
             viewModel.motionEventFlow.value = MotionEvent.ACTION_DOWN
             delay(1200L) // 번역결과 대기
             viewModel.pointerPositionFlow.value = point
@@ -558,7 +606,7 @@ class TargetHandleView private constructor() : OverlayView() {
     private var dockAnimator: ValueAnimator? = null
 
     /**
-     * 화면 회전 되었을 시 위치 재설정
+     * 구성 변경 시 호출된다. 화면 크기가 바뀌었으면(회전 등) 위치를 다시 정한다.
      */
     private fun onConfigurationChanged(context: Context) {
         Timber.tag(TAG).d("#### onConfigurationChanged() ####")
@@ -567,32 +615,10 @@ class TargetHandleView private constructor() : OverlayView() {
         val screenInfo: ScreenInfo = ScreenInfoHolder.get()
         Timber.tag(TAG).d("layoutParams.x ${layoutParams.x} layoutParams.y ${layoutParams.y} screenInfo $screenInfo")
 
-        // 화면 회전 전의 위치에 비례하게 위치 재설정
-        layoutParams.x = when (layoutParams.x + viewWidth) {
-            viewWidth -> 0
-            screenInfo.height -> screenInfo.width - viewWidth
-            screenInfo.width -> screenInfo.height - viewWidth
-            else -> (layoutParams.x + viewWidth / 2) * screenInfo.width / screenInfo.height - viewWidth / 2
-        }
-
-        if (layoutParams.x < 0) {
-            layoutParams.x = 0
-        } else if ((layoutParams.x + viewWidth) > screenInfo.width) {
-            layoutParams.x = screenInfo.width - viewWidth
-        }
-
-        layoutParams.y = when (layoutParams.y + viewHeight) {
-            viewHeight -> 0
-            screenInfo.height -> screenInfo.width - viewHeight
-            screenInfo.width -> screenInfo.height - viewHeight
-            else -> (layoutParams.y + viewHeight / 2) * screenInfo.height / screenInfo.width - viewHeight / 2
-        }
-
-        if (layoutParams.y < 0) {
-            layoutParams.y = 0
-        } else if ((layoutParams.y + viewHeight) > screenInfo.height) {
-            layoutParams.y = screenInfo.height - viewHeight
-        }
+        // 화면 크기가 바뀌기 전의 위치에 비례하게 위치 재설정
+        layoutParams.x = repositionOnResize(layoutParams.x, viewWidth, placedOn.width, screenInfo.width)
+        layoutParams.y = repositionOnResize(layoutParams.y, viewHeight, placedOn.height, screenInfo.height)
+        placedOn = screenInfo
 
         // 정중앙 위치 재설정
 //         layoutParams.x = screenInfo.width / 2 - viewWidth / 2
@@ -773,6 +799,15 @@ class TargetHandleView private constructor() : OverlayView() {
 
             start() // 애니메이션 시작
         }
+    }
+
+    private suspend fun showSettingsReopenHintIfNeeded(context: Context) {
+        if (viewModel.preferenceRepository.isSettingsReopenHintShownFlow.first()
+            || SettingsReopenHintView.INSTANCE.isRunning.get()
+            || SettingsActivity.liveStateFlow.value
+            || AdGateActivity.coveringFlow.value
+        ) return
+        SettingsReopenHintView.INSTANCE.cast(context, Point(layoutParams.x, layoutParams.y))
     }
 
     /**

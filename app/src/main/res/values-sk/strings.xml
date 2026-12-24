@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Vyzerá to ako text v jazyku %1$s, ktorý sa nedá prečítať z obrazovky. Na preklad prepnite na Claude alebo vyberte zdrojový jazyk, ak ide o iný jazyk.</string>
   <string name="key_save_failed">Kľúč sa na tomto zariadení nepodarilo uložiť.</string>
   <string name="error_screen_capture_unavailable">Nahrávanie obrazovky nie je na tomto zariadení k dispozícii.</string>
+    <string name="practice_drag">Potiahnite rukoväť na vzorovú vetu</string>
+    <string name="practice_done">Výborne! Rovnako môžete prekladať text v ktorejkoľvek aplikácii.</string>
+    <string name="practice_skip">Preskočiť</string>
+    <string name="practice_start">Začať</string>
+    <string name="hint_drag_handle">Potiahnite rukoväť na text, ktorý chcete preložiť</string>
 </resources>
 
 

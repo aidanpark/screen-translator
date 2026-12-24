@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">මෙය %1$s පෙළක් ලෙස පෙනේ, එය තිරයෙන් කියවිය නොහැක. පරිවර්තනයට Claude එන්ජිමට මාරු වන්න, නැතහොත් වෙනත් භාෂාවක් නම් මූලාශ්‍ර භාෂාව තෝරන්න.</string>
   <string name="key_save_failed">මෙම උපාංගයේ යතුර සුරැකීමට නොහැකි විය.</string>
   <string name="error_screen_capture_unavailable">මෙම උපාංගයේ තිර පටිගත කිරීම ලබා ගත නොහැක.</string>
+    <string name="practice_drag">හැඬලය නියැදි වාක්‍යය මතට අදින්න</string>
+    <string name="practice_done">හොඳයි! ඕනෑම යෙදුමක පෙළ මේ ආකාරයටම පරිවර්තනය කළ හැක.</string>
+    <string name="practice_skip">මඟ හරින්න</string>
+    <string name="practice_start">අරඹන්න</string>
+    <string name="hint_drag_handle">ඔබට පරිවර්තනය කිරීමට අවශ්‍ය පෙළ මතට හැඬලය අදින්න</string>
 </resources>

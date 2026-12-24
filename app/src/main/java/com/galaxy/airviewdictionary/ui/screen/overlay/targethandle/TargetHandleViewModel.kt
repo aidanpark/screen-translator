@@ -3,6 +3,7 @@ package com.galaxy.airviewdictionary.ui.screen.overlay.targethandle
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Point
 import android.graphics.Rect
 import android.os.Build
@@ -28,6 +29,7 @@ import com.galaxy.airviewdictionary.data.local.secure.UsageInfo
 import com.galaxy.airviewdictionary.data.local.tts.TTSReadTarget
 import com.galaxy.airviewdictionary.data.local.tts.TTSRepository
 import com.galaxy.airviewdictionary.data.local.vision.TextDetectMode
+import com.galaxy.airviewdictionary.data.local.vision.OcrModelInstaller
 import com.galaxy.airviewdictionary.data.local.vision.VisionRepository
 import com.galaxy.airviewdictionary.data.local.capture.ImageCrop
 import com.galaxy.airviewdictionary.data.local.vision.model.ImageTargets
@@ -407,17 +409,44 @@ class TargetHandleViewModel(
         analyticsRepository.handleDragReport(textDetectMode)
     }
 
+    /** 마지막 제스처가 첫 번역 체험이면 그 예문. 제스처가 시작되기 직전에 [TargetHandleView] 가 정한다. */
+    var practice: FirstTranslationPractice.Sample? = null
+
+    /** 체험이나 실제 번역에 성공한 적이 있다. */
+    suspend fun knowsHowToTranslate(): Boolean = FirstTranslationPractice.knowsHowToTranslate(
+        preferenceRepository.practiceResultFlow.first(),
+        withContext(Dispatchers.IO) { secureRepository.getTrialCount() },
+    )
+
+    private fun completePractice() {
+        if (FirstTranslationPractice.doneFlow.value) return
+        FirstTranslationPractice.doneFlow.value = true
+        preferenceRepository.update(PreferenceRepository.PRACTICE_RESULT, FirstTranslationPractice.RESULT_DONE)
+        analyticsRepository.practiceReport(AnalyticsRepository.PracticeStage.DONE)
+    }
+
     /**
      * 끌었으나 번역할 글이 정해지지 않은 채 손을 뗐다. 까닭을 보고하고, 사용자가 할 일이 있으면 포인터 자리에 알린다.
      * 사용법에 관한 실패는 첫 번역에 성공하기 전까지만 보고하고 안내한다 — 숙련된 사용자는 핸들을 옮겨 두기만 할 때가 많다.
      */
     private suspend fun onGestureFailed(failure: HandleGesture.Failure, pointer: Point?) {
         Timber.tag(TAG).i("gesture failed: ${failure.reason}")
-        if (failure.isUsage && withContext(Dispatchers.IO) { secureRepository.getTrialCount() } > 0) return
-        analyticsRepository.recognizeFailReport(failure.reason, textDetectMode)
+        val practicing = practice != null
+        if (failure == HandleGesture.Failure.MODEL_NOT_READY) OcrModelInstaller.ensure(applicationContext)
+        if (failure.isUsage && !practicing && withContext(Dispatchers.IO) { secureRepository.getTrialCount() } > 0) return
+        if (practicing) {
+            // 이미 성공한 뒤 다시 끌어 보는 것은 세지 않는다
+            if (!FirstTranslationPractice.doneFlow.value) {
+                analyticsRepository.practiceReport(AnalyticsRepository.PracticeStage.FAIL, failure.reason)
+            }
+        } else {
+            analyticsRepository.recognizeFailReport(failure.reason, textDetectMode)
+        }
 
         val message = when {
             failure == HandleGesture.Failure.MODEL_NOT_READY -> R.string.ocr_model_preparing
+            practicing && (failure == HandleGesture.Failure.NO_TEXT_AT_POINTER || failure == HandleGesture.Failure.NO_TEXT_ON_SCREEN) ->
+                R.string.practice_drag
             failure.isUsage -> R.string.handle_hold_hint
             else -> return
         }
@@ -465,6 +494,7 @@ class TargetHandleViewModel(
         if (TranslationErrorView.INSTANCE.isAttachedToWindow()) {
             TranslationErrorView.INSTANCE.clear()
         }
+        if (DragHintView.INSTANCE.isRunning.get()) DragHintView.INSTANCE.clear()
 
         visionResultFlow.value = null
         ocrRunningFlow.value = true
@@ -593,11 +623,23 @@ class TargetHandleViewModel(
         return context.takeIf { it.isNotBlank() && it != target.representation.trim() }
     }
 
+    /** [area] 밖을 비운 같은 크기의 비트맵 — 좌표가 그대로라 인식 결과를 화면 자리로 쓸 수 있다. */
+    private suspend fun onlyArea(bitmap: Bitmap, area: Rect): Bitmap = withContext(Dispatchers.Default) {
+        Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888).also { masked ->
+            Canvas(masked).apply {
+                // 여백을 예문의 배경색으로 둔다. 다른 색이면 예문 둘레에 인식기가 볼 테두리가 생긴다
+                drawColor(bitmap.getPixel(area.left.coerceIn(0, bitmap.width - 1), area.top.coerceIn(0, bitmap.height - 1)))
+                drawBitmap(bitmap, area, area, null)
+            }
+        }
+    }
+
     /** 캡처된 bitmap 의 OCR 을 요청한다. [epoch] 는 이 캡처를 요청한 제스처 세대. 결과가 돌아왔을 때 세대가 바뀌었으면(새 제스처) 버린다. */
     private suspend fun requestVision(capturedBitmap: Bitmap, epoch: Int) {
         Timber.tag(TAG).i("#### requestVision() ####")
 
-        val sourceLanguageCode: String = preferenceRepository.sourceLanguageCodeFlow.first()
+        val practice = practice
+        val sourceLanguageCode: String = practice?.languageCode ?: preferenceRepository.sourceLanguageCodeFlow.first()
         val translationKitType: TranslationKitType = preferenceRepository.translationKitTypeFlow.first()
         val visionResponse: VisionResponse = if (translationRepository.usesImageTranslation(translationKitType, sourceLanguageCode)) {
             // AI 이미지 번역(읽을 엔진이 없는 언어만, §25) — 줄 위치만 찾는다. 모델 팩이 아직 없으면 포인터 둘레 띠로
@@ -606,7 +648,7 @@ class TargetHandleViewModel(
                     VisionResult(capturedBitmap, OcrText("", emptyList()), sourceLanguageCode, emptyList(), image = ImageTargets.PointerBand)
                 )
         } else visionRepository.request(
-            bitmap = capturedBitmap,
+            bitmap = practice?.let { onlyArea(capturedBitmap, it.bounds) } ?: capturedBitmap,
             sourceLanguageCode = ImageTranslation.ocrLanguage(sourceLanguageCode),
         )
 
@@ -995,7 +1037,8 @@ class TargetHandleViewModel(
                             // 화면에 앱 오버레이("Auto → 한국어" 등)나 브라우저의 다른 언어 UI 가 섞여 있으면
                             // 전체 텍스트 기반 감지가 엉뚱한 언어를 반환해(예: 영어 문장을 ko 로) 원문→원문 무번역이 되기 때문.
                             // 이미지 번역(§25)은 읽은 글이 없다 — 언어는 모델이 판정해 돌려준다.
-                            val sourceLanguagePref = preferenceRepository.sourceLanguageCodeFlow.first()
+                            val practice = practice
+                            val sourceLanguagePref = practice?.languageCode ?: preferenceRepository.sourceLanguageCodeFlow.first()
                             val image = visionResultTransaction.image != null
                             val sourceLanguageCode = if (image) {
                                 sourceLanguagePref
@@ -1047,6 +1090,8 @@ class TargetHandleViewModel(
                                         // 번역창 파이프라인(translationFlow)은 ACTION_UP 이후에는
                                         // 컨텐츠를 발행하지 않으므로(dismiss 전용) 자체 플로우를 가진
                                         // TranslationErrorView 가 번역창과 같은 위치에 사유를 띄운다.
+                                        // 응답이 왔다. 손을 뗀 뒤 도착했으면 그 제스처는 이미 끝났다
+                                        if (requestEpoch == captureEpoch) gesture?.answered = true
                                         if (it is TranslationResponse.Error) {
                                             Timber.tag(TAG).d("Response Error ${it.t}")
                                             translateStatusFlow.value = TranslateStatus.Translated
@@ -1096,7 +1141,8 @@ class TargetHandleViewModel(
                                         )
                                         // 번역 한 건에 한 번 기록한다 — 손을 뗀 뒤 도착해 창이 뜨지 않아도 번역은 한 것이다.
                                         // 번역창 컴포저블에서 세면 다시 그릴 때마다 중복될 수 있다.
-                                        recordTranslation(transaction, textDetectMode)
+                                        // 체험은 실제 번역이 아니다. 번역창이 떴을 때 아래에서 완료로 기록한다.
+                                        if (practice == null) recordTranslation(transaction, textDetectMode)
 
                                         // 이미지 번역은 대상이 줄·문단이다 — 모델이 함께 돌려준 줄·문단 글로 번역한 단어·문장 자리를 어림해 하이라이트를 좁힌다
                                         val anchor = if (image) {
@@ -1116,6 +1162,7 @@ class TargetHandleViewModel(
                                                 anchor
                                             )
                                             pointerPositionedTranslationFlow.value = transaction
+                                            if (practice != null) completePractice()
                                         }
                                     }
                             }
@@ -1517,6 +1564,7 @@ class TargetHandleViewModel(
                 .filterNotNull()
                 .filter { translation -> translation.resultText != null }
                 .distinctUntilChanged { old, new -> old.sourceText == new.sourceText }
+                .filter { practice == null }
                 .collect {
                     consecutiveSuccesses += 1
                     if (reviewAttemptedInProcess || adGateDue()) return@collect
@@ -1539,6 +1587,7 @@ class TargetHandleViewModel(
                 .filterNotNull()
                 .filter { translation -> translation.resultText != null }
                 .distinctUntilChanged { old, new -> old.sourceText == new.sourceText }
+                .filter { practice == null }
                 .collect { countTrial() }
         }
 
@@ -1575,11 +1624,12 @@ class TargetHandleViewModel(
     private var reviewAttemptedInProcess = false
 
     /**
-     * 광고 게이트를 열 때인가 — 사용권이 없고(광고 시청 · 5분 사용권 · 쿨다운이 아님), 설정 화면이나 게이트가 떠 있지 않다.
+     * 광고 게이트를 열 때인가 — 사용권이 없고(광고 시청 · 5분 사용권 · 쿨다운이 아님), 설정 화면 · 첫 번역 체험 화면 · 게이트가 떠 있지 않다.
      * 포인터 모드와 고정 영역이 같은 판정을 쓴다(코드 정리 A2 — 고정 영역은 설정 화면 위에서도 게이트를 열었다).
      */
     fun adGateDue(): Boolean =
         !AdGateState.isUsable() && !SettingsActivity.liveStateFlow.value && !AdGateActivity.liveStateFlow.value
+                && !FirstTranslationPractice.screenLiveFlow.value
 
     fun showAdGate() {
         // 리워드 광고 표시를 위해 투명 광고 게이트 액티비티를 연다.

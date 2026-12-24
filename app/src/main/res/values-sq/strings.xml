@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Kjo duket si tekst në %1$s, që nuk mund të lexohet nga ekrani. Kaloni te motori Claude për ta përkthyer, ose zgjidhni gjuhën burimore nëse është gjuhë tjetër.</string>
   <string name="key_save_failed">Çelësi nuk mund të ruhej në këtë pajisje.</string>
   <string name="error_screen_capture_unavailable">Regjistrimi i ekranit nuk ofrohet në këtë pajisje.</string>
+    <string name="practice_drag">Zvarrite dorezën mbi fjalinë shembull</string>
+    <string name="practice_done">Shumë mirë! Mund të përktheni tekst në çdo aplikacion në të njëjtën mënyrë.</string>
+    <string name="practice_skip">Kapërce</string>
+    <string name="practice_start">Fillo</string>
+    <string name="hint_drag_handle">Zvarrite dorezën mbi tekstin që dëshironi të përktheni</string>
 </resources>

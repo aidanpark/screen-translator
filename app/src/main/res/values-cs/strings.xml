@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Vypadá to jako text v jazyce %1$s, který nelze přečíst z obrazovky. Pro překlad přepněte na Claude, nebo vyberte zdrojový jazyk, pokud jde o jiný jazyk.</string>
   <string name="key_save_failed">Klíč se na tomto zařízení nepodařilo uložit.</string>
   <string name="error_screen_capture_unavailable">Záznam obrazovky není na tomto zařízení k dispozici.</string>
+    <string name="practice_drag">Přetáhněte úchyt na ukázkovou větu</string>
+    <string name="practice_done">Výborně! Stejně můžete překládat text v jakékoli aplikaci.</string>
+    <string name="practice_skip">Přeskočit</string>
+    <string name="practice_start">Začít</string>
+    <string name="hint_drag_handle">Přetáhněte úchyt na text, který chcete přeložit</string>
 </resources>

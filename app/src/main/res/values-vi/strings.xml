@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Đây có vẻ là văn bản %1$s, không thể đọc từ màn hình. Hãy chuyển sang công cụ Claude để dịch, hoặc chọn ngôn ngữ nguồn nếu đó là ngôn ngữ khác.</string>
   <string name="key_save_failed">Không thể lưu khóa trên thiết bị này.</string>
   <string name="error_screen_capture_unavailable">Tính năng ghi màn hình không khả dụng trên thiết bị này.</string>
+    <string name="practice_drag">Kéo tay cầm đến câu mẫu</string>
+    <string name="practice_done">Tốt lắm! Bạn có thể dịch văn bản trong mọi ứng dụng theo cách tương tự.</string>
+    <string name="practice_skip">Bỏ qua</string>
+    <string name="practice_start">Bắt đầu</string>
+    <string name="hint_drag_handle">Kéo tay cầm đến văn bản bạn muốn dịch</string>
 </resources>

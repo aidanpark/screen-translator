@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Bu, ekrandan okunamayan %1$s metnine benziyor. Çevirmek için Claude motoruna geçin veya başka bir dilse kaynak dili seçin.</string>
   <string name="key_save_failed">Anahtar bu cihaza kaydedilemedi.</string>
   <string name="error_screen_capture_unavailable">Ekran kaydı bu cihazda kullanılamıyor.</string>
+    <string name="practice_drag">Tutamağı örnek cümlenin üzerine sürükleyin</string>
+    <string name="practice_done">Harika! Herhangi bir uygulamadaki metni aynı şekilde çevirebilirsiniz.</string>
+    <string name="practice_skip">Atla</string>
+    <string name="practice_start">Başla</string>
+    <string name="hint_drag_handle">Tutamağı çevirmek istediğiniz metnin üzerine sürükleyin</string>
 </resources>

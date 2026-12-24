@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Šķiet, ka tas ir %1$s teksts, ko nevar nolasīt no ekrāna. Lai to tulkotu, pārslēdzieties uz Claude vai izvēlieties avota valodu, ja tā ir cita valoda.</string>
   <string name="key_save_failed">Atslēgu neizdevās saglabāt šajā ierīcē.</string>
   <string name="error_screen_capture_unavailable">Ekrāna ierakstīšana šajā ierīcē nav pieejama.</string>
+    <string name="practice_drag">Velciet rokturi uz parauga teikumu</string>
+    <string name="practice_done">Lieliski! Tāpat varat tulkot tekstu jebkurā lietotnē.</string>
+    <string name="practice_skip">Izlaist</string>
+    <string name="practice_start">Sākt</string>
+    <string name="hint_drag_handle">Velciet rokturi uz tekstu, kuru vēlaties tulkot</string>
 </resources>

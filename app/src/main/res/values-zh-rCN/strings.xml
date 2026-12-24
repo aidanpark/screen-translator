@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">这看起来是%1$s文字，无法从屏幕读取。请切换到 Claude 引擎进行翻译；如果是其他语言，请手动选择原文语言。</string>
   <string name="key_save_failed">无法在此设备上保存密钥。</string>
   <string name="error_screen_capture_unavailable">此设备不支持屏幕录制。</string>
+    <string name="practice_drag">将手柄拖到例句上</string>
+    <string name="practice_done">做得好！您可以用同样的方法翻译任何应用中的文字。</string>
+    <string name="practice_skip">跳过</string>
+    <string name="practice_start">开始</string>
+    <string name="hint_drag_handle">将手柄拖到要翻译的文字上</string>
 </resources>

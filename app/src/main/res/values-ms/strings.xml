@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Ini kelihatan seperti teks %1$s, yang tidak dapat dibaca dari skrin. Tukar ke enjin Claude untuk menterjemahkannya, atau pilih bahasa sumber jika ia bahasa lain.</string>
   <string name="key_save_failed">Kunci tidak dapat disimpan pada peranti ini.</string>
   <string name="error_screen_capture_unavailable">Rakaman skrin tidak tersedia pada peranti ini.</string>
+    <string name="practice_drag">Seret pemegang ke ayat contoh</string>
+    <string name="practice_done">Bagus! Anda boleh menterjemah teks dalam mana-mana apl dengan cara yang sama.</string>
+    <string name="practice_skip">Langkau</string>
+    <string name="practice_start">Mula</string>
+    <string name="hint_drag_handle">Seret pemegang ke teks yang ingin diterjemahkan</string>
 </resources>

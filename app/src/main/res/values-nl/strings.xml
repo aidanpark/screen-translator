@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Dit lijkt tekst in het %1$s, die niet van het scherm kan worden gelezen. Schakel over naar de Claude-engine om het te vertalen, of kies de brontaal als het een andere taal is.</string>
   <string name="key_save_failed">De sleutel kan niet worden opgeslagen op dit apparaat.</string>
   <string name="error_screen_capture_unavailable">Schermopname is niet beschikbaar op dit apparaat.</string>
+    <string name="practice_drag">Sleep de handgreep naar de voorbeeldzin</string>
+    <string name="practice_done">Goed gedaan! Zo kun je tekst in elke app vertalen.</string>
+    <string name="practice_skip">Overslaan</string>
+    <string name="practice_start">Beginnen</string>
+    <string name="hint_drag_handle">Sleep de handgreep naar de tekst die je wilt vertalen</string>
 </resources>

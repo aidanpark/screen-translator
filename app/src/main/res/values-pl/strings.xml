@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">To wygląda na tekst w języku %1$s, którego nie można odczytać z ekranu. Aby go przetłumaczyć, przełącz się na Claude albo wybierz język źródłowy, jeśli to inny język.</string>
   <string name="key_save_failed">Nie udało się zapisać klucza na tym urządzeniu.</string>
   <string name="error_screen_capture_unavailable">Nagrywanie ekranu nie jest dostępne na tym urządzeniu.</string>
+    <string name="practice_drag">Przeciągnij uchwyt na przykładowe zdanie</string>
+    <string name="practice_done">Świetnie! W ten sam sposób przetłumaczysz tekst w dowolnej aplikacji.</string>
+    <string name="practice_skip">Pomiń</string>
+    <string name="practice_start">Rozpocznij</string>
+    <string name="hint_drag_handle">Przeciągnij uchwyt na tekst, który chcesz przetłumaczyć</string>
 </resources>

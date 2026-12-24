@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Atrodo, kad tai %1$s tekstas, kurio negalima perskaityti iš ekrano. Norėdami išversti, perjunkite į Claude arba pasirinkite šaltinio kalbą, jei tai kita kalba.</string>
   <string name="key_save_failed">Nepavyko išsaugoti rakto šiame įrenginyje.</string>
   <string name="error_screen_capture_unavailable">Ekrano įrašymas šiame įrenginyje nepasiekiamas.</string>
+    <string name="practice_drag">Nuvilkite rankenėlę ant pavyzdinio sakinio</string>
+    <string name="practice_done">Puiku! Taip pat galite versti tekstą bet kurioje programoje.</string>
+    <string name="practice_skip">Praleisti</string>
+    <string name="practice_start">Pradėti</string>
+    <string name="hint_drag_handle">Nuvilkite rankenėlę ant teksto, kurį norite išversti</string>
 </resources>

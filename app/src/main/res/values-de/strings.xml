@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Das sieht nach Text auf %1$s aus, der vom Bildschirm nicht gelesen werden kann. Wechsle zur Claude-Engine, um ihn zu übersetzen, oder wähle die Ausgangssprache, falls es eine andere Sprache ist.</string>
   <string name="key_save_failed">Der Schlüssel konnte auf diesem Gerät nicht gespeichert werden.</string>
   <string name="error_screen_capture_unavailable">Die Bildschirmaufnahme ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="practice_drag">Ziehe den Griff auf den Beispielsatz</string>
+    <string name="practice_done">Gut gemacht! So kannst du Text in jeder App übersetzen.</string>
+    <string name="practice_skip">Überspringen</string>
+    <string name="practice_start">Loslegen</string>
+    <string name="hint_drag_handle">Ziehe den Griff auf den Text, den du übersetzen möchtest</string>
 </resources>

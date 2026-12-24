@@ -92,6 +92,14 @@
             android:theme="@style/Theme.ScreenTranslator.Transparent" />
 
         <activity
+            android:name=".ui.screen.practice.PracticeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.PracticeActivity" />
+
+        <activity
             android:name=".ui.screen.main.SettingsActivity"
             android:exported="false"
             android:launchMode="singleTop"

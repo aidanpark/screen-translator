@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Quai para dad esser text en %1$s, che na po betg vegnir legì dal visur. Mida al motor Claude per al translatar u tscherna la lingua da funtauna, sch\'i sa tracta d\'ina autra lingua.</string>
   <string name="key_save_failed">Impussibel da memorisar la clav sin quest apparat.</string>
   <string name="error_screen_capture_unavailable">La registraziun dal visur n\'è betg disponibla sin quest apparat.</string>
+    <string name="practice_drag">Tira la maunetta sin la frasa d’exempel</string>
+    <string name="practice_done">Bravo! Ti pos translatar text en mintga app da la medema moda.</string>
+    <string name="practice_skip">Sursiglir</string>
+    <string name="practice_start">Cumenzar</string>
+    <string name="hint_drag_handle">Tira la maunetta sin il text che ti vuls translatar</string>
 </resources>

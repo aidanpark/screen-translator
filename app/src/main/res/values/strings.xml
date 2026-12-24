@@ -136,4 +136,9 @@
     <string name="error_unsupported_script">This looks like %1$s text, which can\'t be read from the screen. Switch to the Claude engine to translate it, or choose the source language if it\'s another language.</string>
     <string name="key_save_failed">The key could not be saved on this device.</string>
     <string name="error_screen_capture_unavailable">Screen recording is not available on this device.</string>
+    <string name="practice_drag">Drag the handle onto the sample sentence</string>
+    <string name="practice_done">Well done! You can translate text in any app the same way.</string>
+    <string name="practice_skip">Skip</string>
+    <string name="practice_start">Start</string>
+    <string name="hint_drag_handle">Drag the handle onto the text you want to translate</string>
 </resources>

@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Det ligner tekst på %1$s, som ikke kan læses fra skærmen. Skift til Claude-motoren for at oversætte den, eller vælg kildesproget, hvis det er et andet sprog.</string>
   <string name="key_save_failed">Nøglen kunne ikke gemmes på denne enhed.</string>
   <string name="error_screen_capture_unavailable">Skærmoptagelse er ikke tilgængelig på denne enhed.</string>
+    <string name="practice_drag">Træk håndtaget hen over eksempelsætningen</string>
+    <string name="practice_done">Flot! Du kan oversætte tekst i alle apps på samme måde.</string>
+    <string name="practice_skip">Spring over</string>
+    <string name="practice_start">Start</string>
+    <string name="hint_drag_handle">Træk håndtaget hen over den tekst, du vil oversætte</string>
 </resources>

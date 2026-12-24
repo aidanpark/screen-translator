@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Čini se da je ovo tekst na jeziku %1$s, koji se ne može pročitati sa zaslona. Za prijevod prijeđite na Claude ili odaberite izvorni jezik ako je riječ o drugom jeziku.</string>
   <string name="key_save_failed">Ključ nije bilo moguće spremiti na ovom uređaju.</string>
   <string name="error_screen_capture_unavailable">Snimanje zaslona nije dostupno na ovom uređaju.</string>
+    <string name="practice_drag">Povucite ručku na oglednu rečenicu</string>
+    <string name="practice_done">Odlično! Na isti način možete prevoditi tekst u bilo kojoj aplikaciji.</string>
+    <string name="practice_skip">Preskoči</string>
+    <string name="practice_start">Započni</string>
+    <string name="hint_drag_handle">Povucite ručku na tekst koji želite prevesti</string>
 </resources>

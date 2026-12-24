@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">ดูเหมือนข้อความภาษา%1$s ซึ่งอ่านจากหน้าจอไม่ได้ เปลี่ยนไปใช้ Claude เพื่อแปล หรือเลือกภาษาต้นทางหากเป็นภาษาอื่น</string>
   <string name="key_save_failed">บันทึกคีย์ในอุปกรณ์นี้ไม่ได้</string>
   <string name="error_screen_capture_unavailable">การบันทึกหน้าจอไม่พร้อมใช้งานในอุปกรณ์นี้</string>
+    <string name="practice_drag">ลากที่จับไปวางบนประโยคตัวอย่าง</string>
+    <string name="practice_done">เยี่ยมมาก! คุณแปลข้อความในแอปใดก็ได้ด้วยวิธีเดียวกัน</string>
+    <string name="practice_skip">ข้าม</string>
+    <string name="practice_start">เริ่ม</string>
+    <string name="hint_drag_handle">ลากที่จับไปวางบนข้อความที่ต้องการแปล</string>
 </resources>

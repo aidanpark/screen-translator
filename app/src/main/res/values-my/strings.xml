@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">ဤစာသားသည် %1$s စာသားဖြစ်ပုံရပြီး မျက်နှာပြင်မှ ဖတ်၍မရပါ။ ဘာသာပြန်ရန် Claude သို့ ပြောင်းပါ သို့မဟုတ် အခြားဘာသာစကားဖြစ်ပါက မူရင်းဘာသာစကားကို ရွေးပါ။</string>
   <string name="key_save_failed">ဤစက်တွင် ကီးကို သိမ်း၍မရပါ။</string>
   <string name="error_screen_capture_unavailable">ဤစက်တွင် ဖန်သားပြင် ရိုက်ကူးခြင်းကို အသုံးမပြုနိုင်ပါ။</string>
+    <string name="practice_drag">လက်ကိုင်ကို နမူနာဝါကျပေါ်သို့ ဖိဆွဲပါ</string>
+    <string name="practice_done">တော်ပါတယ်။ မည်သည့်အက်ပ်ရှိ စာသားကိုမဆို ဤနည်းအတိုင်း ဘာသာပြန်နိုင်ပါသည်။</string>
+    <string name="practice_skip">ကျော်ရန်</string>
+    <string name="practice_start">စတင်ရန်</string>
+    <string name="hint_drag_handle">ဘာသာပြန်လိုသော စာသားပေါ်သို့ လက်ကိုင်ကို ဖိဆွဲပါ</string>
 </resources>

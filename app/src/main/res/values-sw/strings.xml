@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Hii inaonekana kama maandishi ya %1$s, ambayo hayawezi kusomwa kutoka kwenye skrini. Badilisha hadi Claude ili kuyatafsiri, au chagua lugha chanzo kama ni lugha nyingine.</string>
   <string name="key_save_failed">Imeshindwa kuhifadhi ufunguo kwenye kifaa hiki.</string>
   <string name="error_screen_capture_unavailable">Kurekodi skrini hakupatikani kwenye kifaa hiki.</string>
+    <string name="practice_drag">Buruta kishikizo hadi kwenye sentensi ya mfano</string>
+    <string name="practice_done">Vizuri sana! Unaweza kutafsiri maandishi katika programu yoyote kwa njia hiyo hiyo.</string>
+    <string name="practice_skip">Ruka</string>
+    <string name="practice_start">Anza</string>
+    <string name="hint_drag_handle">Buruta kishikizo hadi kwenye maandishi unayotaka kutafsiri</string>
 </resources>
 
 

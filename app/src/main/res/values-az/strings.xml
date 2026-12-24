@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Bu, ekrandan oxuna bilməyən %1$s mətninə bənzəyir. Tərcümə etmək üçün Claude mühərrikinə keçin və ya başqa dildirsə, mənbə dilini seçin.</string>
   <string name="key_save_failed">Açarı bu cihazda yadda saxlamaq mümkün olmadı.</string>
   <string name="error_screen_capture_unavailable">Ekran yazısı bu cihazda əlçatan deyil.</string>
+    <string name="practice_drag">Tutacağı nümunə cümlənin üzərinə sürüşdürün</string>
+    <string name="practice_done">Əla! İstənilən tətbiqdəki mətni eyni qaydada tərcümə edə bilərsiniz.</string>
+    <string name="practice_skip">Keç</string>
+    <string name="practice_start">Başla</string>
+    <string name="hint_drag_handle">Tutacağı tərcümə etmək istədiyiniz mətnin üzərinə sürüşdürün</string>
 </resources>
 
 

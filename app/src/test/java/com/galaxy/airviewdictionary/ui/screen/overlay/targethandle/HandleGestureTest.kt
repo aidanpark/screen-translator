@@ -13,8 +13,12 @@ class HandleGestureTest {
     fun `tap or preview is not judged`() = assertNull(HandleGesture().apply { error = Failure.OCR }.failure())
 
     @Test
-    fun `finding a target once is a success even if the pointer later rests on a blank`() =
-        assertNull(dragged { paragraphCount = 3; targetFound = true; stoppedOnBlank = true })
+    fun `an answer once is a success even if the pointer later rests on a blank`() =
+        assertNull(dragged { paragraphCount = 3; targetFound = true; answered = true; stoppedOnBlank = true })
+
+    @Test
+    fun `releasing on a target before the answer is told apart`() =
+        assertEquals(Failure.RELEASED_BEFORE_TRANSLATION, dragged { paragraphCount = 3; targetFound = true })
 
     @Test
     fun `error is reported before the missing result`() =

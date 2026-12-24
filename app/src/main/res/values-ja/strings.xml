@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">これは%1$sの文字のようで、画面から読み取れません。翻訳するには Claude エンジンに切り替えるか、別の言語の場合は原文の言語を選択してください。</string>
   <string name="key_save_failed">このデバイスにキーを保存できませんでした。</string>
   <string name="error_screen_capture_unavailable">このデバイスでは画面の録画を利用できません。</string>
+    <string name="practice_drag">ハンドルを例文の上までドラッグしてください</string>
+    <string name="practice_done">できました！ほかのアプリの文字も同じ方法で翻訳できます。</string>
+    <string name="practice_skip">スキップ</string>
+    <string name="practice_start">はじめる</string>
+    <string name="hint_drag_handle">翻訳したい文字の上までハンドルをドラッグしてください</string>
 </resources>

@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">یہ %1$s متن لگتا ہے، جسے اسکرین سے پڑھا نہیں جا سکتا۔ ترجمے کے لیے Claude انجن پر جائیں، یا اگر کوئی اور زبان ہو تو ماخذ زبان منتخب کریں۔</string>
   <string name="key_save_failed">اس آلے پر کلید محفوظ نہیں ہو سکی۔</string>
   <string name="error_screen_capture_unavailable">اس آلے پر اسکرین ریکارڈنگ دستیاب نہیں ہے۔</string>
+    <string name="practice_drag">ہینڈل کو نمونہ جملے پر گھسیٹیں</string>
+    <string name="practice_done">بہت خوب! آپ کسی بھی ایپ کے متن کا اسی طرح ترجمہ کر سکتے ہیں۔</string>
+    <string name="practice_skip">چھوڑیں</string>
+    <string name="practice_start">شروع کریں</string>
+    <string name="hint_drag_handle">جس متن کا ترجمہ کرنا ہو، ہینڈل کو اس پر گھسیٹیں</string>
 </resources>

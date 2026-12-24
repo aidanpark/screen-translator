@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">يبدو أن هذا نص باللغة %1$s، ولا يمكن قراءته من الشاشة. انتقل إلى محرك Claude لترجمته، أو اختر لغة المصدر إذا كانت لغة أخرى.</string>
   <string name="key_save_failed">تعذّر حفظ المفتاح على هذا الجهاز.</string>
   <string name="error_screen_capture_unavailable">تسجيل الشاشة غير متاح على هذا الجهاز.</string>
+    <string name="practice_drag">اسحب المقبض إلى الجملة النموذجية</string>
+    <string name="practice_done">أحسنت! يمكنك ترجمة النص في أي تطبيق بالطريقة نفسها.</string>
+    <string name="practice_skip">تخطٍ</string>
+    <string name="practice_start">ابدأ</string>
+    <string name="hint_drag_handle">اسحب المقبض إلى النص الذي تريد ترجمته</string>
 </resources>
 
 

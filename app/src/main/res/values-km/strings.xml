@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">នេះហាក់ដូចជាអត្ថបទ%1$s ដែលមិនអាចអានពីអេក្រង់បាន។ ប្ដូរទៅម៉ាស៊ីន Claude ដើម្បីបកប្រែ ឬជ្រើសរើសភាសាប្រភព ប្រសិនបើជាភាសាផ្សេង។</string>
   <string name="key_save_failed">មិនអាចរក្សាទុកសោនៅលើឧបករណ៍នេះបានទេ។</string>
   <string name="error_screen_capture_unavailable">ការថតអេក្រង់មិនមាននៅលើឧបករណ៍នេះទេ។</string>
+    <string name="practice_drag">អូសដៃទាញទៅលើប្រយោគគំរូ</string>
+    <string name="practice_done">ល្អណាស់! អ្នកអាចបកប្រែអត្ថបទក្នុងកម្មវិធីណាមួយតាមវិធីដូចគ្នានេះ។</string>
+    <string name="practice_skip">រំលង</string>
+    <string name="practice_start">ចាប់ផ្ដើម</string>
+    <string name="hint_drag_handle">អូសដៃទាញទៅលើអត្ថបទដែលអ្នកចង់បកប្រែ</string>
 </resources>

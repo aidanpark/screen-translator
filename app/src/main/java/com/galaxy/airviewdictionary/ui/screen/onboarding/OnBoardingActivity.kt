@@ -196,8 +196,12 @@ class OnBoardingActivity : ComponentActivity() {
                                     pagerState.animateScrollToPage(pagerState.currentPage + 1)
                                 } else {
                                     viewModel.preferenceRepository.update(PreferenceRepository.WAS_TRAILER_SHOWN, true)
-                                    SplashActivity.start(context = context)
-                                    (context as OnBoardingActivity).finish()
+                                    // NEW_TASK 없이 이 화면 위에 연다. 이 태스크는 SplashActivity 로 시작했으므로, NEW_TASK 로 부르면
+                                    // Android 17 은 태스크를 앞으로 가져오기만 하고 새로 열지 않는다 — 뒤이은 finish() 로 앱이 닫혔다
+                                    (context as OnBoardingActivity).run {
+                                        startActivity(Intent(this, SplashActivity::class.java))
+                                        finish()
+                                    }
                                 }
                             }
                         }

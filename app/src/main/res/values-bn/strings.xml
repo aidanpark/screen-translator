@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">এটি %1$s লেখা বলে মনে হচ্ছে, যা স্ক্রিন থেকে পড়া যায় না। অনুবাদ করতে Claude ইঞ্জিনে যান, অথবা অন্য ভাষা হলে মূল ভাষা বেছে নিন।</string>
   <string name="key_save_failed">এই ডিভাইসে কী সেভ করা যায়নি।</string>
   <string name="error_screen_capture_unavailable">এই ডিভাইসে স্ক্রিন রেকর্ডিং উপলভ্য নয়।</string>
+    <string name="practice_drag">হ্যান্ডেলটি নমুনা বাক্যের উপর টেনে আনুন</string>
+    <string name="practice_done">দারুণ! একইভাবে যেকোনো অ্যাপের লেখা অনুবাদ করতে পারবেন।</string>
+    <string name="practice_skip">এড়িয়ে যান</string>
+    <string name="practice_start">শুরু করুন</string>
+    <string name="hint_drag_handle">যে লেখাটি অনুবাদ করতে চান, হ্যান্ডেলটি তার উপর টেনে আনুন</string>
 </resources>

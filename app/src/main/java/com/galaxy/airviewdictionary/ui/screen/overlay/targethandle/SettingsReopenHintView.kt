@@ -61,7 +61,7 @@ import javax.inject.Singleton
 
 
 /**
- * 설정 화면이 처음 닫힌 뒤 딱 한 번, 핸들을 두 번 탭하면 설정을 다시 열 수 있음을 알려주는 코치마크.
+ * 번역하는 법을 아는 사용자에게 딱 한 번, 핸들을 두 번 탭하면 설정을 다시 열 수 있음을 알려주는 코치마크.
  * - 화면 전체를 살짝 어둡게 하고, 핸들 위치에 더블탭 펄스를 그려 시선을 유도한다.
  * - 아무 곳이나 탭하면 닫히고, 다시 뜨지 않도록 [PreferenceRepository.IS_SETTINGS_REOPEN_HINT_SHOWN] 를 저장한다.
  */
@@ -118,32 +118,12 @@ open class SettingsReopenHintView : OverlayView() {
                 (with(density) { (centerY - handleHalfHeightPx).toDp() } - gapDp - cardEstHeightDp)
             }.coerceIn(24.dp, with(density) { screenHeightPx.toDp() } - cardEstHeightDp - 24.dp)
 
-            Row(
+            HintCard(
+                text = stringResource(id = R.string.hint_settings_reopen),
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .offset { IntOffset(0, with(density) { cardYDp.roundToPx() }) }
-                    .widthIn(max = 320.dp)
-                    .wrapContentSize()
-                    .shadow(8.dp, shape = RoundedCornerShape(18.dp))
-                    .background(color = Color.White, shape = RoundedCornerShape(18.dp))
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_drag_handle),
-                    contentDescription = null,
-                    modifier = Modifier.size(28.dp),
-                    colorFilter = ColorFilter.tint(Color(0xFF6a91b2))
-                )
-                Spacer(modifier = Modifier.width(14.dp))
-                Text(
-                    text = stringResource(id = R.string.hint_settings_reopen),
-                    color = Color(0xFF222222),
-                    textAlign = TextAlign.Start,
-                    fontSize = 15.sp
-                )
-            }
+                    .offset { IntOffset(0, with(density) { cardYDp.roundToPx() }) },
+            )
         }
     }
 
@@ -192,6 +172,35 @@ open class SettingsReopenHintView : OverlayView() {
             else -> {}
         }
         super.onOverlayServiceEvent(overlayService, event)
+    }
+}
+
+/** 핸들 그림과 문구 한 줄짜리 안내 카드. [DragHintView] 도 쓴다. */
+@Composable
+internal fun HintCard(text: String, modifier: Modifier = Modifier, iconModifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .widthIn(max = 320.dp)
+            .wrapContentSize()
+            .shadow(8.dp, shape = RoundedCornerShape(18.dp))
+            .background(color = Color.White, shape = RoundedCornerShape(18.dp))
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_drag_handle),
+            contentDescription = null,
+            modifier = iconModifier.size(28.dp),
+            colorFilter = ColorFilter.tint(Color(0xFF6a91b2))
+        )
+        Spacer(modifier = Modifier.width(14.dp))
+        Text(
+            text = text,
+            color = Color(0xFF222222),
+            textAlign = TextAlign.Start,
+            fontSize = 15.sp
+        )
     }
 }
 

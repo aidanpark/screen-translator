@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Lokhu kubukeka njengombhalo we-%1$s, ongakwazi ukufundwa esikrinini. Shintshela enjinini ye-Claude ukuze uwuhumushe, noma ukhethe ulimi lomthombo uma kungolunye ulimi.</string>
   <string name="key_save_failed">Ukhiye awukwazanga ukulondolozwa kule divayisi.</string>
   <string name="error_screen_capture_unavailable">Ukurekhoda isikrini akutholakali kule divayisi.</string>
+    <string name="practice_drag">Hudulela isibambo emshweni oyisibonelo</string>
+    <string name="practice_done">Wenze kahle! Ungahumusha umbhalo kunoma iyiphi i-app ngendlela efanayo.</string>
+    <string name="practice_skip">Yeqa</string>
+    <string name="practice_start">Qala</string>
+    <string name="hint_drag_handle">Hudulela isibambo embhalweni ofuna ukuwuhumusha</string>
 </resources>

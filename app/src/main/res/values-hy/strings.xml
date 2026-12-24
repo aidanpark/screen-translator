@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Սա կարծես %1$s տեքստ է, որը հնարավոր չէ կարդալ էկրանից։ Թարգմանելու համար անցեք Claude շարժիչին կամ ընտրեք սկզբնաղբյուր լեզուն, եթե այլ լեզու է։</string>
   <string name="key_save_failed">Չհաջողվեց պահել բանալին այս սարքում։</string>
   <string name="error_screen_capture_unavailable">Էկրանի տեսագրումը հասանելի չէ այս սարքում։</string>
+    <string name="practice_drag">Քաշեք բռնակը օրինակ նախադասության վրա</string>
+    <string name="practice_done">Հիանալի է։ Նույն կերպ կարող եք թարգմանել ցանկացած հավելվածի տեքստը։</string>
+    <string name="practice_skip">Բաց թողնել</string>
+    <string name="practice_start">Սկսել</string>
+    <string name="hint_drag_handle">Քաշեք բռնակը այն տեքստի վրա, որը ցանկանում եք թարգմանել</string>
 </resources>
 
 

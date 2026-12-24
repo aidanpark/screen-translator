@@ -126,6 +126,11 @@
   <string name="error_unsupported_script">Φαίνεται κείμενο σε %1$s, που δεν μπορεί να διαβαστεί από την οθόνη. Αλλάξτε στη μηχανή Claude για μετάφραση ή επιλέξτε τη γλώσσα προέλευσης αν είναι άλλη γλώσσα.</string>
   <string name="key_save_failed">Δεν ήταν δυνατή η αποθήκευση του κλειδιού σε αυτήν τη συσκευή.</string>
   <string name="error_screen_capture_unavailable">Η εγγραφή οθόνης δεν είναι διαθέσιμη σε αυτήν τη συσκευή.</string>
+    <string name="practice_drag">Σύρετε τη λαβή πάνω στο παράδειγμα πρότασης</string>
+    <string name="practice_done">Μπράβο! Μπορείτε να μεταφράζετε κείμενο σε κάθε εφαρμογή με τον ίδιο τρόπο.</string>
+    <string name="practice_skip">Παράλειψη</string>
+    <string name="practice_start">Έναρξη</string>
+    <string name="hint_drag_handle">Σύρετε τη λαβή πάνω στο κείμενο που θέλετε να μεταφράσετε</string>
 </resources>
 
 

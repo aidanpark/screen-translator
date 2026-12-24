@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">נראה שזה טקסט ב%1$s, שלא ניתן לקרוא מהמסך. כדי לתרגם, עברו למנוע Claude, או בחרו את שפת המקור אם זו שפה אחרת.</string>
   <string name="key_save_failed">לא ניתן היה לשמור את המפתח במכשיר הזה.</string>
   <string name="error_screen_capture_unavailable">הקלטת המסך אינה זמינה במכשיר הזה.</string>
+    <string name="practice_drag">גררו את הידית אל משפט הדוגמה</string>
+    <string name="practice_done">כל הכבוד! אפשר לתרגם טקסט בכל אפליקציה באותה דרך.</string>
+    <string name="practice_skip">דילוג</string>
+    <string name="practice_start">התחלה</string>
+    <string name="hint_drag_handle">גררו את הידית אל הטקסט שברצונכם לתרגם</string>
 </resources>

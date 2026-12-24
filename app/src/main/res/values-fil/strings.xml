@@ -127,4 +127,9 @@
   <string name="error_unsupported_script">Mukhang tekstong %1$s ito, na hindi mababasa mula sa screen. Lumipat sa Claude engine para isalin ito, o piliin ang source language kung ibang wika ito.</string>
   <string name="key_save_failed">Hindi ma-save ang key sa device na ito.</string>
   <string name="error_screen_capture_unavailable">Hindi available ang pag-record ng screen sa device na ito.</string>
+    <string name="practice_drag">I-drag ang hawakan papunta sa halimbawang pangungusap</string>
+    <string name="practice_done">Magaling! Maisasalin mo ang text sa anumang app sa parehong paraan.</string>
+    <string name="practice_skip">Laktawan</string>
+    <string name="practice_start">Magsimula</string>
+    <string name="hint_drag_handle">I-drag ang hawakan papunta sa text na gusto mong isalin</string>
 </resources>

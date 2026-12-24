@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">Това изглежда като текст на %1$s, който не може да се прочете от екрана. Превключете на Claude, за да го преведете, или изберете изходния език, ако е друг език.</string>
   <string name="key_save_failed">Ключът не можа да бъде запазен на това устройство.</string>
   <string name="error_screen_capture_unavailable">Записването на екрана не е налично на това устройство.</string>
+    <string name="practice_drag">Плъзнете манипулатора върху примерното изречение</string>
+    <string name="practice_done">Чудесно! По същия начин можете да превеждате текст във всяко приложение.</string>
+    <string name="practice_skip">Пропускане</string>
+    <string name="practice_start">Започване</string>
+    <string name="hint_drag_handle">Плъзнете манипулатора върху текста, който искате да преведете</string>
 </resources>

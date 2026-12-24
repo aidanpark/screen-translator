@@ -32,11 +32,17 @@ class HandleGesture {
 
         /** 인식은 끝났으나 포인터가 멈춘 적이 없다. */
         NOT_STOPPED("not_stopped", isUsage = true),
+
+        /** 대상은 정해졌으나 번역이 오기 전에 손을 뗐다. 요청이 취소되어 아무것도 뜨지 않는다. */
+        RELEASED_BEFORE_TRANSLATION("released_before_translation", isUsage = true),
     }
 
     var dragged = false
     var targetFound = false
     var stoppedOnBlank = false
+
+    /** 번역이나 번역 실패 안내가 떴다. */
+    var answered = false
 
     /** 인식된 문단 수. null 이면 결과가 오지 않았다. */
     var paragraphCount: Int? = null
@@ -47,7 +53,8 @@ class HandleGesture {
     fun failure(): Failure? {
         val paragraphs = paragraphCount
         return when {
-            !dragged || targetFound -> null
+            !dragged || answered -> null
+            targetFound -> Failure.RELEASED_BEFORE_TRANSLATION
             error != null -> error
             paragraphs == null -> Failure.RELEASED_EARLY
             paragraphs == 0 -> Failure.NO_TEXT_ON_SCREEN

@@ -126,4 +126,9 @@
   <string name="error_unsupported_script">આ %1$s લખાણ જેવું લાગે છે, જે સ્ક્રીન પરથી વાંચી શકાતું નથી. અનુવાદ માટે Claude એન્જિન પર જાઓ, અથવા બીજી ભાષા હોય તો મૂળ ભાષા પસંદ કરો.</string>
   <string name="key_save_failed">આ ડિવાઇસ પર કી સાચવી શકાઈ નથી.</string>
   <string name="error_screen_capture_unavailable">આ ડિવાઇસ પર સ્ક્રીન રેકોર્ડિંગ ઉપલબ્ધ નથી.</string>
+    <string name="practice_drag">હેન્ડલને નમૂના વાક્ય પર ખેંચો</string>
+    <string name="practice_done">સરસ! તમે કોઈપણ ઍપમાંનું લખાણ આ જ રીતે અનુવાદ કરી શકો છો.</string>
+    <string name="practice_skip">છોડો</string>
+    <string name="practice_start">શરૂ કરો</string>
+    <string name="hint_drag_handle">તમે જે ટેક્સ્ટનો અનુવાદ કરવા માંગો છો તેના પર હેન્ડલ ખેંચો</string>
 </resources>
