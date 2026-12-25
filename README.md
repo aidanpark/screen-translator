@@ -20,13 +20,19 @@
     <img src="https://img.shields.io/badge/Google%20Play-1M%2B%20Downloads-34A853?style=for-the-badge&logo=google-play&logoColor=white" alt="Google Play"/>
   </a>&nbsp;
   <img src="https://img.shields.io/badge/Rating-3.9%20%E2%AD%90-FBBC04?style=for-the-badge" alt="Rating"/>&nbsp;
-  <img src="https://img.shields.io/badge/146%2B%20Languages-4285F4?style=for-the-badge&logo=google-translate&logoColor=white" alt="Languages"/>
+  <img src="https://img.shields.io/badge/110%2B%20Languages-4285F4?style=for-the-badge&logo=google-translate&logoColor=white" alt="Languages"/>
 </p>
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.galaxy.airviewdictionary">
     <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="220" alt="Get it on Google Play"/>
   </a>
+</p>
+
+<p align="center">
+  <a href="https://aidanpark.github.io/screen-translator/"><strong>Website</strong></a> ·
+  <a href="https://aidanpark.github.io/screen-translator/guide/">How to use</a> ·
+  <a href="https://aidanpark.github.io/screen-translator/ko/">한국어</a>
 </p>
 
 ---
@@ -95,6 +101,14 @@ Plus **Fixed Area** mode: pin a region of the screen and it re-translates automa
   News apps, social media, games, manga, webtoons — if there's text on screen, it can be translated.
 </p>
 
+Step-by-step guides for the most common uses:
+
+- **[Translate Japanese, Chinese and Korean games](https://aidanpark.github.io/screen-translator/games/)** — menus, quests and dialogue boxes while you play
+- **[Translate raw manga, manhwa and webtoons](https://aidanpark.github.io/screen-translator/manga/)** — vertical Japanese and speech bubbles
+- **[Translate chat messages and reply in another language](https://aidanpark.github.io/screen-translator/chat/)** — WhatsApp, Telegram, LINE, Discord and other chat apps
+
+The [website](https://aidanpark.github.io/screen-translator/) and these guides are also available [in Korean](https://aidanpark.github.io/screen-translator/ko/), and the [how-to-use guide](https://aidanpark.github.io/screen-translator/guide/) comes in 16 languages.
+
 ---
 
 ## Pick Your Translation Engine
@@ -141,13 +155,13 @@ Not all translation engines are created equal. Screen Translate lets you switch 
 
 ---
 
-## 130+ Languages
+## 110+ Languages
 
 <p align="center">
-  <img src=".images/screenshots/03.png" width="250" alt="130+ languages"/>
+  <img src=".images/screenshots/03.png" width="250" alt="110+ languages"/>
 </p>
 
-From Arabic to Zulu, from English to Japanese — translate between **130+ languages** with automatic source language detection. No need to manually set what language you're reading.
+From Arabic to Zulu, from English to Japanese — translate between **110+ languages** with automatic source language detection. No need to manually set what language you're reading.
 
 Screen text is read on-device for Latin, Chinese, Japanese, Korean and Devanagari scripts and — **new in 2.8** — Arabic script (Arabic, Persian, Urdu…), Cyrillic (Russian, Ukrainian, Belarusian, Bulgarian) and Thai. *Auto* picks the right recognizer for each screen. Languages in scripts the app can't read yet, such as Greek or Hebrew, stay available as translation targets.
 
